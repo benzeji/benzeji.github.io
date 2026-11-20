@@ -1218,7 +1218,7 @@ body.dialog-open {
   color: #dfe3eb;
 }
 
-.cloudtips-option,
+.donatepay-option,
 .boosty-option,
 .patreon-option,
 .boosty-link-option {
@@ -1226,8 +1226,8 @@ body.dialog-open {
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
-.cloudtips-option:hover,
-.cloudtips-option:focus-visible,
+.donatepay-option:hover,
+.donatepay-option:focus-visible,
 .boosty-option:hover,
 .boosty-option:focus-visible,
 .patreon-option:hover,

@@ -41,7 +41,7 @@ const translations = {
       button: "Donate",
       title: "Donate",
       description: "Choose a convenient way to support Benzeji Games.",
-      cloudtips: "Donate with a bank card",
+      donatepay: "Visa, Mastercard, Mir, and cryptocurrency accepted",
       boosty: "Donate with Visa, Mastercard or MIR",
       patreon: "Monthly support on Patreon",
       boostyLink: "Subscribe or donate on Boosty",
@@ -162,7 +162,7 @@ const translations = {
       button: "Donate",
       title: "Поддержать",
       description: "Выберите удобный способ поддержать Benzeji Games.",
-      cloudtips: "Поддержать банковской картой",
+      donatepay: "Принимаются карты Visa, Mastercard, «Мир» и криптовалюта",
       boosty: "Поддержать картой Visa, Mastercard или МИР",
       patreon: "Ежемесячная поддержка на Patreon",
       boostyLink: "Подписка или разовый донат на Boosty",
@@ -734,7 +734,7 @@ function blockToHtml(block) {
       <section class="post-donation-options">
         <h2>${escapeHtml(options.title)}</h2>
         <div class="post-donation-grid">
-          <a href="https://pay.cloudtips.ru/p/be187661" target="_blank" rel="noopener noreferrer"><strong>CloudTips</strong><span>${escapeHtml(options.cloudtips)}</span><b aria-hidden="true">↗</b></a>
+          <a href="https://new.donatepay.ru/donate/43273" target="_blank" rel="noopener noreferrer"><strong>DonatePay</strong><span>${escapeHtml(translations[getLocale()].donate.donatepay)}</span><b aria-hidden="true">↗</b></a>
           <a href="https://www.donationalerts.com/r/benzejigames" target="_blank" rel="noopener noreferrer"><strong>DonationAlerts</strong><span>${escapeHtml(options.boosty)}</span><b aria-hidden="true">↗</b></a>
           <a href="https://www.patreon.com/BenzejiGames" target="_blank" rel="noopener noreferrer"><strong>Patreon</strong><span>${escapeHtml(options.patreon || "Patreon")}</span><b aria-hidden="true">↗</b></a>
           <a href="https://boosty.to/benzejigames" target="_blank" rel="noopener noreferrer"><strong>Boosty</strong><span>${escapeHtml(options.boostyLink || "Boosty")}</span><b aria-hidden="true">↗</b></a>
