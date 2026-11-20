@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Stats — Benzeji Games</title>
+    <link rel="icon" href="/assets/benzeji-mark.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/stats/stats.css">
+    <script type="module" src="/stats/stats.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Главная навигация">
+        <a class="brand" href="/">Benzeji <span class="accent">Games</span></a>
+      </nav>
+    </header>
+    <main class="container stats-main">
+      <h1>Stats</h1>
+      <p id="stats-status" role="status" aria-live="polite">Загрузка…</p>
+      <form id="stats-email" class="stats-form" hidden>
+        <label for="email">Электронная почта</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <button type="submit">Получить ссылку для входа</button>
+      </form>
+      <section id="stats-report" aria-label="Статистика сайта" hidden>
+        <div class="stats-toolbar">
+          <label for="stats-period">Период</label>
+          <select id="stats-period">
+            <option value="1">1 день</option>
+            <option value="3">3 дня</option>
+            <option value="7" selected>7 дней</option>
+            <option value="30">Месяц (30 дней)</option>
+          </select>
+          <button id="stats-logout" type="button">Выйти</button>
+        </div>
+        <dl class="stats-totals">
+          <div><dt>Посетители</dt><dd id="stats-visitors">0</dd></div>
+          <div><dt>Просмотры</dt><dd id="stats-views">0</dd></div>
+        </dl>
+        <table>
+          <thead><tr><th scope="col">Страница</th><th scope="col">Просмотры</th></tr></thead>
+          <tbody id="stats-pages"></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

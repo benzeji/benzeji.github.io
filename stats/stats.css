@@ -1,0 +1,84 @@
+.stats-main {
+  padding-block: 108px 64px;
+}
+
+.stats-main h1 {
+  margin-bottom: 16px;
+}
+
+.stats-main [hidden] {
+  display: none;
+}
+
+.stats-main [role="status"]:empty {
+  display: none;
+}
+
+.stats-form {
+  display: grid;
+  gap: 12px;
+  max-width: 380px;
+}
+
+.stats-main input,
+.stats-main select,
+.stats-main button {
+  background: #151922;
+  border: 1px solid #626878;
+  border-radius: 8px;
+  color: #fff;
+  font: inherit;
+  padding: 10px 14px;
+}
+
+.stats-main button:not(:disabled) {
+  cursor: pointer;
+}
+
+.stats-main button:disabled {
+  opacity: .55;
+}
+
+.stats-toolbar,
+.stats-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-block: 20px;
+}
+
+#stats-logout {
+  margin-inline-start: auto;
+}
+
+.stats-totals > div {
+  min-width: 145px;
+  padding: 14px 20px;
+  border: 1px solid #353a47;
+  border-radius: 12px;
+}
+
+.stats-totals dd {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.stats-main table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.stats-main th,
+.stats-main td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #353a47;
+  overflow-wrap: anywhere;
+}
+
+.stats-main th:last-child,
+.stats-main td:last-child {
+  text-align: right;
+}

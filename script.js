@@ -2,7 +2,7 @@ const STEAM_URL = "https://store.steampowered.com/app/3921280/Project_Zarya/";
 const STEAM_DEVELOPER_URL = "https://store.steampowered.com/developer/benzejiGames";
 const STRAPI_BASE_URL = "https://passionate-nest-1a1217cae5.strapiapp.com";
 const CONTACT_EMAIL = "contact@benzejigames.xyz";
-const STORAGE_KEY = "benzeji-games-cookie-consent";
+const STORAGE_KEY = "benzeji-games-cookie-consent-v2";
 const LOCALE_STORAGE_KEY = "benzeji-games-locale";
 
 class BrandingManager {
@@ -104,7 +104,7 @@ const translations = {
     },
     cookies: {
       title: "This site uses cookies",
-      description: "Cookies help the website work correctly and improve the user experience. You can accept or decline optional cookies.",
+      description: "You can allow or decline optional analytics that count visits and page views.",
       decline: "Decline",
       accept: "Accept",
     },
@@ -149,9 +149,9 @@ const translations = {
       updated: "Last updated: May 31, 2026",
       contact: "For privacy questions, email me at",
       sections: [
-        ["Information I collect", ["I do not use advertising trackers or analytics tools on this website.", "If you use the contact form, I receive the information you submit, such as your name, email address, subject, and message.", "If you email me directly, I receive your email address and the content of your message."]],
+        ["Information I collect", ["If you allow analytics, the site sends the page visited, a random browser identifier and the time of the visit to Supabase to count visits and views.", "If you use the contact form, I receive the information you submit, such as your name, email address, subject, and message.", "If you email me directly, I receive your email address and the content of your message."]],
         ["How I use information", ["I use submitted information only to reply to messages and handle press, collaboration, or volunteer inquiries.", "I do not sell personal information."]],
-        ["Cookies and local storage", ["The website may save your cookie banner choice in your browser's local storage so the banner does not appear every time you visit.", "This preference is stored on your device and is used only for the website interface."]],
+        ["Cookies and local storage", ["The website saves your analytics preference in local storage. If you allow analytics, it also stores a random browser identifier to count repeat visits from the same browser."]],
         ["Third-party services", ["The contact form uses Formspree, which may process the information you submit so the message reaches me.", "Links to external platforms such as Steam, YouTube, X, TikTok, and Discord open third-party websites. Their own privacy policies apply when you use those services."]],
         ["Your choices", ["You can email me instead of using the contact form.", "You can clear this website's local storage in your browser settings to reset the cookie banner choice.", "You can ask me to delete messages or personal information you previously sent, unless I need to keep it for legitimate business or legal reasons."]],
       ],
@@ -226,7 +226,7 @@ const translations = {
     },
     cookies: {
       title: "На сайте используются cookies",
-      description: "Cookies помогают сайту работать корректно и улучшают пользовательский опыт. Вы можете принять или отклонить необязательные cookies.",
+      description: "Вы можете разрешить или отклонить необязательную аналитику, которая считает посещения и просмотры страниц.",
       decline: "Отклонить",
       accept: "Принять",
     },
@@ -271,9 +271,9 @@ const translations = {
       updated: "Обновлено: 31 мая 2026",
       contact: "По вопросам конфиденциальности напишите мне на",
       sections: [
-        ["Какие данные я получаю", ["Я не использую на этом сайте рекламные трекеры и инструменты аналитики.", "Если вы пишете через контактную форму, я получаю данные, которые вы отправляете: имя, адрес электронной почты, тему и текст сообщения.", "Если вы пишете мне напрямую по email, я получаю ваш адрес и содержание письма."]],
+        ["Какие данные я получаю", ["Если вы разрешите аналитику, сайт передаст в Supabase посещённую страницу, случайный идентификатор браузера и время посещения для подсчёта посещений и просмотров.", "Если вы пишете через контактную форму, я получаю данные, которые вы отправляете: имя, адрес электронной почты, тему и текст сообщения.", "Если вы пишете мне напрямую по email, я получаю ваш адрес и содержание письма."]],
         ["Как я использую данные", ["Я использую отправленные данные только для ответа на сообщения и запросы от прессы, обсуждения сотрудничества или помощи с игрой.", "Я не продаю персональные данные."]],
-        ["Cookies и localStorage", ["Сайт может сохранить ваш выбор в cookie-плашке в localStorage браузера, чтобы не показывать плашку при каждом посещении.", "Этот выбор хранится на вашем устройстве и используется только для интерфейса сайта."]],
+        ["Cookies и localStorage", ["Сайт сохраняет ваш выбор в localStorage браузера. Если вы разрешите аналитику, там также будет храниться случайный идентификатор браузера для подсчёта повторных посещений."]],
         ["Сторонние сервисы", ["Контактная форма работает через Formspree. Сервис может обрабатывать отправленные вами данные, чтобы доставить сообщение мне.", "Ссылки на Steam, YouTube, X, TikTok и Discord открывают сторонние сайты. При использовании этих сервисов действуют их собственные политики конфиденциальности."]],
         ["Ваш выбор", ["Вы можете написать мне по email вместо контактной формы.", "Вы можете очистить localStorage этого сайта в настройках браузера, чтобы сбросить выбор в cookie-плашке.", "Вы можете попросить меня удалить сообщения или персональные данные, которые отправляли ранее, если их хранение не требуется по деловым или юридическим причинам."]],
       ],
@@ -528,14 +528,21 @@ function initDonationAddressCopier() {
 function initCookies() {
   ensureCookieBanner();
   const banner = document.querySelector(".cookie-banner");
-  if (!banner || localStorage.getItem(STORAGE_KEY)) return;
+  const choice = localStorage.getItem(STORAGE_KEY);
+  if (choice === "accepted") startAnalytics();
+  if (!banner || choice) return;
   banner.classList.add("visible");
   banner.querySelectorAll("[data-cookie-choice]").forEach((button) => {
     button.addEventListener("click", () => {
       localStorage.setItem(STORAGE_KEY, button.dataset.cookieChoice);
       banner.classList.remove("visible");
+      if (button.dataset.cookieChoice === "accepted") startAnalytics();
     });
   });
+}
+
+function startAnalytics() {
+  void import("/analytics.js").then(({ recordPageView }) => recordPageView()).catch(() => {});
 }
 
 function initSocialIcons() {

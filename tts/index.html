@@ -6,6 +6,11 @@
 <meta name="description" content="Выберите личный голос для озвучки Twitch-чата Benzeji. Послушайте образец и скопируйте команду !tts.">
 <link rel="icon" href="/assets/benzeji-mark.svg"><link rel="stylesheet" href="catalog.css">
 <script src="catalog.js" defer></script>
+<script type="module">
+  if (localStorage.getItem("benzeji-games-cookie-consent-v2") === "accepted") {
+    import("/analytics.js").then(({ recordPageView }) => recordPageView()).catch(() => {});
+  }
+</script>
 </head>
 <body>
 <header><a class="brand" href="/">BENZEJI <span>GAMES</span></a><a class="channel" href="https://www.twitch.tv/benzeji" target="_blank" rel="noopener noreferrer">Открыть Twitch ↗</a></header>
