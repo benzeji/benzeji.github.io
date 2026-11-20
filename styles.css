@@ -2171,7 +2171,7 @@ body .news-card.support-news-card .button {
   font-size: 13px;
 }
 
-.post-crypto-option {
+.post-donation-grid > .post-crypto-option {
   grid-template-columns: 1fr;
 }
 

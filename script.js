@@ -42,11 +42,12 @@ const translations = {
       title: "Donate",
       description: "Choose a convenient way to support Benzeji Games.",
       donatepay: "Visa, Mastercard, Mir, and cryptocurrency accepted",
-      boosty: "Donate with Visa, Mastercard or MIR",
+      donationAlerts: "Visa, Mastercard, and Mir accepted",
       patreon: "Monthly support on Patreon",
       boostyLink: "Subscribe or donate on Boosty",
       crypto: "Cryptocurrency transfer",
       network: "Network",
+      cryptoTitle: "Cryptocurrency",
       addressLabel: "USDT Address",
       copy: "Copy",
       copied: "Address copied",
@@ -163,11 +164,12 @@ const translations = {
       title: "Поддержать",
       description: "Выберите удобный способ поддержать Benzeji Games.",
       donatepay: "Принимаются карты Visa, Mastercard, «Мир» и криптовалюта",
-      boosty: "Поддержать картой Visa, Mastercard или МИР",
+      donationAlerts: "Принимаются карты Visa, Mastercard и «Мир»",
       patreon: "Ежемесячная поддержка на Patreon",
       boostyLink: "Подписка или разовый донат на Boosty",
       crypto: "Перевод в криптовалюте",
       network: "Сеть",
+      cryptoTitle: "Криптовалюта",
       addressLabel: "USDT Address",
       copy: "Копировать",
       copied: "Адрес скопирован",
@@ -735,10 +737,11 @@ function blockToHtml(block) {
         <h2>${escapeHtml(options.title)}</h2>
         <div class="post-donation-grid">
           <a href="https://new.donatepay.ru/donate/43273" target="_blank" rel="noopener noreferrer"><strong>DonatePay</strong><span>${escapeHtml(translations[getLocale()].donate.donatepay)}</span><b aria-hidden="true">↗</b></a>
-          <a href="https://www.donationalerts.com/r/benzejigames" target="_blank" rel="noopener noreferrer"><strong>DonationAlerts</strong><span>${escapeHtml(options.boosty)}</span><b aria-hidden="true">↗</b></a>
+          <a href="https://www.donationalerts.com/r/benzejigames" target="_blank" rel="noopener noreferrer"><strong>DonationAlerts</strong><span>${escapeHtml(translations[getLocale()].donate.donationAlerts)}</span><b aria-hidden="true">↗</b></a>
           <a href="https://www.patreon.com/BenzejiGames" target="_blank" rel="noopener noreferrer"><strong>Patreon</strong><span>${escapeHtml(options.patreon || "Patreon")}</span><b aria-hidden="true">↗</b></a>
           <a href="https://boosty.to/benzejigames" target="_blank" rel="noopener noreferrer"><strong>Boosty</strong><span>${escapeHtml(options.boostyLink || "Boosty")}</span><b aria-hidden="true">↗</b></a>
           <div class="post-crypto-option">
+            <strong>${escapeHtml(translations[getLocale()].donate.cryptoTitle)}</strong>
             <div class="crypto-payment-layout">
               <img class="crypto-qr" src="/assets/project-zarya-usdt-trc20-qr.png" alt="QR code for the USDT TRC20 address">
               <div class="crypto-address-details">
