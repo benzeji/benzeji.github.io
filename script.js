@@ -68,7 +68,6 @@ const translations = {
       title: "Games",
       subtitle: "Games I'm working on.",
       comingSoon: "Coming Soon",
-      lastSquad: "Last Squad: Zombie Survival",
       viewAll: "View all",
     },
     news: {
@@ -191,7 +190,6 @@ const translations = {
       title: "Игры",
       subtitle: "Игры, над которыми я работаю.",
       comingSoon: "Скоро",
-      lastSquad: "Last Squad: Зомби Выживание",
       viewAll: "Смотреть все",
     },
     news: {

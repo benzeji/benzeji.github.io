@@ -1,8 +1,47 @@
 window.BENZEJI_NEWS = {
   "en": [
     {
-      "id": 5,
+      "id": 6,
       "displayOrder": 1,
+      "title": "Devlog #2: Infected, Melee Combat & Shooting",
+      "slug": "devlog-2-infected-melee-combat-shooting",
+      "category": "devlog",
+      "description": "In Project Zarya, you can climb onto a shipping container. How do you get past the crowd waiting below?",
+      "publishedAt": "2026-12-22T15:48:00.000Z",
+      "cover": {
+        "url": "/assets/devlog-2-cover.png",
+        "alternativeText": "A survivor with an axe faces the infected on a ruined street in Project Zarya"
+      },
+      "blocks": [
+        {
+          "title": "Getting surrounded",
+          "body": "I’ve changed how the infected pursue you. When one grabs you, others close in from the sides and behind. The rest wait for an opening. Jump down from the container and the chase resumes."
+        },
+        {
+          "title": "Fighting your way out",
+          "items": [
+            "**Chain punches** into combos. A heavy blow can stun an attacker mid-swing.",
+            "**Shove** with both hands to break a grab.",
+            "**Kick** several infected back, even while armed. It costs twice the stamina of a punch or shove."
+          ]
+        },
+        {
+          "title": "Testing the AK-74M",
+          "body": "I’ve added automatic fire, recoil and weapon wear. Aiming reduces spread. Your arms, torso and rifle move together as you track targets above or below you. You can reload while walking, running or crouching."
+        },
+        {
+          "title": "Doors, sounds and effects",
+          "body": "You can now open and close the garage door from either side. I’ve also updated impact sounds, blood effects and how bodies fall."
+        },
+        {
+          "title": "What’s next",
+          "body": "I’m working on more weapons and survival mechanics. **Should the infected be able to climb after you?**\n\n[Read the full devlog and comment on Steam](https://store.steampowered.com/news/app/3921280/view/431946223142831827). Thanks for wishlisting [Project Zarya](https://store.steampowered.com/app/3921280/Project_Zarya/)!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "displayOrder": 2,
       "title": "Devlog #1: Inventory, Debuffs & Electricity",
       "slug": "devlog-1-inventory-debuffs-electricity",
       "category": "devlog",
@@ -70,8 +109,47 @@ window.BENZEJI_NEWS = {
   ],
   "ru": [
     {
-      "id": 5,
+      "id": 6,
       "displayOrder": 1,
+      "title": "Дневник разработки #2: заражённые, рукопашный бой и стрельба",
+      "slug": "devlog-2-infected-melee-combat-shooting",
+      "category": "devlog",
+      "description": "В Project Zarya можно забраться на контейнер и отстреливаться сверху. А как спуститься, если внизу толпа?",
+      "publishedAt": "2026-12-22T15:48:00.000Z",
+      "cover": {
+        "url": "/assets/devlog-2-cover.png",
+        "alternativeText": "Выживший с топором смотрит на заражённых на разрушенной улице в Project Zarya"
+      },
+      "blocks": [
+        {
+          "title": "В кольце заражённых",
+          "body": "Я изменил поведение заражённых в группе. Пока один держит вас, остальные заходят с боков и со спины. Если места нет, они ждут удобного момента. Спрыгнете с контейнера — погоня продолжится."
+        },
+        {
+          "title": "Рукопашный бой",
+          "items": [
+            "**Удары кулаками** можно комбинировать. Сильный удар может оглушить заражённого и прервать атаку.",
+            "**Толчок** двумя руками помогает вырваться из захвата.",
+            "**Удар ногой** отбрасывает сразу нескольких заражённых. Бить можно и с оружием в руках. Выносливости уйдёт вдвое больше, чем на толчок или удар кулаком."
+          ]
+        },
+        {
+          "title": "Стрельба из АК-74М",
+          "body": "На АК-74М я отрабатываю автоматическую стрельбу, отдачу и износ оружия. Прицеливание уменьшает разброс. С контейнера можно стрелять прямо вниз. Перезарядка работает на ходу, на бегу и сидя."
+        },
+        {
+          "title": "Автосервис во Владивостоке",
+          "body": "По фотографиям и спутниковым снимкам я воссоздал автосервис на **Верхнепортовой, 43**. У некоторых помещений несколько входов. Ворота можно открыть и закрыть с обеих сторон.\n\nТакже обновил звуки ударов, эффекты крови и физику падения тел."
+        },
+        {
+          "title": "Что дальше",
+          "body": "Продолжу расширять карту Владивостока и добавлять оружие. **Стоит ли научить заражённых карабкаться следом за вами?**\n\n[Полный дневник и обсуждение в Steam](https://store.steampowered.com/news/app/3921280/view/431946223142831827?l=russian). Спасибо, что добавляете [Project Zarya](https://store.steampowered.com/app/3921280/Project_Zarya/) в список желаемого!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "displayOrder": 2,
       "title": "Дневник разработки #1: инвентарь, дебаффы и электричество",
       "slug": "devlog-1-inventory-debuffs-electricity",
       "category": "devlog",
