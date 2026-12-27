@@ -18,7 +18,7 @@
     <title>Project Zarya — Статус разработки | Benzeji Games</title>
     <meta
       name="description"
-      content="Текущий статус разработки Project Zarya: реализованные системы, активный спринт и история версий."
+      content="Текущий статус разработки Project Zarya: реализованные системы, активный спринт и хронология разработки."
     >
     <meta name="theme-color" content="#090b10">
     <link
@@ -63,7 +63,7 @@
           <ul class="nav-links">
             <li><a href="#current" data-ui="nav.current">Сейчас</a></li>
             <li><a href="#systems" data-ui="nav.systems">Системы</a></li>
-            <li><a href="#releases" data-ui="nav.releases">Версии</a></li>
+            <li><a href="#timeline" data-ui="nav.timeline">Хронология</a></li>
           </ul>
 
           <a
@@ -98,14 +98,7 @@
         <div class="hero-grid-bg" aria-hidden="true"></div>
         <div class="container hero-inner">
           <div class="hero-top-row">
-            <div class="hero-pills">
-              <span class="phase-pill">
-                <span class="phase-dot" aria-hidden="true"></span>
-                <span id="hero-phase">Вертикальный срез</span>
-              </span>
-              <span id="hero-engine" class="meta-pill">Unity</span>
-            </div>
-
+            <p class="eyebrow hero-eyebrow" data-ui="hero.eyebrow">ЖИВОЙ ТРЕКЕР РАЗРАБОТКИ</p>
             <div class="sync-indicator" aria-live="polite">
               <span id="hero-sync-dot" class="sync-dot" aria-hidden="true"></span>
               <span id="hero-updated" data-ui="hero.loading">Загрузка данных…</span>
@@ -114,7 +107,6 @@
 
           <div class="hero-main-grid">
             <div class="hero-title-block">
-              <p class="eyebrow" data-ui="hero.eyebrow">ЖИВОЙ ТРЕКЕР РАЗРАБОТКИ</p>
               <h1 id="hero-heading" class="hero-title">
                 PROJECT<br><span>ZARYA</span>
               </h1>
@@ -123,18 +115,14 @@
               </p>
             </div>
 
-            <aside class="version-card" aria-label="Версия и активный спринт">
-              <div class="version-card-head">
-                <span class="version-card-label" data-ui="hero.versionLabel">ТЕКУЩИЙ БИЛД → СПРИНТ</span>
-                <span id="hero-sprint-badge" class="sprint-tag" data-ui="hero.activeSprint">Активный спринт</span>
+            <aside class="stage-card" aria-label="Текущий этап разработки">
+              <div class="stage-card-head">
+                <span class="stage-card-label" data-ui="hero.stageLabel">ТЕКУЩИЙ ЭТАП</span>
+                <span id="hero-sprint-badge" class="sprint-tag" data-ui="hero.activeSprint">Активный этап</span>
               </div>
-              <div class="version-flow">
-                <span id="hero-version-current" class="version-num">v0.0.70</span>
-                <span class="version-arrow" aria-hidden="true">→</span>
-                <span id="hero-version-next" class="version-num version-next">v0.0.71</span>
-              </div>
-              <p id="hero-activity-note" class="version-meta">—</p>
-              <div class="version-card-actions">
+              <time id="hero-stage-date" class="stage-date">—</time>
+              <p id="hero-stage-name" class="stage-name">—</p>
+              <div class="stage-card-actions">
                 <a
                   class="btn btn-outline btn-sm"
                   href="https://store.steampowered.com/app/3921280/Project_Zarya/"
@@ -274,19 +262,19 @@
         </div>
       </section>
 
-      <section id="releases" class="section section-surface-1" aria-labelledby="releases-heading">
+      <section id="timeline" class="section section-surface-1" aria-labelledby="timeline-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <p class="eyebrow" data-ui="releases.eyebrow">ЖУРНАЛ БИЛДОВ</p>
-              <h2 id="releases-heading" class="section-title" data-ui="releases.title">История версий</h2>
-              <p class="section-subtitle" data-ui="releases.subtitle">
-                Недавние сборки Project Zarya и ключевые изменения каждого этапа.
+              <p class="eyebrow" data-ui="timeline.eyebrow">ДНЕВНИК РАЗРАБОТКИ</p>
+              <h2 id="timeline-heading" class="section-title" data-ui="timeline.title">Хронология разработки</h2>
+              <p class="section-subtitle" data-ui="timeline.subtitle">
+                Ключевые этапы и изменения Project Zarya по датам разработки.
               </p>
             </div>
           </div>
 
-          <ol id="releases-timeline" class="timeline"></ol>
+          <ol id="devlog-timeline" class="timeline"></ol>
         </div>
       </section>
     </main>

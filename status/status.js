@@ -9,22 +9,21 @@
     ru: {
       pageTitle: "Project Zarya — Статус разработки | Benzeji Games",
       skipToContent: "Перейти к содержимому",
-      nav: { current: "Сейчас", systems: "Системы", releases: "Версии" },
+      nav: { current: "Сейчас", systems: "Системы", timeline: "Хронология" },
       header: { localLive: "Local Live" },
       hero: {
         eyebrow: "ЖИВОЙ ТРЕКЕР РАЗРАБОТКИ",
         description:
           "Публичный статус разработки Project Zarya: какие базовые системы уже работают в билде и над чем идёт работа прямо сейчас.",
-        versionLabel: "ТЕКУЩИЙ БИЛД → СПРИНТ",
-        activeSprint: "Активный спринт",
+        stageLabel: "ТЕКУЩИЙ ЭТАП",
+        activeSprint: "Активный этап",
         steamWishlist: "Страница в Steam",
         overallLabel: "Готовность базовых систем",
         loading: "Загрузка данных…",
         updatedPrefix: "Обновлено",
         liveConnected: "Live (SSE)",
-        lastCommit: "Последний билд",
         systemsBreakdown: "{done} готово · {wip} в работе (из {total} базовых систем)",
-        overallMeta: "Прогресс вертикального среза по {total} базовым системам",
+        overallMeta: "Прогресс по {total} базовым системам",
       },
       metrics: {
         vehicles: "Транспорт",
@@ -78,12 +77,12 @@
         done: "Сделано",
         in_progress: "В работе",
       },
-      releases: {
-        eyebrow: "ЖУРНАЛ БИЛДОВ",
-        title: "История версий",
-        subtitle: "Недавние сборки Project Zarya и ключевые изменения каждого этапа.",
-        inProgressBadge: "В разработке",
-        releasedBadge: "Сборка готова",
+      timeline: {
+        eyebrow: "ДНЕВНИК РАЗРАБОТКИ",
+        title: "Хронология разработки",
+        subtitle: "Ключевые этапы и изменения Project Zarya по датам разработки.",
+        inProgressBadge: "В работе",
+        doneBadge: "Готово",
       },
       error: {
         title: "Не удалось загрузить данные о статусе",
@@ -107,22 +106,21 @@
     en: {
       pageTitle: "Project Zarya — Development Status | Benzeji Games",
       skipToContent: "Skip to content",
-      nav: { current: "Current", systems: "Systems", releases: "Releases" },
+      nav: { current: "Current", systems: "Systems", timeline: "Timeline" },
       header: { localLive: "Local Live" },
       hero: {
         eyebrow: "LIVE DEVELOPMENT TRACKER",
         description:
           "Public development status for Project Zarya: which core systems are already working in the build and what is actively being refined right now.",
-        versionLabel: "CURRENT BUILD → SPRINT",
-        activeSprint: "Active Sprint",
+        stageLabel: "CURRENT STAGE",
+        activeSprint: "Active Stage",
         steamWishlist: "Steam Page",
         overallLabel: "Core Systems Progress",
         loading: "Loading status…",
         updatedPrefix: "Updated",
         liveConnected: "Live (SSE)",
-        lastCommit: "Latest build",
         systemsBreakdown: "{done} done · {wip} in progress (of {total} core systems)",
-        overallMeta: "Vertical slice completion across {total} core systems",
+        overallMeta: "Progress across {total} core systems",
       },
       metrics: {
         vehicles: "Vehicles",
@@ -176,12 +174,12 @@
         done: "Done",
         in_progress: "In Progress",
       },
-      releases: {
-        eyebrow: "BUILD LOG",
-        title: "Release History",
-        subtitle: "Recent Project Zarya milestones and key additions per build.",
+      timeline: {
+        eyebrow: "DEVELOPMENT LOG",
+        title: "Development Timeline",
+        subtitle: "Key milestones and progress updates by development date.",
         inProgressBadge: "In Progress",
-        releasedBadge: "Released",
+        doneBadge: "Done",
       },
       error: {
         title: "Could not load development status",
@@ -302,6 +300,27 @@
     });
   }
 
+  function formatLongDate(isoOrYmd) {
+    if (!isoOrYmd) return "";
+    const normalized = /^\d{4}-\d{2}-\d{2}$/.test(isoOrYmd) ? `${isoOrYmd}T12:00:00Z` : isoOrYmd;
+    const date = new Date(normalized);
+    if (Number.isNaN(date.getTime())) return String(isoOrYmd);
+    const formatted = date.toLocaleDateString(state.lang === "ru" ? "ru-RU" : "en-US", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+    return state.lang === "ru" ? formatted.replace(/\s*г\.$/, "") : formatted;
+  }
+
+  function stripVersionTokens(text) {
+    return String(text ?? "")
+      .replace(/(?:Спринт|Sprint)\s+v?\d+\.\d+(?:\.\d+)?\s*[—–-]\s*/gi, "")
+      .replace(/\s*\(?\bv?\d+\.\d+\.\d+\b\)?/gi, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
   function showToast(message) {
     const el = document.getElementById("toast");
     if (!el) return;
@@ -352,16 +371,6 @@
     const metrics = data.metrics || {};
     const systems = getPublicSystems(data);
 
-    const phaseEl = document.getElementById("hero-phase");
-    if (phaseEl) phaseEl.textContent = tText(project.phase) || "—";
-
-    const engineEl = document.getElementById("hero-engine");
-    if (engineEl) {
-      const engineText = tText(project.engine);
-      engineEl.textContent = engineText;
-      engineEl.hidden = !engineText;
-    }
-
     const updatedEl = document.getElementById("hero-updated");
     const syncDot = document.getElementById("hero-sync-dot");
     const ts = data.generatedAt || project.lastActivityDate || project.lastCommitDate;
@@ -376,22 +385,19 @@
       syncDot.classList.toggle("is-static", !state.sseConnected);
     }
 
-    const verCur = document.getElementById("hero-version-current");
-    const verNext = document.getElementById("hero-version-next");
-    if (verCur) verCur.textContent = project.version ? `v${String(project.version).replace(/^v/i, "")}` : "—";
-    if (verNext) {
-      const next = project.nextVersion ? `v${String(project.nextVersion).replace(/^v/i, "")}` : "";
-      verNext.textContent = next;
-      verNext.hidden = !next;
-      const arrow = verNext.previousElementSibling;
-      if (arrow) arrow.hidden = !next;
+    const entries = Array.isArray(data.releases) ? data.releases : [];
+    const latestDate = entries[0]?.date || project.lastActivityDate || project.lastCommitDate || data.generatedAt;
+    const stageDateEl = document.getElementById("hero-stage-date");
+    if (stageDateEl) {
+      stageDateEl.textContent = latestDate ? formatDateOnly(latestDate) : "—";
+      if (latestDate) stageDateEl.setAttribute("datetime", String(latestDate).slice(0, 10));
     }
 
-    const activityEl = document.getElementById("hero-activity-note");
-    if (activityEl) {
-      activityEl.textContent = project.lastCommitDate
-        ? `${ui("hero.lastCommit")}: ${formatDateOnly(project.lastCommitDate)}`
-        : "—";
+    const stageNameEl = document.getElementById("hero-stage-name");
+    if (stageNameEl) {
+      const rawStage = tText(data.currentWork?.sprintTitle) || tText(entries[0]?.title);
+      const cleanStage = stripVersionTokens(rawStage);
+      stageNameEl.textContent = cleanStage || "—";
     }
 
     const pct = clampPercent(project.overallProgress);
@@ -473,7 +479,7 @@
 
     const sprintTitleEl = document.getElementById("sprint-title-display");
     if (sprintTitleEl) {
-      sprintTitleEl.textContent = tText(cw.sprintTitle) || "";
+      sprintTitleEl.textContent = stripVersionTokens(tText(cw.sprintTitle));
       sprintTitleEl.hidden = !sprintTitleEl.textContent;
     }
 
@@ -718,36 +724,38 @@
       .join("");
   }
 
-  function renderReleases(data) {
-    const timeline = document.getElementById("releases-timeline");
+  function renderTimeline(data) {
+    const timeline = document.getElementById("devlog-timeline");
     if (!timeline) return;
 
-    const releases = Array.isArray(data.releases) ? data.releases : [];
-    if (!releases.length) {
+    const entries = Array.isArray(data.releases) ? data.releases : [];
+    if (!entries.length) {
       timeline.innerHTML = "";
       return;
     }
 
-    timeline.innerHTML = releases
-      .map((rel) => {
-        const isWip = rel.status === "in_progress";
-        const badgeText = isWip ? ui("releases.inProgressBadge") : ui("releases.releasedBadge");
+    timeline.innerHTML = entries
+      .map((entry) => {
+        const isWip = entry.status === "in_progress";
+        const badgeText = isWip ? ui("timeline.inProgressBadge") : ui("timeline.doneBadge");
         const badgeClass = isWip ? "status-badge-in_progress" : "status-badge-done";
-        const versionStr = rel.version ? `v${String(rel.version).replace(/^v/i, "")}` : "";
-        const dateStr = rel.date ? formatDateOnly(rel.date) : "";
-        const highlights = Array.isArray(rel.highlights) ? rel.highlights.map((h) => tText(h)).filter(Boolean) : [];
+        const dateStr = entry.date ? formatLongDate(entry.date) : "";
+        const dateAttr = entry.date ? String(entry.date).slice(0, 10) : "";
+        const cleanTitle = stripVersionTokens(tText(entry.title));
+        const highlights = Array.isArray(entry.highlights)
+          ? entry.highlights.map((h) => stripVersionTokens(tText(h))).filter(Boolean)
+          : [];
 
         return `
           <li class="timeline-item ${isWip ? "is-wip" : ""}">
             <div class="timeline-head">
-              <span class="release-version">${escapeHtml(versionStr)}</span>
+              ${dateStr ? `<time class="timeline-date" datetime="${escapeHtml(dateAttr)}">${escapeHtml(dateStr)}</time>` : ""}
               <span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
-              ${dateStr ? `<span class="release-date">${escapeHtml(dateStr)}</span>` : ""}
             </div>
-            ${tText(rel.title) ? `<h3 class="release-title">${escapeHtml(tText(rel.title))}</h3>` : ""}
+            ${cleanTitle ? `<h3 class="timeline-title">${escapeHtml(cleanTitle)}</h3>` : ""}
             ${
               highlights.length
-                ? `<ul class="release-highlights">${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
+                ? `<ul class="timeline-highlights">${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
                 : ""
             }
           </li>
@@ -762,7 +770,7 @@
       renderHero(state.data);
       renderCurrentWork(state.data);
       renderSystems(state.data);
-      renderReleases(state.data);
+      renderTimeline(state.data);
     }
   }
 

@@ -1,100 +1,62 @@
 (() => {
   "use strict";
 
-  const BENZEJI_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
-    <defs>
-      <linearGradient id="bz-mark-grad" x1="8" y1="5" x2="57" y2="59" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#BF4342"/>
-        <stop offset=".52" stop-color="#E6584B"/>
-        <stop offset="1" stop-color="#7D2731"/>
-      </linearGradient>
-    </defs>
-    <path fill="#0B0D12" d="M12 4h31l9 9v13l-6 6 8 8v11l-9 9H12L5 53V11z"/>
-    <path fill="url(#bz-mark-grad)" d="M16 12h24l5 5v8l-5 5H16zm0 24h27l4 4v7l-5 5H16zm8-16v4h13l2-2-2-2zm0 24v4h15l2-2-2-2z"/>
-  </svg>`;
-
-  const CHECK_CROSS_SVG = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/></svg>`;
-
-  const FRAME_ASSETS = {
-    card: "./assets/obs-frame-card.png",
-    bar: "./assets/obs-frame-bar.png",
-    sidebar: "./assets/obs-frame-sidebar.png",
+  const ASSET_VER = "hud4";
+  const ASSETS = {
+    card: `./assets/obs-frame-card.png?v=${ASSET_VER}`,
+    bar: `./assets/obs-frame-bar.png?v=${ASSET_VER}`,
+    sidebar: `./assets/obs-frame-sidebar.png?v=${ASSET_VER}`,
+    sun: `./assets/obs-frame-sun.png?v=${ASSET_VER}`,
   };
+
+  /* Concise stream-readable names by system ID (graceful fallback to sys.title) */
+  const SHORT_SYSTEM_NAMES = {
+    core: { ru: "Сохранения и база", en: "Core & Saves" },
+    movement: { ru: "Движение и камера", en: "Movement & Camera" },
+    survival: { ru: "Выживание", en: "Survival" },
+    inventory: { ru: "Инвентарь и лут", en: "Inventory & Loot" },
+    electricity: { ru: "Электричество", en: "Electricity" },
+    combat: { ru: "Стрельба и бой", en: "Combat" },
+    "audio-fx": { ru: "Графика и звук", en: "Audio & FX" },
+    vehicles: { ru: "Транспорт", en: "Vehicles" },
+    zombies: { ru: "ИИ врагов", en: "Enemy AI" },
+    world: { ru: "Игровой мир", en: "Game World" },
+    "ui-settings": { ru: "Интерфейс", en: "UI & Menus" },
+  };
+
+  /* Crisp HUD check icon for completed systems */
+  const DONE_CHECK_SVG = `<svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path d="M2.6 7.3 L5.6 10.2 L11.4 3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
 
   const I18N = {
     ru: {
-      devProgress: "Базовые системы",
-      progressShort: "Базовые системы",
-      nowWorking: "Сейчас в работе",
-      liveBadge: "В работе",
-      slideSprint: "В работе // Спринт",
-      slideDone: "Сделано в игре",
-      slideBuild: "Прогресс билда",
-      sysActive: "SYS // ACTIVE",
-      sysLive: "LIVE // SSE",
-      wip: "В работе",
-      next: "Далее",
+      overallLabel: "Готовность систем",
+      overallShort: "Системы",
+      systemsReady: (done, total) => `${done}/${total} готово`,
+      liveLabel: "Сейчас на стриме",
+      nowLabel: "Сейчас",
+      taskLabel: "Задача",
+      inWork: "В работе",
       done: "Готово",
-      systemsReady: "Систем готово",
-      ofTotal: "из",
-      vehicles: "Авто",
-      items: "Предметы",
-      doneStat: "Готово",
-      wipStat: "В работе",
-      recentlyDone: "Недавно готово",
-      activeTasks: "Активные задачи",
-      gameSystems: "Системы игры",
-      barDone: "Сделано",
-      barBuild: "Билд",
-      barRecent: "Готово",
-      barSprint: "Спринт",
-      loadingTitle: "Загрузка статуса Project Zarya…",
-      loadingSub: "Подключение к данным прогресса",
-      errorTitle: "Ожидание данных статуса",
-      errorSub: "Обновите статус виджета",
-      noTasks: "Активных задач пока нет",
-      noRecent: "Завершённых задач пока нет",
-      telemetryVehicles: "авто",
-      telemetryItems: "предм.",
-      telemetryDone: "готово",
-      telemetryWip: "в работе",
+      doneTag: "Готово",
+      wipTag: "В работе",
+      loadingTitle: "Загрузка Project Zarya…",
+      errorTitle: "Ожидание данных",
     },
     en: {
-      devProgress: "Core Systems",
-      progressShort: "Core Systems",
-      nowWorking: "In Progress Now",
-      liveBadge: "Live",
-      slideSprint: "In Progress // Sprint",
-      slideDone: "Done in Game",
-      slideBuild: "Build Progress",
-      sysActive: "SYS // ACTIVE",
-      sysLive: "LIVE // SSE",
-      wip: "WIP",
-      next: "Next",
+      overallLabel: "Systems Ready",
+      overallShort: "Systems",
+      systemsReady: (done, total) => `${done}/${total} done`,
+      liveLabel: "Live on Stream",
+      nowLabel: "Now",
+      taskLabel: "Task",
+      inWork: "In Progress",
       done: "Done",
-      systemsReady: "Systems ready",
-      ofTotal: "of",
-      vehicles: "Vehicles",
-      items: "Items",
-      doneStat: "Done",
-      wipStat: "Active",
-      recentlyDone: "Recently Done",
-      activeTasks: "Active Tasks",
-      gameSystems: "Game Systems",
-      barDone: "Done",
-      barBuild: "Build",
-      barRecent: "Completed",
-      barSprint: "Sprint",
-      loadingTitle: "Loading Project Zarya status…",
-      loadingSub: "Connecting to progress data",
-      errorTitle: "Waiting for status data",
-      errorSub: "Waiting for progress sync",
-      noTasks: "No active tasks listed",
-      noRecent: "No recently completed items yet",
-      telemetryVehicles: "vehicles",
-      telemetryItems: "items",
-      telemetryDone: "done",
-      telemetryWip: "in progress",
+      doneTag: "Done",
+      wipTag: "Active",
+      loadingTitle: "Loading Project Zarya…",
+      errorTitle: "Waiting for data",
     },
   };
 
@@ -167,39 +129,16 @@
     return stripVersionRefs(pickText(val, lang));
   }
 
+  function getShortSystemName(sys, lang) {
+    const mapped = sys && sys.id ? SHORT_SYSTEM_NAMES[sys.id] : null;
+    if (mapped) return mapped[lang] || mapped.ru || mapped.en;
+    return pickCleanText(sys?.title, lang);
+  }
+
   function clampPct(value) {
     const n = Number(value);
     if (!Number.isFinite(n)) return 0;
     return Math.max(0, Math.min(100, Math.round(n)));
-  }
-
-  function formatShortDate(iso, lang) {
-    if (!iso) return "";
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return String(iso).slice(5, 10);
-    try {
-      return date.toLocaleDateString(lang === "ru" ? "ru-RU" : "en-US", {
-        day: "2-digit",
-        month: "short",
-      });
-    } catch {
-      return String(iso).slice(0, 10);
-    }
-  }
-
-  function renderSegmentedBar(pct, count = 25) {
-    const clamped = clampPct(pct);
-    const litCount = clamped > 0 ? Math.max(1, Math.round((clamped / 100) * count)) : 0;
-    let html = `<div class="obs-seg-trough" style="--seg-count:${count}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${clamped}">`;
-    for (let i = 0; i < count; i += 1) {
-      let cls = "obs-seg";
-      if (i < litCount) {
-        cls = i === litCount - 1 && clamped < 100 ? "obs-seg is-lit is-head" : "obs-seg is-lit";
-      }
-      html += `<span class="${cls}"></span>`;
-    }
-    html += `</div>`;
-    return html;
   }
 
   function buildDataSignature(data) {
@@ -208,11 +147,11 @@
       return JSON.stringify({
         g: data.generatedAt,
         p: data.project?.overallProgress,
+        ph: data.project?.phase,
         f: data.streamFocus,
         cw: data.currentWork?.inProgress?.length,
-        cw0: data.currentWork?.inProgress?.[0]?.id,
-        rd0: data.currentWork?.recentlyDone?.[0]?.id,
-        m: data.metrics,
+        up: data.currentWork?.upNext?.length,
+        sys: (data.systems || []).map((s) => `${s.id}:${s.status}:${s.progress}`),
       });
     } catch {
       return String(data.generatedAt || Date.now());
@@ -245,86 +184,193 @@
     flashTimer: null,
   };
 
-  function getActiveFocus(data) {
-    const focus = data.streamFocus || {};
+  function getVisibleSystems(data) {
+    const raw = Array.isArray(data.systems) ? data.systems : [];
+    return raw.filter((s) => s && s.status !== "planned");
+  }
+
+  function getInProgressSystems(data) {
+    return getVisibleSystems(data)
+      .filter((s) => s.status === "in_progress")
+      .sort((a, b) => clampPct(b.progress) - clampPct(a.progress));
+  }
+
+  function getDoneSystems(data) {
+    return getVisibleSystems(data).filter((s) => s.status === "done");
+  }
+
+  function getSystemsCount(data) {
+    const visible = getVisibleSystems(data);
+    const done = visible.filter((s) => s.status === "done").length;
+    const total = visible.length || Number(data.metrics?.systemsTotal) || 0;
+    return { done, total };
+  }
+
+  function getPublicKanbanItems(data) {
     const cw = data.currentWork || {};
     const inProg = Array.isArray(cw.inProgress) ? cw.inProgress : [];
     const upNext = Array.isArray(cw.upNext) ? cw.upNext : [];
+    return [...inProg, ...upNext].filter((item) => item && item.source === "kanban");
+  }
 
+  function getActiveFocus(data) {
+    const focus = data.streamFocus || {};
     if (focus.active && pickCleanText(focus.title, config.lang)) {
       return {
         isLiveFocus: true,
-        label: pickCleanText(focus.label, config.lang) || t.nowWorking,
+        label: pickCleanText(focus.label, config.lang) || t.liveLabel,
         title: pickCleanText(focus.title, config.lang),
         note: pickCleanText(focus.note, config.lang),
         progress: Number.isFinite(Number(focus.progress)) ? clampPct(focus.progress) : null,
       };
     }
 
-    const fallbackTask = inProg[0] || upNext[0];
-    if (fallbackTask) {
+    const kanban = getPublicKanbanItems(data)[0];
+    if (kanban) {
       return {
         isLiveFocus: false,
-        label: t.nowWorking,
-        title: pickCleanText(fallbackTask.title, config.lang),
-        note: pickCleanText(cw.sprintTitle, config.lang),
+        label: t.nowLabel,
+        title: pickCleanText(kanban.title, config.lang),
+        note: pickCleanText(kanban.tag, config.lang),
         progress: null,
+      };
+    }
+
+    const topWip = getInProgressSystems(data)[0];
+    if (topWip) {
+      return {
+        isLiveFocus: false,
+        label: t.nowLabel,
+        title: getShortSystemName(topWip, config.lang),
+        note: pickCleanText(topWip.summary, config.lang),
+        progress: clampPct(topWip.progress),
       };
     }
 
     return {
       isLiveFocus: false,
-      label: t.nowWorking,
-      title: pickCleanText(cw.sprintTitle, config.lang) || (data.project?.name || "Project Zarya"),
+      label: t.nowLabel,
+      title: data.project?.name || "Project Zarya",
       note: "",
       progress: null,
     };
   }
 
-  function getVisibleSystems(data) {
-    const raw = Array.isArray(data.systems) ? data.systems : [];
-    return raw.filter((s) => s && s.status !== "planned");
+  function getActiveRows(data, maxCount) {
+    const rows = [];
+    const kanban = getPublicKanbanItems(data);
+    for (const item of kanban) {
+      if (rows.length >= maxCount) break;
+      rows.push({
+        label: pickCleanText(item.title, config.lang),
+        pct: null,
+        isKanban: true,
+      });
+    }
+    const wipSystems = getInProgressSystems(data);
+    for (const sys of wipSystems) {
+      if (rows.length >= maxCount) break;
+      rows.push({
+        label: getShortSystemName(sys, config.lang),
+        pct: clampPct(sys.progress),
+        isKanban: false,
+      });
+    }
+    return rows.slice(0, maxCount);
   }
 
-  function getCombinedTasks(data, maxCount) {
-    const cw = data.currentWork || {};
-    const inProg = Array.isArray(cw.inProgress) ? cw.inProgress : [];
-    const upNext = Array.isArray(cw.upNext) ? cw.upNext : [];
-    const list = [];
+  function renderHeaderBlock(data) {
+    const project = data.project || {};
+    const overall = clampPct(project.overallProgress);
+    const phase = pickCleanText(project.phase, config.lang);
+    const counts = getSystemsCount(data);
+    const breakdown = counts.total > 0 ? t.systemsReady(counts.done, counts.total) : "";
 
-    for (const item of inProg) {
-      list.push({ ...item, _kind: "wip" });
-    }
-    if (list.length < maxCount) {
-      for (const item of upNext) {
-        if (list.length >= maxCount) break;
-        list.push({ ...item, _kind: "next" });
-      }
-    }
-    if (list.length < Math.min(3, maxCount)) {
-      const wipSystems = getVisibleSystems(data).filter((s) => s.status === "in_progress");
-      for (const sys of wipSystems) {
-        if (list.length >= maxCount) break;
-        const pct = clampPct(sys.progress);
-        list.push({
-          title: sys.title,
-          tag: `${pct}%`,
-          priority: "medium",
-          _kind: "wip",
-        });
-      }
-    }
-    return list.slice(0, maxCount);
+    return `
+      <header class="obs-top-block">
+        <div class="obs-brand-row">
+          <div class="obs-brand-left">
+            <img class="obs-sun-img" src="${ASSETS.sun}" alt="" aria-hidden="true">
+            <h1 class="obs-title-line">PROJECT ZARYA</h1>
+          </div>
+          ${phase ? `<span class="obs-phase-pill">${escapeHtml(phase)}</span>` : ""}
+        </div>
+
+        <div class="obs-divider" aria-hidden="true"></div>
+
+        <div class="obs-overall-block">
+          <div class="obs-overall-meta">
+            <div class="obs-overall-labels">
+              <span class="obs-overall-title">${escapeHtml(t.overallLabel)}</span>
+              ${breakdown ? `<span class="obs-overall-count">${escapeHtml(breakdown)}</span>` : ""}
+            </div>
+            <span class="obs-overall-pct">${overall}%</span>
+          </div>
+          <div class="obs-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${overall}">
+            <div class="obs-meter-fill" style="width:${overall}%"></div>
+            <div class="obs-meter-ticks" aria-hidden="true"></div>
+          </div>
+        </div>
+      </header>`;
   }
 
-  function getRecentHighlights(data, maxCount) {
-    const cw = data.currentWork || {};
-    const recent = Array.isArray(cw.recentlyDone) ? cw.recentlyDone : [];
-    if (recent.length) return recent.slice(0, maxCount);
-    return getVisibleSystems(data)
-      .filter((s) => s.status === "done")
-      .slice(0, maxCount)
-      .map((s) => ({ title: s.title, completedAt: s.updatedAt || "" }));
+  function renderFocusCard(focus) {
+    const hasProgress = focus.progress !== null && focus.progress > 0;
+    const hasNote = Boolean(focus.note);
+
+    return `
+      <section class="obs-focus-card">
+        <div class="obs-focus-head">
+          <span class="obs-focus-badge">
+            <span class="obs-live-dot" aria-hidden="true"></span>
+            ${escapeHtml(focus.label)}
+          </span>
+          ${hasProgress ? `
+            <span class="obs-focus-progress-chip">
+              <span class="obs-focus-progress-key">${escapeHtml(t.taskLabel)}</span>
+              <span class="obs-focus-progress-val">${focus.progress}%</span>
+            </span>` : ""}
+        </div>
+        <p class="obs-focus-title">${escapeHtml(focus.title)}</p>
+        ${hasNote ? `<p class="obs-focus-note">${escapeHtml(focus.note)}</p>` : ""}
+        ${hasProgress ? `
+          <div class="obs-focus-bar" aria-hidden="true">
+            <div class="obs-focus-bar-fill" style="width:${focus.progress}%"></div>
+          </div>` : ""}
+      </section>`;
+  }
+
+  function renderWipRow(row) {
+    if (row.pct !== null) {
+      return `
+        <li class="obs-wip-row">
+          <div class="obs-wip-top">
+            <span class="obs-wip-name">${escapeHtml(row.label)}</span>
+            <span class="obs-wip-pct">${row.pct}%</span>
+          </div>
+          <div class="obs-mini-track" aria-hidden="true">
+            <div class="obs-mini-fill" style="width:${row.pct}%"></div>
+          </div>
+        </li>`;
+    }
+
+    return `
+      <li class="obs-wip-row obs-wip-row-task">
+        <div class="obs-wip-top">
+          <span class="obs-wip-bullet" aria-hidden="true"></span>
+          <span class="obs-wip-name">${escapeHtml(row.label)}</span>
+          <span class="obs-wip-tag">${escapeHtml(t.wipTag)}</span>
+        </div>
+      </li>`;
+  }
+
+  function renderDoneRow(sys) {
+    return `
+      <li class="obs-done-row">
+        <span class="obs-done-icon" aria-hidden="true">${DONE_CHECK_SVG}</span>
+        <span class="obs-done-name">${escapeHtml(getShortSystemName(sys, config.lang))}</span>
+        <span class="obs-done-badge">${escapeHtml(t.doneTag)}</span>
+      </li>`;
   }
 
   function renderStateScreen(kind) {
@@ -332,250 +378,196 @@
     root.innerHTML = `
       <div class="obs-shadow-wrap">
         <div class="obs-state-card">
-          ${isError ? `<span class="obs-mark-inline">${BENZEJI_MARK_SVG}</span>` : `<span class="obs-spinner" aria-hidden="true"></span>`}
-          <div class="obs-state-text">
-            <span class="obs-state-title">${escapeHtml(isError ? t.errorTitle : t.loadingTitle)}</span>
-            <span class="obs-state-sub">${escapeHtml(isError ? t.errorSub : t.loadingSub)}</span>
-          </div>
+          ${isError ? `<img class="obs-sun-img" style="width:40px;height:25px" src="${ASSETS.sun}" alt="">` : `<span class="obs-spinner" aria-hidden="true"></span>`}
+          <span class="obs-state-title">${escapeHtml(isError ? t.errorTitle : t.loadingTitle)}</span>
         </div>
       </div>`;
   }
 
   /* ------------------------------------------------------------------------
-     LAYOUT 1: CARD (440x460 px Nano Banana tactical chassis)
+     LAYOUT 1: CARD (440x460 px, OBS recommended 460x480 px)
      ------------------------------------------------------------------------ */
   function renderCard(data) {
-    const project = data.project || {};
-    const metrics = data.metrics || {};
-    const cw = data.currentWork || {};
-    const systems = getVisibleSystems(data);
-    const overall = clampPct(project.overallProgress);
-    const phase = pickCleanText(project.phase, config.lang);
     const focus = getActiveFocus(data);
+    const activeRows = getActiveRows(data, 4);
+    const doneSystems = getDoneSystems(data);
+    const wipTotal = getInProgressSystems(data).length || activeRows.length;
 
-    const tasks = getCombinedTasks(data, 4);
-    const doneSystems = systems.filter((s) => s.status === "done");
-    const wipSystems = systems.filter((s) => s.status === "in_progress");
-    const sysDoneCount = Number.isFinite(Number(metrics.systemsDone)) ? metrics.systemsDone : doneSystems.length;
-    const sysInProgCount = Number.isFinite(Number(metrics.systemsInProgress)) ? metrics.systemsInProgress : wipSystems.length;
-    const sysTotalCount = Number.isFinite(Number(metrics.systemsTotal)) ? metrics.systemsTotal : systems.length;
-    const recentlyDone = getRecentHighlights(data, 3);
-    const sprintTitle = pickCleanText(cw.sprintTitle, config.lang);
-    const sysStatusLabel = state.sseConnected ? t.sysLive : t.sysActive;
-
-    // Build dynamic slide list:
-    // Slide 0: In Progress / Sprint
-    // Slide 1..N: Done in Game (single-column full-width rows, 4 per page if >5 so ZERO truncation)
-    // Last Slide: Build Progress (4 telemetry cells + recent completions)
     const slides = [];
 
-    // Slide 1: In Progress / Sprint
-    const allowClamp2 = tasks.length <= 3;
-    const sprintHtml = tasks.length
-      ? `<ul class="obs-checklist">
-          ${tasks.map((item) => {
-            const boxCls = item._kind === "wip" ? "obs-tac-box is-wip" : "obs-tac-box is-next";
-            const tag = pickCleanText(item.tag, config.lang);
-            return `
-              <li class="obs-check-row ${allowClamp2 ? "is-multiline" : ""}">
-                <span class="${boxCls}" aria-hidden="true"></span>
-                <span class="obs-check-text ${allowClamp2 ? "is-clamp2" : "is-single"}">${escapeHtml(pickCleanText(item.title, config.lang))}</span>
-                ${tag ? `<span class="obs-row-meta ${item._kind === "wip" ? "is-ember" : ""}">${escapeHtml(tag)}</span>` : ""}
-              </li>`;
-          }).join("")}
-        </ul>
-        ${sprintTitle
-          ? `<div class="obs-deck-foot">
-              <span>${escapeHtml(sprintTitle)}</span>
-              <strong>${escapeHtml(sysInProgCount)} ${escapeHtml(t.telemetryWip)}</strong>
-            </div>`
-          : ""}`
-      : `<div class="obs-empty-note">${escapeHtml(t.noTasks)}</div>`;
+    // Slide 0: В работе (with horizontal mini progress bars)
+    slides.push({
+      group: "wip",
+      page: 1,
+      pageCount: 1,
+      html: `<ul class="obs-wip-list">${activeRows.map(renderWipRow).join("")}</ul>`,
+    });
 
-    slides.push({ title: t.slideSprint, html: sprintHtml });
-
-    // Done systems — full-width single-column checklist rows (NO 2-column pills, ZERO truncation!)
-    const donePerPage = doneSystems.length <= 5 ? 5 : 4;
+    // Slides 1..N: Готово (emerald checkmark rows, 4 per page)
+    const donePerPage = 4;
     const donePages = Math.max(1, Math.ceil(doneSystems.length / donePerPage));
     for (let p = 0; p < donePages; p += 1) {
       const slice = doneSystems.slice(p * donePerPage, p * donePerPage + donePerPage);
-      const pageLabel = donePages > 1 ? `${t.slideDone} [${p + 1}/${donePages}]` : t.slideDone;
-      const doneHtml = `
-        <ul class="obs-checklist">
-          ${slice.map((sys) => `
-            <li class="obs-check-row">
-              <span class="obs-tac-box is-done" aria-hidden="true">${CHECK_CROSS_SVG}</span>
-              <span class="obs-check-text is-single">${escapeHtml(pickCleanText(sys.title, config.lang))}</span>
-            </li>`).join("")}
-        </ul>
-        <div class="obs-deck-foot">
-          <span>${escapeHtml(t.systemsReady)}</span>
-          <strong>${escapeHtml(sysDoneCount)} ${escapeHtml(t.ofTotal)} ${escapeHtml(sysTotalCount)}</strong>
-        </div>`;
-      slides.push({ title: pageLabel, html: doneHtml });
+      slides.push({
+        group: "done",
+        page: p + 1,
+        pageCount: donePages,
+        html: `<ul class="obs-done-list">${slice.map(renderDoneRow).join("")}</ul>`,
+      });
     }
 
-    // Final Slide: Build Progress (4 clean telemetry tiles + recently done single-column rows)
-    const buildHtml = `
-      <div class="obs-metrics-grid">
-        <div class="obs-metric-tile">
-          <span class="obs-metric-val">${escapeHtml(metrics.vehicles ?? 0)}</span>
-          <span class="obs-metric-lbl">${escapeHtml(t.vehicles)}</span>
-        </div>
-        <div class="obs-metric-tile">
-          <span class="obs-metric-val">${escapeHtml(metrics.items ?? 0)}</span>
-          <span class="obs-metric-lbl">${escapeHtml(t.items)}</span>
-        </div>
-        <div class="obs-metric-tile">
-          <span class="obs-metric-val">${escapeHtml(sysDoneCount)}/${escapeHtml(sysTotalCount)}</span>
-          <span class="obs-metric-lbl">${escapeHtml(t.doneStat)}</span>
-        </div>
-        <div class="obs-metric-tile">
-          <span class="obs-metric-val">${escapeHtml(sysInProgCount)}</span>
-          <span class="obs-metric-lbl">${escapeHtml(t.wipStat)}</span>
-        </div>
-      </div>
-      <ul class="obs-checklist">
-        ${recentlyDone.length
-          ? recentlyDone.slice(0, 3).map((item) => `
-            <li class="obs-check-row">
-              <span class="obs-tac-box is-done" aria-hidden="true">${CHECK_CROSS_SVG}</span>
-              <span class="obs-check-text is-single">${escapeHtml(pickCleanText(item.title, config.lang))}</span>
-              ${item.completedAt ? `<span class="obs-row-meta">${escapeHtml(formatShortDate(item.completedAt, config.lang))}</span>` : ""}
-            </li>`).join("")
-          : `<li class="obs-empty-note">${escapeHtml(t.noRecent)}</li>`}
-      </ul>`;
-    slides.push({ title: t.slideBuild, html: buildHtml });
-
-    const slideTitles = slides.map((s) => s.title);
-    const activeSlide = state.slideIndex % slides.length;
-
-    const focusRailHtml = focus.isLiveFocus && focus.progress !== null && focus.progress > 0
-      ? `<div class="obs-focus-progress-rail"><div class="obs-focus-progress-fill" style="width:${focus.progress}%"></div></div>`
-      : "";
+    const activeSlideIdx = state.slideIndex % slides.length;
+    const activeMeta = slides[activeSlideIdx];
 
     root.innerHTML = `
       <div class="obs-shadow-wrap" id="obs-shadow-wrap">
-        <article class="obs-shell obs-card" id="obs-shell">
-          <div class="obs-backing" aria-hidden="true"></div>
-          <img class="obs-frame-plate" src="${FRAME_ASSETS.card}" alt="" aria-hidden="true">
+        <article class="obs-shell obs-card" id="obs-shell" data-active-group="${activeMeta.group}">
+          <div class="obs-solid-backing" aria-hidden="true"></div>
+          <img class="obs-frame-plate" src="${ASSETS.card}" alt="" aria-hidden="true">
           <div class="obs-content">
-            <header class="obs-head-block">
-              <div class="obs-head-top">
-                <div class="obs-brand-lockup">
-                  <span class="obs-mark-inline">${BENZEJI_MARK_SVG}</span>
-                  <h1 class="obs-title">PROJECT <span class="accent">ZARYA</span></h1>
-                </div>
-                <span class="obs-sys-tag">
-                  <span class="obs-cyan-diode" aria-hidden="true"></span>
-                  ${escapeHtml(sysStatusLabel)}
-                </span>
-              </div>
-              <div class="obs-header-rule" aria-hidden="true"></div>
-            </header>
-
-            <section class="obs-gauge-section">
-              <div class="obs-gauge-meta">
-                <span class="obs-gauge-label">${escapeHtml(t.devProgress)}</span>
-                ${phase ? `<span class="obs-gauge-phase">${escapeHtml(phase)}</span>` : ""}
-              </div>
-              <div class="obs-gauge-row">
-                <div class="obs-gauge-body">
-                  ${renderSegmentedBar(overall, 25)}
-                  <div class="obs-gauge-ruler" aria-hidden="true"></div>
-                </div>
-                <span class="obs-gauge-pct">${overall}<small>%</small></span>
-              </div>
-            </section>
-
-            <section class="obs-focus-box">
-              <div class="obs-focus-head">
-                <span class="obs-focus-label">
-                  <span class="obs-ember-sq" aria-hidden="true"></span>
-                  ${escapeHtml(focus.label)}
-                </span>
-                ${focus.isLiveFocus && focus.progress !== null ? `<span class="obs-focus-pct">${focus.progress}%</span>` : ""}
-              </div>
-              <div class="obs-focus-body">
-                <p class="obs-focus-title">${escapeHtml(focus.title)}</p>
-                ${focus.note ? `<p class="obs-focus-note">${escapeHtml(focus.note)}</p>` : ""}
-              </div>
-              ${focusRailHtml}
-            </section>
+            ${renderHeaderBlock(data)}
+            ${renderFocusCard(focus)}
 
             <section class="obs-deck-wrap">
               <div class="obs-deck-head">
-                <span class="obs-deck-title" id="obs-deck-title">${escapeHtml(slideTitles[activeSlide])}</span>
-                <div class="obs-deck-tabs" role="tablist">
-                  ${slideTitles.map((title, idx) => `
-                    <button
-                      type="button"
-                      class="obs-deck-tab ${idx === activeSlide ? "is-active" : ""}"
-                      data-slide-dot="${idx}"
-                      aria-label="${escapeHtml(title)}"
-                      aria-selected="${idx === activeSlide ? "true" : "false"}"></button>`).join("")}
+                <div class="obs-tab-strip" role="tablist">
+                  <button
+                    type="button"
+                    class="obs-tab-btn obs-tab-wip ${activeMeta.group === "wip" ? "is-active" : ""}"
+                    data-tab-group="wip"
+                    aria-selected="${activeMeta.group === "wip" ? "true" : "false"}">
+                    <span>${escapeHtml(t.inWork)}</span>
+                    <span class="obs-tab-count">${wipTotal}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="obs-tab-btn obs-tab-done ${activeMeta.group === "done" ? "is-active" : ""}"
+                    data-tab-group="done"
+                    aria-selected="${activeMeta.group === "done" ? "true" : "false"}">
+                    <span>${escapeHtml(t.done)}</span>
+                    <span class="obs-tab-count">${doneSystems.length}</span>
+                  </button>
+                </div>
+
+                <div class="obs-deck-pager" id="obs-deck-pager">
+                  ${renderDeckPager(slides, activeSlideIdx)}
                 </div>
               </div>
+
               <div class="obs-deck">
                 ${slides.map((s, idx) => `
-                  <div class="obs-slide ${idx === activeSlide ? "is-active" : ""}" data-slide="${idx}">${s.html}</div>`).join("")}
+                  <div class="obs-slide ${idx === activeSlideIdx ? "is-active" : ""}" data-slide="${idx}">${s.html}</div>`).join("")}
               </div>
             </section>
-
-            ${config.rotate > 0 ? `<div class="obs-timer-track"><div class="obs-timer-fill is-running" id="obs-timer-fill"></div></div>` : ""}
           </div>
+          ${config.rotate > 0
+            ? `<div class="obs-timer-track"><div class="obs-timer-fill is-running" id="obs-timer-fill"></div></div>`
+            : ""}
         </article>
       </div>`;
 
-    root.querySelectorAll("[data-slide-dot]").forEach((btn) => {
+    root.querySelectorAll("[data-tab-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.slideDot);
-        if (Number.isInteger(idx)) {
-          setActiveSlide(idx, slideTitles);
-          restartRotation(slideTitles.length, slideTitles);
+        const group = btn.dataset.tabGroup;
+        if (group === "wip") {
+          setActiveCardSlide(0, slides);
+          restartCardRotation(slides);
+        } else {
+          const current = slides[state.slideIndex % slides.length];
+          let nextIdx = slides.findIndex((s) => s.group === "done");
+          if (current && current.group === "done" && donePages > 1) {
+            const nextDone = (state.slideIndex % slides.length) + 1;
+            nextIdx = nextDone < slides.length ? nextDone : slides.findIndex((s) => s.group === "done");
+          }
+          if (nextIdx >= 0) {
+            setActiveCardSlide(nextIdx, slides);
+            restartCardRotation(slides);
+          }
         }
       });
     });
 
-    restartRotation(slides.length, slideTitles);
+    restartCardRotation(slides);
+  }
+
+  function renderDeckPager(slides, activeIdx) {
+    const meta = slides[activeIdx];
+    const pageText = meta && meta.group === "done" && meta.pageCount > 1
+      ? `<span class="obs-page-label">${meta.page}/${meta.pageCount}</span>`
+      : "";
+    const dots = slides.map((s, idx) => `
+      <span class="obs-page-dot ${s.group === "done" ? "is-done" : "is-wip"} ${idx === activeIdx ? "is-active" : ""}"></span>`).join("");
+    return `${pageText}<span class="obs-page-dots" aria-hidden="true">${dots}</span>`;
+  }
+
+  function setActiveCardSlide(nextIndex, slides) {
+    state.slideIndex = nextIndex;
+    const meta = slides[nextIndex] || slides[0];
+    const shell = document.getElementById("obs-shell");
+    if (shell && meta) {
+      shell.dataset.activeGroup = meta.group;
+    }
+
+    root.querySelectorAll("[data-slide]").forEach((el) => {
+      el.classList.toggle("is-active", Number(el.dataset.slide) === nextIndex);
+    });
+
+    root.querySelectorAll("[data-tab-group]").forEach((btn) => {
+      const active = meta && btn.dataset.tabGroup === meta.group;
+      btn.classList.toggle("is-active", Boolean(active));
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    const pager = document.getElementById("obs-deck-pager");
+    if (pager) {
+      pager.innerHTML = renderDeckPager(slides, nextIndex);
+    }
+
+    restartTimerAnimation();
+  }
+
+  function restartCardRotation(slides) {
+    clearInterval(state.rotateTimer);
+    clearTimeout(state.rotateTimer);
+    if (config.rotate <= 0 || slides.length <= 1) return;
+    restartTimerAnimation();
+    state.rotateTimer = setInterval(() => {
+      const next = (state.slideIndex + 1) % slides.length;
+      setActiveCardSlide(next, slides);
+    }, config.rotate * 1000);
   }
 
   /* ------------------------------------------------------------------------
-     LAYOUT 2: BAR (1260x88 px Nano Banana tactical ticker chassis)
+     LAYOUT 2: BAR (1260x92 px, OBS recommended 1272x104 px)
      ------------------------------------------------------------------------ */
   function renderBar(data) {
     const project = data.project || {};
-    const metrics = data.metrics || {};
-    const cw = data.currentWork || {};
-    const systems = getVisibleSystems(data);
     const overall = clampPct(project.overallProgress);
+    const counts = getSystemsCount(data);
+    const breakdown = counts.total > 0 ? t.systemsReady(counts.done, counts.total) : "";
     const focus = getActiveFocus(data);
-
-    const doneSystems = systems.filter((s) => s.status === "done");
-    const wipSystems = systems.filter((s) => s.status === "in_progress");
-    const doneNames = doneSystems.slice(0, 4).map((s) => pickCleanText(s.title, config.lang)).join(" · ");
-    const sysDoneCount = Number.isFinite(Number(metrics.systemsDone)) ? metrics.systemsDone : doneSystems.length;
-    const sysInProgCount = Number.isFinite(Number(metrics.systemsInProgress)) ? metrics.systemsInProgress : wipSystems.length;
-    const sysTotalCount = Number.isFinite(Number(metrics.systemsTotal)) ? metrics.systemsTotal : systems.length;
-    const latestDoneItem = getRecentHighlights(data, 1)[0];
-    const latestDone = latestDoneItem ? pickCleanText(latestDoneItem.title, config.lang) : "";
-    const sprintTitle = pickCleanText(cw.sprintTitle, config.lang).replace(/^(?:спринт|sprint)\s*[—–:-]\s*/i, "");
+    const wipSystems = getInProgressSystems(data);
+    const doneSystems = getDoneSystems(data);
     const phase = pickCleanText(project.phase, config.lang);
+    const barSub = phase && breakdown ? `${phase} · ${breakdown}` : (breakdown || phase);
+    const hasFocusPct = focus.progress !== null && focus.progress > 0;
 
     const tickerItems = [];
-    if (doneNames) {
-      tickerItems.push({ tag: t.barDone, cls: "", text: doneNames });
+    for (const sys of wipSystems) {
+      tickerItems.push({
+        kind: "wip",
+        kicker: t.inWork,
+        text: getShortSystemName(sys, config.lang),
+        pct: clampPct(sys.progress),
+      });
     }
-    tickerItems.push({
-      tag: t.barBuild,
-      cls: "is-cyan",
-      text: `${metrics.vehicles ?? 0} ${t.telemetryVehicles} · ${metrics.items ?? 0} ${t.telemetryItems} · ${sysDoneCount}/${sysTotalCount} ${t.telemetryDone} · ${sysInProgCount} ${t.telemetryWip}`,
-    });
-    if (latestDone) {
-      tickerItems.push({ tag: t.barRecent, cls: "", text: latestDone });
-    }
-    if (sprintTitle) {
-      tickerItems.push({ tag: t.barSprint, cls: "is-crimson", text: sprintTitle });
+    for (const sys of doneSystems) {
+      tickerItems.push({
+        kind: "done",
+        kicker: t.done,
+        text: getShortSystemName(sys, config.lang),
+        pct: 100,
+      });
     }
 
     const activeIdx = tickerItems.length ? state.slideIndex % tickerItems.length : 0;
@@ -583,46 +575,58 @@
     root.innerHTML = `
       <div class="obs-shadow-wrap" id="obs-shadow-wrap">
         <div class="obs-shell obs-bar" id="obs-shell">
-          <div class="obs-backing" aria-hidden="true"></div>
-          <img class="obs-frame-plate" src="${FRAME_ASSETS.bar}" alt="" aria-hidden="true">
+          <div class="obs-solid-backing" aria-hidden="true"></div>
+          <img class="obs-frame-plate" src="${ASSETS.bar}" alt="" aria-hidden="true">
           <div class="obs-content">
             <div class="obs-bar-brand">
-              <span class="obs-mark-inline">${BENZEJI_MARK_SVG}</span>
-              <div class="obs-bar-brand-text">
-                <span class="obs-title">PROJECT <span class="accent">ZARYA</span></span>
-                <span class="obs-bar-phase">${escapeHtml(phase || project.studio || "Benzeji Games")}</span>
+              <img class="obs-sun-img" src="${ASSETS.sun}" alt="" aria-hidden="true">
+              <div class="obs-bar-brand-copy">
+                <span class="obs-bar-title">PROJECT ZARYA</span>
+                ${barSub ? `<span class="obs-bar-sub">${escapeHtml(barSub)}</span>` : ""}
               </div>
             </div>
 
             <span class="obs-bar-sep" aria-hidden="true"></span>
 
-            <div class="obs-bar-gauge">
-              <div class="obs-bar-gauge-top">
-                <span class="obs-bar-gauge-lbl">${escapeHtml(t.progressShort)}</span>
-                <span class="obs-bar-gauge-pct">${overall}%</span>
+            <div class="obs-bar-progress">
+              <div class="obs-bar-meter-col">
+                <span class="obs-bar-meter-label">${escapeHtml(t.overallLabel)}</span>
+                <div class="obs-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${overall}">
+                  <div class="obs-meter-fill" style="width:${overall}%"></div>
+                  <div class="obs-meter-ticks" aria-hidden="true"></div>
+                </div>
               </div>
-              ${renderSegmentedBar(overall, 18)}
+              <span class="obs-bar-progress-pct">${overall}%</span>
             </div>
 
             <span class="obs-bar-sep" aria-hidden="true"></span>
 
             <div class="obs-bar-focus">
               <span class="obs-bar-badge">
-                <span class="obs-ember-sq" aria-hidden="true"></span>
-                ${escapeHtml(t.liveBadge)}${focus.isLiveFocus && focus.progress !== null && focus.progress > 0 ? ` · ${focus.progress}%` : ""}
+                <span class="obs-live-dot" aria-hidden="true"></span>
+                ${escapeHtml(t.nowLabel)}${hasFocusPct ? ` · ${focus.progress}%` : ""}
               </span>
-              <span class="obs-bar-focus-text">
-                ${escapeHtml(focus.title)}${focus.note ? `<span class="obs-bar-focus-note">— ${escapeHtml(focus.note)}</span>` : ""}
-              </span>
+              <div class="obs-bar-focus-copy">
+                <span class="obs-bar-focus-text">${escapeHtml(focus.title)}</span>
+                ${focus.note ? `<span class="obs-bar-focus-note">${escapeHtml(focus.note)}</span>` : ""}
+              </div>
             </div>
 
             <span class="obs-bar-sep" aria-hidden="true"></span>
 
             <div class="obs-bar-ticker">
               ${tickerItems.map((item, idx) => `
-                <div class="obs-bar-slide ${idx === activeIdx ? "is-active" : ""}" data-slide="${idx}">
-                  <span class="obs-bar-slide-tag ${item.cls}">${escapeHtml(item.tag)}</span>
+                <div class="obs-bar-slide ${item.kind === "done" ? "is-done" : "is-wip"} ${idx === activeIdx ? "is-active" : ""}" data-slide="${idx}">
+                  <div class="obs-bar-slide-top">
+                    <span class="obs-bar-slide-kicker">${escapeHtml(item.kicker)}</span>
+                    ${item.kind === "done"
+                      ? `<span class="obs-bar-slide-done">${DONE_CHECK_SVG}</span>`
+                      : `<span class="obs-bar-slide-pct">${item.pct}%</span>`}
+                  </div>
                   <span class="obs-bar-slide-text">${escapeHtml(item.text)}</span>
+                  ${item.kind === "wip"
+                    ? `<div class="obs-mini-track" aria-hidden="true"><div class="obs-mini-fill" style="width:${item.pct}%"></div></div>`
+                    : ""}
                 </div>`).join("")}
             </div>
           </div>
@@ -633,189 +637,67 @@
         </div>
       </div>`;
 
-    restartRotation(tickerItems.length, null);
+    restartSimpleRotation(tickerItems.length);
   }
 
   /* ------------------------------------------------------------------------
-     LAYOUT 3: SIDEBAR (380x680 px Nano Banana vertical tactical tablet)
+     LAYOUT 3: SIDEBAR (380x680 px, OBS recommended 400x700 px)
      ------------------------------------------------------------------------ */
   function renderSidebar(data) {
-    const project = data.project || {};
-    const metrics = data.metrics || {};
-    const systems = getVisibleSystems(data);
-    const overall = clampPct(project.overallProgress);
-    const phase = pickCleanText(project.phase, config.lang);
     const focus = getActiveFocus(data);
-    const sysStatusLabel = state.sseConnected ? t.sysLive : t.sysActive;
+    const activeRows = getActiveRows(data, 4);
+    const wipTotal = getInProgressSystems(data).length || activeRows.length;
+    const doneSystems = getDoneSystems(data);
 
-    const tasks = getCombinedTasks(data, 3);
-    const recentlyDone = getRecentHighlights(data, 2);
-
-    // Order systems: in_progress first, then done
-    const rank = { in_progress: 0, done: 1 };
-    const orderedSystems = [...systems].sort((a, b) => {
-      const ra = rank[a.status] ?? 2;
-      const rb = rank[b.status] ?? 2;
-      if (ra !== rb) return ra - rb;
-      return clampPct(b.progress) - clampPct(a.progress);
-    });
-
-    const pageSize = 5;
-    const pageCount = Math.max(1, Math.ceil(orderedSystems.length / pageSize));
-    const pageIdx = state.slideIndex % pageCount;
-    const visibleSystems = orderedSystems.slice(pageIdx * pageSize, pageIdx * pageSize + pageSize);
-
-    const sysDoneCount = Number.isFinite(Number(metrics.systemsDone))
-      ? metrics.systemsDone
-      : systems.filter((s) => s.status === "done").length;
-    const sysInProgCount = Number.isFinite(Number(metrics.systemsInProgress))
-      ? metrics.systemsInProgress
-      : systems.filter((s) => s.status === "in_progress").length;
-    const sysTotalCount = Number.isFinite(Number(metrics.systemsTotal))
-      ? metrics.systemsTotal
-      : systems.length;
-
-    const focusRailHtml = focus.isLiveFocus && focus.progress !== null && focus.progress > 0
-      ? `<div class="obs-focus-progress-rail"><div class="obs-focus-progress-fill" style="width:${focus.progress}%"></div></div>`
-      : "";
+    const donePerPage = 4;
+    const donePageCount = Math.max(1, Math.ceil(doneSystems.length / donePerPage));
+    const pageIdx = state.slideIndex % donePageCount;
+    const visibleDone = doneSystems.slice(pageIdx * donePerPage, pageIdx * donePerPage + donePerPage);
 
     root.innerHTML = `
       <div class="obs-shadow-wrap" id="obs-shadow-wrap">
         <aside class="obs-shell obs-sidebar" id="obs-shell">
-          <div class="obs-backing" aria-hidden="true"></div>
-          <img class="obs-frame-plate" src="${FRAME_ASSETS.sidebar}" alt="" aria-hidden="true">
+          <div class="obs-solid-backing" aria-hidden="true"></div>
+          <img class="obs-frame-plate" src="${ASSETS.sidebar}" alt="" aria-hidden="true">
           <div class="obs-content">
-            <header class="obs-head-block">
-              <div class="obs-head-top">
-                <div class="obs-brand-lockup">
-                  <span class="obs-mark-inline">${BENZEJI_MARK_SVG}</span>
-                  <h1 class="obs-title">PROJECT <span class="accent">ZARYA</span></h1>
-                </div>
-                <span class="obs-sys-tag">
-                  <span class="obs-cyan-diode" aria-hidden="true"></span>
-                  ${escapeHtml(sysStatusLabel)}
-                </span>
-              </div>
-              <div class="obs-header-rule" aria-hidden="true"></div>
-            </header>
-
-            <section class="obs-gauge-section">
-              <div class="obs-gauge-meta">
-                <span class="obs-gauge-label">${escapeHtml(t.devProgress)}</span>
-                ${phase ? `<span class="obs-gauge-phase">${escapeHtml(phase)}</span>` : ""}
-              </div>
-              <div class="obs-gauge-row">
-                <div class="obs-gauge-body">
-                  ${renderSegmentedBar(overall, 20)}
-                  <div class="obs-gauge-ruler" aria-hidden="true"></div>
-                </div>
-                <span class="obs-gauge-pct">${overall}<small>%</small></span>
-              </div>
-            </section>
-
-            <section class="obs-metrics-grid">
-              <div class="obs-metric-tile">
-                <span class="obs-metric-val">${escapeHtml(metrics.vehicles ?? 0)}</span>
-                <span class="obs-metric-lbl">${escapeHtml(t.vehicles)}</span>
-              </div>
-              <div class="obs-metric-tile">
-                <span class="obs-metric-val">${escapeHtml(metrics.items ?? 0)}</span>
-                <span class="obs-metric-lbl">${escapeHtml(t.items)}</span>
-              </div>
-              <div class="obs-metric-tile">
-                <span class="obs-metric-val">${escapeHtml(sysDoneCount)}/${escapeHtml(sysTotalCount)}</span>
-                <span class="obs-metric-lbl">${escapeHtml(t.doneStat)}</span>
-              </div>
-              <div class="obs-metric-tile">
-                <span class="obs-metric-val">${escapeHtml(sysInProgCount)}</span>
-                <span class="obs-metric-lbl">${escapeHtml(t.wipStat)}</span>
-              </div>
-            </section>
-
-            <section class="obs-focus-box">
-              <div class="obs-focus-head">
-                <span class="obs-focus-label">
-                  <span class="obs-ember-sq" aria-hidden="true"></span>
-                  ${escapeHtml(focus.label)}
-                </span>
-                ${focus.isLiveFocus && focus.progress !== null ? `<span class="obs-focus-pct">${focus.progress}%</span>` : ""}
-              </div>
-              <div class="obs-focus-body">
-                <p class="obs-focus-title">${escapeHtml(focus.title)}</p>
-                ${focus.note ? `<p class="obs-focus-note">${escapeHtml(focus.note)}</p>` : ""}
-              </div>
-              ${focusRailHtml}
-            </section>
+            ${renderHeaderBlock(data)}
+            ${renderFocusCard(focus)}
 
             <section class="obs-sec-block">
               <div class="obs-sec-head">
-                <span class="obs-sec-title">${escapeHtml(t.activeTasks)}</span>
-                <span class="obs-sec-meta">${tasks.length}</span>
+                <span class="obs-sec-title obs-sec-title-wip">${escapeHtml(t.inWork)}</span>
+                <span class="obs-sec-count">${wipTotal}</span>
               </div>
-              ${tasks.length
-                ? `<ul class="obs-checklist">
-                    ${tasks.map((item) => {
-                      const boxCls = item._kind === "wip" ? "obs-tac-box is-wip" : "obs-tac-box is-next";
-                      return `
-                        <li class="obs-check-row">
-                          <span class="${boxCls}" aria-hidden="true"></span>
-                          <span class="obs-check-text is-single">${escapeHtml(pickCleanText(item.title, config.lang))}</span>
-                        </li>`;
-                    }).join("")}
-                  </ul>`
-                : `<div class="obs-empty-note">${escapeHtml(t.noTasks)}</div>`}
-            </section>
-
-            <section class="obs-sec-block">
-              <div class="obs-sec-head">
-                <span class="obs-sec-title">${escapeHtml(t.gameSystems)}</span>
-                <span class="obs-sec-meta">${pageCount > 1 ? `${pageIdx + 1}/${pageCount}` : `${sysDoneCount}/${sysTotalCount}`}</span>
-              </div>
-              <div class="obs-sys-list">
-                ${visibleSystems.map((sys) => {
-                  const pct = clampPct(sys.progress);
-                  const isDone = sys.status === "done";
-                  return `
-                    <div class="obs-sys-row">
-                      <div class="obs-sys-top">
-                        <span class="obs-tac-box ${isDone ? "is-done" : "is-wip"}" aria-hidden="true">${isDone ? CHECK_CROSS_SVG : ""}</span>
-                        <span class="obs-sys-name">${escapeHtml(pickCleanText(sys.title, config.lang))}</span>
-                        <span class="obs-sys-pct ${isDone ? "is-done" : ""}">${pct}%</span>
-                      </div>
-                      <div class="obs-mini-track">
-                        <div class="obs-mini-fill ${isDone ? "is-done" : ""}" style="width:${pct}%"></div>
-                      </div>
-                    </div>`;
-                }).join("")}
-              </div>
-            </section>
-
-            <section class="obs-sidebar-recent">
-              <div class="obs-sec-head">
-                <span class="obs-sec-title">${escapeHtml(t.recentlyDone)}</span>
-              </div>
-              <ul class="obs-checklist">
-                ${recentlyDone.length
-                  ? recentlyDone.map((item) => `
-                    <li class="obs-check-row">
-                      <span class="obs-tac-box is-done" aria-hidden="true">${CHECK_CROSS_SVG}</span>
-                      <span class="obs-check-text is-single">${escapeHtml(pickCleanText(item.title, config.lang))}</span>
-                    </li>`).join("")
-                  : `<li class="obs-empty-note">${escapeHtml(t.noRecent)}</li>`}
+              <ul class="obs-wip-list">
+                ${activeRows.map(renderWipRow).join("")}
               </ul>
             </section>
 
-            ${config.rotate > 0 && pageCount > 1
-              ? `<div class="obs-timer-track"><div class="obs-timer-fill is-running" id="obs-timer-fill"></div></div>`
-              : ""}
+            <section class="obs-sec-block">
+              <div class="obs-sec-head">
+                <span class="obs-sec-title obs-sec-title-done">${escapeHtml(t.done)}</span>
+                <div class="obs-sec-head-right">
+                  <span class="obs-sec-count is-done">${doneSystems.length}</span>
+                  ${donePageCount > 1 ? `<span class="obs-page-label">${pageIdx + 1}/${donePageCount}</span>` : ""}
+                </div>
+              </div>
+              <ul class="obs-done-list">
+                ${visibleDone.map(renderDoneRow).join("")}
+              </ul>
+            </section>
           </div>
+          ${config.rotate > 0 && donePageCount > 1
+            ? `<div class="obs-timer-track"><div class="obs-timer-fill is-running is-done" id="obs-timer-fill"></div></div>`
+            : ""}
         </aside>
       </div>`;
 
-    if (config.rotate > 0 && pageCount > 1) {
-      clearTimeout(state.rotateTimer);
+    clearInterval(state.rotateTimer);
+    clearTimeout(state.rotateTimer);
+    if (config.rotate > 0 && donePageCount > 1) {
+      restartTimerAnimation();
       state.rotateTimer = setTimeout(() => {
-        state.slideIndex = (state.slideIndex + 1) % pageCount;
+        state.slideIndex = (state.slideIndex + 1) % donePageCount;
         if (state.data) renderSidebar(state.data);
       }, config.rotate * 1000);
     }
@@ -832,33 +714,18 @@
     fill.classList.add("is-running");
   }
 
-  function setActiveSlide(nextIndex, slideTitles) {
-    state.slideIndex = nextIndex;
-    root.querySelectorAll("[data-slide]").forEach((el) => {
-      el.classList.toggle("is-active", Number(el.dataset.slide) === nextIndex);
-    });
-    root.querySelectorAll("[data-slide-dot]").forEach((btn) => {
-      const active = Number(btn.dataset.slideDot) === nextIndex;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    if (slideTitles) {
-      const titleEl = document.getElementById("obs-deck-title");
-      if (titleEl && slideTitles[nextIndex]) {
-        titleEl.textContent = slideTitles[nextIndex];
-      }
-    }
-    restartTimerAnimation();
-  }
-
-  function restartRotation(count, slideTitles) {
+  function restartSimpleRotation(count) {
     clearInterval(state.rotateTimer);
     clearTimeout(state.rotateTimer);
     if (config.rotate <= 0 || count <= 1) return;
     restartTimerAnimation();
     state.rotateTimer = setInterval(() => {
       const next = (state.slideIndex + 1) % count;
-      setActiveSlide(next, slideTitles);
+      state.slideIndex = next;
+      root.querySelectorAll("[data-slide]").forEach((el) => {
+        el.classList.toggle("is-active", Number(el.dataset.slide) === next);
+      });
+      restartTimerAnimation();
     }, config.rotate * 1000);
   }
 
@@ -943,9 +810,6 @@
         if (state.pollTimer) {
           clearInterval(state.pollTimer);
           state.pollTimer = null;
-        }
-        if (state.data) {
-          renderData(state.data, { flash: false });
         }
       });
 
