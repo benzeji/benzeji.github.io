@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T23:53:37.195Z",
+  "generatedAt": "2026-12-27T23:58:01.732Z",
   "project": {
     "name": "Project Zarya",
     "studio": "Benzeji Games",
@@ -232,7 +232,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-28"
     },
     {
       "id": "survival",
@@ -425,7 +425,7 @@
           "en": "Polishing wrecked chassis debris and expanding the fleet"
         }
       ],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-28"
     },
     {
       "id": "zombies",
@@ -460,7 +460,7 @@
           "en": "Refining enemy perception and crowd combat balance"
         }
       ],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-28"
     },
     {
       "id": "world",
@@ -495,7 +495,7 @@
           "en": "Expanding the playable map and adding new points of interest"
         }
       ],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-28"
     },
     {
       "id": "ui-settings",
@@ -532,7 +532,7 @@
   "releases": [
     {
       "version": "0.0.71",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "status": "in_progress",
       "title": {
         "ru": "Транспорт, новый игровой район и расширение боёвки",
