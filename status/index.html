@@ -32,8 +32,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     >
-    <link rel="stylesheet" href="./status.css">
-    <script src="./status.js" defer></script>
+    <link rel="stylesheet" href="./status.css?v=tl4">
+    <script src="./status.js?v=tl4" defer></script>
   </head>
   <body data-locale="ru">
     <a class="skip-link" href="#main-content" data-ui="skipToContent">Перейти к содержимому</a>
@@ -42,21 +42,8 @@
       <div class="nav container">
         <div class="brand-cluster">
           <a class="brand" href="https://benzejigames.xyz/" aria-label="Benzeji Games">
-            <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
-              <defs>
-                <linearGradient id="benzeji-mark-grad" x1="8" y1="5" x2="57" y2="59" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#BF4342"></stop>
-                  <stop offset=".52" stop-color="#E16A69"></stop>
-                  <stop offset="1" stop-color="#7D2731"></stop>
-                </linearGradient>
-              </defs>
-              <path fill="#0B0D12" d="M12 4h31l9 9v13l-6 6 8 8v11l-9 9H12L5 53V11z"></path>
-              <path fill="url(#benzeji-mark-grad)" d="M16 12h24l5 5v8l-5 5H16zm0 24h27l4 4v7l-5 5H16zm8-16v4h13l2-2-2-2zm0 24v4h15l2-2-2-2z"></path>
-            </svg>
             <span class="brand-text">Benzeji <span class="accent">Games</span></span>
           </a>
-          <span class="brand-divider" aria-hidden="true"></span>
-          <span class="page-badge">PROJECT ZARYA <span class="badge-slash">/</span> STATUS</span>
         </div>
 
         <nav class="header-actions" aria-label="Навигация страницы">
@@ -77,10 +64,10 @@
             <span data-ui="header.localLive">Local Live</span>
           </a>
 
-          <div class="lang-switch" role="group" aria-label="Выбор языка">
-            <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-          </div>
+          <a id="lang-switch" class="lang-switch" href="?lang=en" title="English version">
+            <img id="lang-switch-flag" src="./assets/flag-gb.svg" alt="">
+            <span id="lang-switch-code">en</span>
+          </a>
         </nav>
       </div>
     </header>
@@ -264,17 +251,28 @@
 
       <section id="timeline" class="section section-surface-1" aria-labelledby="timeline-heading">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head timeline-head-row">
             <div>
               <p class="eyebrow" data-ui="timeline.eyebrow">ДНЕВНИК РАЗРАБОТКИ</p>
               <h2 id="timeline-heading" class="section-title" data-ui="timeline.title">Хронология разработки</h2>
               <p class="section-subtitle" data-ui="timeline.subtitle">
-                Ключевые этапы и изменения Project Zarya по датам разработки.
+                Все даты разработки Project Zarya от старта проекта до текущего этапа.
               </p>
             </div>
+            <span id="timeline-total-count" class="timeline-count-pill" hidden></span>
           </div>
 
           <ol id="devlog-timeline" class="timeline"></ol>
+
+          <div id="timeline-toggle-wrap" class="timeline-toggle-wrap" hidden>
+            <button
+              id="timeline-toggle-btn"
+              type="button"
+              class="timeline-toggle-btn"
+              aria-expanded="false"
+              aria-controls="devlog-timeline"
+            ></button>
+          </div>
         </div>
       </section>
     </main>

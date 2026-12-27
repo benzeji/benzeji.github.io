@@ -4,6 +4,8 @@
   const LOCALE_STORAGE_KEY = "benzeji-games-locale";
   const STATIC_POLL_MS = 120000;
   const CHECKLIST_PREVIEW_LIMIT = 6;
+  const TIMELINE_RECENT_DAYS = 7;
+  const TIMELINE_MIN_VISIBLE = 2;
 
   const UI_STRINGS = {
     ru: {
@@ -80,9 +82,12 @@
       timeline: {
         eyebrow: "ДНЕВНИК РАЗРАБОТКИ",
         title: "Хронология разработки",
-        subtitle: "Ключевые этапы и изменения Project Zarya по датам разработки.",
+        subtitle: "Свежие обновления за последнюю неделю и полная история дат разработки Project Zarya.",
         inProgressBadge: "В работе",
         doneBadge: "Готово",
+        totalDates: "Всего дат: {count}",
+        showAll: "Показать всю историю (ещё {count})",
+        showRecent: "Свернуть до последней недели",
       },
       error: {
         title: "Не удалось загрузить данные о статусе",
@@ -177,9 +182,12 @@
       timeline: {
         eyebrow: "DEVELOPMENT LOG",
         title: "Development Timeline",
-        subtitle: "Key milestones and progress updates by development date.",
+        subtitle: "Recent updates from the past week plus the full history of Project Zarya development dates.",
         inProgressBadge: "In Progress",
         doneBadge: "Done",
+        totalDates: "{count} dates total",
+        showAll: "Show full history ({count} more)",
+        showRecent: "Collapse to last week",
       },
       error: {
         title: "Could not load development status",
@@ -208,6 +216,7 @@
     lastDataSignature: "",
     filter: "all",
     expandedSystems: new Set(),
+    timelineExpanded: false,
     isLocalLiveServer: false,
     sseConnected: false,
     lastFetchAt: 0,
@@ -342,11 +351,23 @@
       if (key) el.textContent = ui(key);
     });
 
-    document.querySelectorAll(".lang-btn[data-lang]").forEach((btn) => {
-      const active = btn.getAttribute("data-lang") === state.lang;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", String(active));
-    });
+    const langSwitch = document.getElementById("lang-switch");
+    if (langSwitch) {
+      const targetLang = state.lang === "ru" ? "en" : "ru";
+      const flagImg = document.getElementById("lang-switch-flag");
+      const codeEl = document.getElementById("lang-switch-code");
+      if (flagImg) flagImg.setAttribute("src", targetLang === "en" ? "./assets/flag-gb.svg" : "./assets/flag-ru.svg");
+      if (codeEl) codeEl.textContent = targetLang;
+      langSwitch.setAttribute("title", targetLang === "ru" ? "Русская версия" : "English version");
+      langSwitch.setAttribute("data-target-lang", targetLang);
+      try {
+        const langUrl = new URL(window.location.href);
+        langUrl.searchParams.set("lang", targetLang);
+        langSwitch.setAttribute("href", `${langUrl.pathname}${langUrl.search}${langUrl.hash}`);
+      } catch {
+        langSwitch.setAttribute("href", `?lang=${targetLang}`);
+      }
+    }
 
     const footerCopy = document.getElementById("footer-copy");
     if (footerCopy) {
@@ -724,17 +745,59 @@
       .join("");
   }
 
+  function parseYmdUtcMs(ymd) {
+    if (!ymd) return NaN;
+    const str = String(ymd).slice(0, 10);
+    const parsed = Date.parse(`${str}T12:00:00Z`);
+    return Number.isNaN(parsed) ? NaN : parsed;
+  }
+
+  function getRecentTimelineEntries(entries) {
+    if (!entries.length) return [];
+    const anchorMs = parseYmdUtcMs(entries[0]?.date);
+    if (Number.isNaN(anchorMs)) {
+      return entries.slice(0, TIMELINE_MIN_VISIBLE);
+    }
+    const maxAgeMs = TIMELINE_RECENT_DAYS * 24 * 60 * 60 * 1000;
+    const recent = entries.filter((entry) => {
+      const ms = parseYmdUtcMs(entry?.date);
+      return !Number.isNaN(ms) && anchorMs - ms <= maxAgeMs;
+    });
+    if (recent.length < Math.min(TIMELINE_MIN_VISIBLE, entries.length)) {
+      return entries.slice(0, TIMELINE_MIN_VISIBLE);
+    }
+    return recent;
+  }
+
   function renderTimeline(data) {
     const timeline = document.getElementById("devlog-timeline");
     if (!timeline) return;
 
     const entries = Array.isArray(data.releases) ? data.releases : [];
+    const countEl = document.getElementById("timeline-total-count");
+    const toggleWrap = document.getElementById("timeline-toggle-wrap");
+    const toggleBtn = document.getElementById("timeline-toggle-btn");
+
+    if (countEl) {
+      if (entries.length) {
+        countEl.textContent = ui("timeline.totalDates", { count: entries.length });
+        countEl.hidden = false;
+      } else {
+        countEl.hidden = true;
+      }
+    }
+
     if (!entries.length) {
       timeline.innerHTML = "";
+      if (toggleWrap) toggleWrap.hidden = true;
       return;
     }
 
-    timeline.innerHTML = entries
+    const recentEntries = getRecentTimelineEntries(entries);
+    const hiddenCount = Math.max(0, entries.length - recentEntries.length);
+    const visibleEntries = state.timelineExpanded || hiddenCount === 0 ? entries : recentEntries;
+
+    timeline.innerHTML = visibleEntries
       .map((entry) => {
         const isWip = entry.status === "in_progress";
         const badgeText = isWip ? ui("timeline.inProgressBadge") : ui("timeline.doneBadge");
@@ -745,9 +808,13 @@
         const highlights = Array.isArray(entry.highlights)
           ? entry.highlights.map((h) => stripVersionTokens(tText(h))).filter(Boolean)
           : [];
+        const areas = Array.isArray(entry.areas)
+          ? entry.areas.map((a) => tText(a)).filter(Boolean)
+          : [];
+        const isCompact = !isWip && highlights.length === 0;
 
         return `
-          <li class="timeline-item ${isWip ? "is-wip" : ""}">
+          <li class="timeline-item ${isWip ? "is-wip" : ""} ${isCompact ? "is-compact" : ""}">
             <div class="timeline-head">
               ${dateStr ? `<time class="timeline-date" datetime="${escapeHtml(dateAttr)}">${escapeHtml(dateStr)}</time>` : ""}
               <span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
@@ -758,10 +825,30 @@
                 ? `<ul class="timeline-highlights">${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
                 : ""
             }
+            ${
+              !highlights.length && areas.length
+                ? `<div class="timeline-areas">${areas.map((a) => `<span class="timeline-area-chip">${escapeHtml(a)}</span>`).join("")}</div>`
+                : ""
+            }
           </li>
         `;
       })
       .join("");
+
+    if (toggleWrap && toggleBtn) {
+      if (hiddenCount > 0) {
+        toggleWrap.hidden = false;
+        toggleBtn.setAttribute("aria-expanded", String(state.timelineExpanded));
+        toggleBtn.classList.toggle("is-expanded", state.timelineExpanded);
+        const label = state.timelineExpanded
+          ? ui("timeline.showRecent")
+          : ui("timeline.showAll", { count: hiddenCount });
+        const arrow = state.timelineExpanded ? "↑" : "↓";
+        toggleBtn.innerHTML = `<span>${escapeHtml(label)}</span><span class="timeline-toggle-arrow" aria-hidden="true">${arrow}</span>`;
+      } else {
+        toggleWrap.hidden = true;
+      }
+    }
   }
 
   function renderAll() {
@@ -901,8 +988,11 @@
   }
 
   function bindEvents() {
-    document.querySelectorAll(".lang-btn[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+    const langSwitch = document.getElementById("lang-switch");
+    langSwitch?.addEventListener("click", (event) => {
+      event.preventDefault();
+      const targetLang = langSwitch.getAttribute("data-target-lang") || (state.lang === "ru" ? "en" : "ru");
+      setLanguage(targetLang);
     });
 
     const filters = document.getElementById("systems-filters");
@@ -911,6 +1001,22 @@
       if (!btn) return;
       state.filter = btn.getAttribute("data-filter") || "all";
       if (state.data) renderSystems(state.data);
+    });
+
+    const timelineToggle = document.getElementById("timeline-toggle-btn");
+    timelineToggle?.addEventListener("click", () => {
+      const wasExpanded = state.timelineExpanded;
+      state.timelineExpanded = !wasExpanded;
+      if (state.data) renderTimeline(state.data);
+      if (wasExpanded) {
+        const section = document.getElementById("timeline");
+        if (section) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top < 0) {
+            section.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
     });
 
     const systemsGrid = document.getElementById("systems-grid");

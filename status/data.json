@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T23:18:12.835Z",
+  "generatedAt": "2026-12-27T23:45:24.885Z",
   "project": {
     "name": "Project Zarya",
     "studio": "Benzeji Games",
@@ -15,7 +15,7 @@
     },
     "overallProgress": 86,
     "lastCommitDate": "2026-12-22T00:29:08.000Z",
-    "lastActivityDate": "2026-12-27T23:09:27.947Z"
+    "lastActivityDate": "2026-12-27T23:31:46.423Z"
   },
   "streamFocus": {
     "active": true,
@@ -128,6 +128,22 @@
     ],
     "activeAreas": [
       {
+        "id": "ai",
+        "label": {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        "updatedAt": "2026-12-27T23:31:46.423Z"
+      },
+      {
+        "id": "vehicles",
+        "label": {
+          "ru": "Транспорт",
+          "en": "Vehicles"
+        },
+        "updatedAt": "2026-12-27T23:31:46.200Z"
+      },
+      {
         "id": "controls",
         "label": {
           "ru": "Камера и управление",
@@ -142,22 +158,6 @@
           "en": "Game World"
         },
         "updatedAt": "2026-12-27T22:59:30.417Z"
-      },
-      {
-        "id": "vehicles",
-        "label": {
-          "ru": "Транспорт",
-          "en": "Vehicles"
-        },
-        "updatedAt": "2026-12-27T22:59:30.139Z"
-      },
-      {
-        "id": "ai",
-        "label": {
-          "ru": "ИИ врагов",
-          "en": "Enemy AI"
-        },
-        "updatedAt": "2026-12-27T22:56:27.156Z"
       },
       {
         "id": "player",
@@ -643,6 +643,1943 @@
           "en": "Upgraded environment materials and layered surface details"
         }
       ]
+    },
+    {
+      "version": "0.0.65",
+      "date": "2026-11-25",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "ИИ врагов, электричество и инвентарь",
+        "en": "Enemy AI, Electricity & Inventory"
+      },
+      "areas": [
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.64",
+      "date": "2026-11-24",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, управление и игровой мир",
+        "en": "Combat, Controls & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.63",
+      "date": "2026-11-15",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "ИИ врагов, электричество и инвентарь",
+        "en": "Enemy AI, Electricity & Inventory"
+      },
+      "areas": [
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "",
+      "date": "2026-11-11",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Обновление движка и инфраструктуры проекта",
+        "en": "Engine & Project Infrastructure Update"
+      },
+      "areas": [],
+      "highlights": []
+    },
+    {
+      "version": "0.0.62",
+      "date": "2026-11-02",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Электричество, управление и игровой мир",
+        "en": "Electricity, Controls & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.61",
+      "date": "2026-10-22",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Игровой мир",
+        "en": "Game World"
+      },
+      "areas": [
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.60",
+      "date": "2026-10-04",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, иИ врагов и инвентарь",
+        "en": "Combat, Enemy AI & Inventory"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.59",
+      "date": "2026-09-28",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "ИИ врагов, выживание и управление",
+        "en": "Enemy AI, Survival & Controls"
+      },
+      "areas": [
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.58",
+      "date": "2026-09-27",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "ИИ врагов, выживание и взаимодействие",
+        "en": "Enemy AI, Survival & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.57",
+      "date": "2026-09-26",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "ИИ врагов, электричество и выживание",
+        "en": "Enemy AI, Electricity & Survival"
+      },
+      "areas": [
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.56",
+      "date": "2026-09-20",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Игровой мир и база игры",
+        "en": "Game World & Core"
+      },
+      "areas": [
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.55",
+      "date": "2026-09-17",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Электричество, инвентарь и выживание",
+        "en": "Electricity, Inventory & Survival"
+      },
+      "areas": [
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.54",
+      "date": "2026-09-10",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Электричество, инвентарь и выживание",
+        "en": "Electricity, Inventory & Survival"
+      },
+      "areas": [
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.53",
+      "date": "2026-09-09",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, взаимодействие и интерфейс",
+        "en": "Inventory, Interaction & UI"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.52",
+      "date": "2026-09-08",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, взаимодействие и звук",
+        "en": "Inventory, Interaction & Audio"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.51",
+      "date": "2026-09-07",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Электричество, инвентарь и звук",
+        "en": "Electricity, Inventory & Audio"
+      },
+      "areas": [
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.50",
+      "date": "2026-09-06",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Электричество, инвентарь и взаимодействие",
+        "en": "Electricity, Inventory & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.49",
+      "date": "2026-09-05",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Электричество, инвентарь и выживание",
+        "en": "Electricity, Inventory & Survival"
+      },
+      "areas": [
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.48",
+      "date": "2026-09-02",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Электричество, инвентарь и управление",
+        "en": "Electricity, Inventory & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.47",
+      "date": "2026-09-01",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, электричество и инвентарь",
+        "en": "Combat, Electricity & Inventory"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.46",
+      "date": "2026-08-31",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и выживание",
+        "en": "Combat, Inventory & Survival"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.45",
+      "date": "2026-08-30",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и взаимодействие",
+        "en": "Inventory, Survival & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.44",
+      "date": "2026-08-29",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, взаимодействие и управление",
+        "en": "Inventory, Interaction & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.42",
+      "date": "2026-08-28",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Электричество, инвентарь и выживание",
+        "en": "Electricity, Inventory & Survival"
+      },
+      "areas": [
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.41",
+      "date": "2026-08-25",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и звук",
+        "en": "Inventory, Survival & Audio"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.40",
+      "date": "2026-08-22",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и взаимодействие",
+        "en": "Inventory, Survival & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.39",
+      "date": "2026-08-20",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и интерфейс",
+        "en": "Inventory, Survival & UI"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.38",
+      "date": "2026-08-18",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и взаимодействие",
+        "en": "Inventory, Survival & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.37",
+      "date": "2026-08-13",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, интерфейс и игровой мир",
+        "en": "Inventory, UI & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.35",
+      "date": "2026-08-12",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, взаимодействие и управление",
+        "en": "Inventory, Interaction & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.33",
+      "date": "2026-08-11",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Взаимодействие, звук и интерфейс",
+        "en": "Interaction, Audio & UI"
+      },
+      "areas": [
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.32",
+      "date": "2026-08-09",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, взаимодействие и управление",
+        "en": "Inventory, Interaction & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.31",
+      "date": "2026-08-07",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и взаимодействие",
+        "en": "Inventory, Survival & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.30",
+      "date": "2026-08-06",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Взаимодействие и управление",
+        "en": "Interaction & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.29",
+      "date": "2026-08-04",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и взаимодействие",
+        "en": "Inventory, Survival & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.28",
+      "date": "2026-08-02",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и игровой мир",
+        "en": "Inventory, Survival & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.27",
+      "date": "2026-07-30",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и выживание",
+        "en": "Combat, Inventory & Survival"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.26",
+      "date": "2026-07-28",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и игровой мир",
+        "en": "Combat, Inventory & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.25",
+      "date": "2026-07-27",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и интерфейс",
+        "en": "Combat, Inventory & UI"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.24",
+      "date": "2026-07-26",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и игровой мир",
+        "en": "Combat, Inventory & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.23",
+      "date": "2026-07-25",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь и игровой мир",
+        "en": "Inventory & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.22",
+      "date": "2026-07-24",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и выживание",
+        "en": "Combat, Inventory & Survival"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.21",
+      "date": "2026-07-23",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, выживание и интерфейс",
+        "en": "Inventory, Survival & UI"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.20",
+      "date": "2026-07-22",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, интерфейс и игровой мир",
+        "en": "Inventory, UI & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.19",
+      "date": "2026-07-21",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и выживание",
+        "en": "Combat, Inventory & Survival"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.18",
+      "date": "2026-07-20",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и управление",
+        "en": "Combat, Inventory & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.17",
+      "date": "2026-07-14",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и взаимодействие",
+        "en": "Combat, Inventory & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.16",
+      "date": "2026-07-08",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, управление и звук",
+        "en": "Inventory, Controls & Audio"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.15",
+      "date": "2026-07-02",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и взаимодействие",
+        "en": "Combat, Inventory & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.14",
+      "date": "2026-06-29",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, взаимодействие и игровой мир",
+        "en": "Inventory, Interaction & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.12",
+      "date": "2026-06-28",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и взаимодействие",
+        "en": "Combat, Inventory & Interaction"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.11",
+      "date": "2026-06-26",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, управление и интерфейс",
+        "en": "Inventory, Controls & UI"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.10",
+      "date": "2026-06-25",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и управление",
+        "en": "Combat, Inventory & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.9",
+      "date": "2026-06-24",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, взаимодействие и управление",
+        "en": "Inventory, Interaction & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.8",
+      "date": "2026-06-23",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, интерфейс и игровой мир",
+        "en": "Inventory, UI & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.7",
+      "date": "2026-06-20",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Боевая система, инвентарь и управление",
+        "en": "Combat, Inventory & Controls"
+      },
+      "areas": [
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.6",
+      "date": "2026-06-08",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Управление, интерфейс и игровой мир",
+        "en": "Controls, UI & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.5",
+      "date": "2026-06-07",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "ИИ врагов, инвентарь и управление",
+        "en": "Enemy AI, Inventory & Controls"
+      },
+      "areas": [
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.4",
+      "date": "2026-06-06",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Управление, звук и интерфейс",
+        "en": "Controls, Audio & UI"
+      },
+      "areas": [
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.3",
+      "date": "2026-05-28",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Управление, звук и игровой мир",
+        "en": "Controls, Audio & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.2",
+      "date": "2026-05-25",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Выживание, интерфейс и игровой мир",
+        "en": "Survival, UI & Game World"
+      },
+      "areas": [
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "version": "0.0.1",
+      "date": "2026-05-24",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Старт разработки Project Zarya",
+        "en": "Project Zarya Development Kickoff"
+      },
+      "areas": [
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        },
+        {
+          "ru": "Игровой мир",
+          "en": "Game World"
+        },
+        {
+          "ru": "База игры и сохранения",
+          "en": "Core & Saves"
+        }
+      ],
+      "highlights": []
     }
   ]
 }
