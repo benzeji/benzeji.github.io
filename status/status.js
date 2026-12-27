@@ -2,7 +2,6 @@
   "use strict";
 
   const LOCALE_STORAGE_KEY = "benzeji-games-locale";
-  const PUBLIC_STATUS_BASE = "https://benzejigames.xyz/status/";
   const STATIC_POLL_MS = 120000;
   const CHECKLIST_PREVIEW_LIMIT = 6;
 
@@ -11,47 +10,41 @@
       pageTitle: "Project Zarya — Статус разработки | Benzeji Games",
       skipToContent: "Перейти к содержимому",
       nav: { current: "Сейчас", systems: "Системы", releases: "Версии" },
-      header: { obsWidget: "OBS Виджет", localLive: "Local Live" },
+      header: { localLive: "Local Live" },
       hero: {
         eyebrow: "ЖИВОЙ ТРЕКЕР РАЗРАБОТКИ",
         description:
-          "Прозрачный статус разработки постапокалиптического выживания в открытом мире: что уже работает в билде, над чем идёт работа прямо сейчас и что запланировано дальше.",
+          "Публичный статус разработки Project Zarya: какие базовые системы уже работают в билде и над чем идёт работа прямо сейчас.",
         versionLabel: "ТЕКУЩИЙ БИЛД → СПРИНТ",
         activeSprint: "Активный спринт",
         steamWishlist: "Страница в Steam",
-        addObs: "Добавить в OBS",
-        overallLabel: "Общий прогресс разработки",
+        overallLabel: "Готовность базовых систем",
         loading: "Загрузка данных…",
         updatedPrefix: "Обновлено",
         liveConnected: "Live (SSE)",
-        dirtyChanges: "Изменений в спринте",
-        lastCommit: "Последний коммит",
-        systemsBreakdown: "{done} готово · {wip} в работе · {planned} в планах (всего {total})",
-        overallMeta: "Взвешенная готовность по {total} игровым системам",
+        lastCommit: "Последний билд",
+        systemsBreakdown: "{done} готово · {wip} в работе (из {total} базовых систем)",
+        overallMeta: "Прогресс вертикального среза по {total} базовым системам",
       },
       metrics: {
         vehicles: "Транспорт",
-        vehiclesSub: "управляемых машин",
+        vehiclesSub: "управляемых моделей",
         items: "Предметы",
-        itemsSub: "ассетов в базе",
-        systems: "Системы",
-        systemsSub: "+{wip} в активной работе",
-        tests: "EditMode тесты",
-        testsSub: "автотестов в Unity",
-        docs: "Документация",
-        docsSub: "спецификаций систем",
+        itemsSub: "предметов в игре",
+        systemsDone: "Готово систем",
+        systemsDoneSub: "работает в билде",
+        systemsWip: "В работе",
+        systemsWipSub: "систем в доработке",
       },
       status: {
         done: "Сделано",
         in_progress: "В работе",
-        planned: "В планах",
       },
       categories: {
         core: "Ядро",
         gameplay: "Геймплей",
         world: "Мир",
         content: "Контент",
-        multiplayer: "Кооп",
       },
       sources: {
         kanban: "Задачи",
@@ -64,17 +57,17 @@
         inProgress: "В работе сейчас",
         upNext: "Ближайшие задачи",
         recentlyDone: "Недавно завершено",
-        activeAreas: "Недавно затронутые модули:",
+        activeAreas: "Области активной работы:",
         emptyInProgress: "Активных задач в работе пока нет.",
-        emptyUpNext: "Очередь ближайших задач пуста.",
+        emptyUpNext: "Открытых публичных задач пока нет.",
         emptyDone: "Пока нет недавно завершённых задач.",
         focusProgress: "Готовность фокуса",
         defaultFocusLabel: "Сейчас на стриме",
       },
       systems: {
-        eyebrow: "АРХИТЕКТУРА И ДОРОЖНАЯ КАРТА",
+        eyebrow: "БАЗОВЫЕ СИСТЕМЫ БИЛДА",
         title: "Что сделано по игре",
-        subtitle: "Подробный статус всех ключевых игровых механик, мира, транспорта и сетевых модулей.",
+        subtitle: "Подробный статус базовых игровых механик, мира, транспорта и интерфейса.",
         showAll: "Показать все ({count})",
         showLess: "Свернуть",
         updated: "Обн.",
@@ -84,7 +77,6 @@
         all: "Все",
         done: "Сделано",
         in_progress: "В работе",
-        planned: "В планах",
       },
       releases: {
         eyebrow: "ЖУРНАЛ БИЛДОВ",
@@ -93,89 +85,64 @@
         inProgressBadge: "В разработке",
         releasedBadge: "Сборка готова",
       },
-      obs: {
-        eyebrow: "BROWSER SOURCE ДЛЯ СТРИМОВ",
-        title: "Виджет для стрима в OBS",
-        subtitle:
-          "Прозрачный оверлей прогресса для OBS Studio. Выберите формат, скопируйте ссылку и добавьте как Browser Source.",
-        layoutLabel: "Макет виджета",
-        layoutCard: "Карточка",
-        layoutBar: "Нижняя полоса",
-        layoutSidebar: "Боковая панель",
-        langLabel: "Язык оверлея",
-        bgLabel: "Фон",
-        bgGlass: "Стекло",
-        bgSolid: "Плотный",
-        bgMinimal: "Минимал",
-        rotateLabel: "Ротация вкладок",
-        rot10: "10 сек",
-        rot15: "15 сек",
-        rotOff: "Выкл",
-        sourceHostLabel: "Источник URL для копирования",
-        hostLocal: "Локальный (Live SSE)",
-        hostPublic: "Сайт benzejigames.xyz",
-        urlLabel: "Ссылка для OBS Browser Source",
-        copyUrl: "Копировать URL",
-        openTab: "Открыть отдельно",
-        previewTitle: "Живой предпросмотр оверлея",
-        dimensionsHint: "Рекомендуемый размер в OBS Browser Source: {w} × {h} px (прозрачный фон встроен).",
-        shorthandHtml: "Также работает короткая ссылка: <code>{url}</code>",
-        copied: "Ссылка для OBS скопирована",
-        copyFailed: "Не удалось скопировать ссылку — выделите поле вручную",
-      },
       error: {
         title: "Не удалось загрузить данные о статусе",
         detail: "Проверьте подключение или попробуйте обновить страницу.",
         retry: "Повторить",
       },
+      footer: {
+        copyright: "© Benzeji Games {year} все права защищены",
+        youtube: "YouTube",
+        twitter: "X",
+        patreon: "Patreon",
+        tiktok: "TikTok",
+        discord: "Discord",
+        steam: "Steam",
+        privacyPolicy: "Политика конфиденциальности",
+        careers: "Присоединиться к команде",
+        contact: "Контакты",
+      },
       toastLiveUpdate: "Статус обновлён в реальном времени",
-      footerCopy: "© Benzeji Games {year} · Project Zarya",
     },
     en: {
       pageTitle: "Project Zarya — Development Status | Benzeji Games",
       skipToContent: "Skip to content",
       nav: { current: "Current", systems: "Systems", releases: "Releases" },
-      header: { obsWidget: "OBS Widget", localLive: "Local Live" },
+      header: { localLive: "Local Live" },
       hero: {
         eyebrow: "LIVE DEVELOPMENT TRACKER",
         description:
-          "Transparent development progress for the post-apocalyptic open-world survival game: what already works in the build, what is actively in progress, and what comes next.",
+          "Public development status for Project Zarya: which core systems are already working in the build and what is actively being refined right now.",
         versionLabel: "CURRENT BUILD → SPRINT",
         activeSprint: "Active Sprint",
         steamWishlist: "Steam Page",
-        addObs: "Add to OBS",
-        overallLabel: "Overall Development Progress",
+        overallLabel: "Core Systems Progress",
         loading: "Loading status…",
         updatedPrefix: "Updated",
         liveConnected: "Live (SSE)",
-        dirtyChanges: "Sprint changes",
-        lastCommit: "Last commit",
-        systemsBreakdown: "{done} done · {wip} in progress · {planned} planned ({total} total)",
-        overallMeta: "Weighted completion across {total} core game systems",
+        lastCommit: "Latest build",
+        systemsBreakdown: "{done} done · {wip} in progress (of {total} core systems)",
+        overallMeta: "Vertical slice completion across {total} core systems",
       },
       metrics: {
         vehicles: "Vehicles",
-        vehiclesSub: "drivable cars",
+        vehiclesSub: "drivable vehicles",
         items: "Items",
-        itemsSub: "database assets",
-        systems: "Systems",
-        systemsSub: "+{wip} in progress",
-        tests: "EditMode Tests",
-        testsSub: "Unity test suites",
-        docs: "Docs",
-        docsSub: "system specs",
+        itemsSub: "in-game items",
+        systemsDone: "Systems Done",
+        systemsDoneSub: "working in build",
+        systemsWip: "In Progress",
+        systemsWipSub: "actively refined",
       },
       status: {
         done: "Done",
         in_progress: "In Progress",
-        planned: "Planned",
       },
       categories: {
         core: "Core",
         gameplay: "Gameplay",
         world: "World",
         content: "Content",
-        multiplayer: "Co-op",
       },
       sources: {
         kanban: "Tasks",
@@ -188,17 +155,17 @@
         inProgress: "In Progress",
         upNext: "Up Next",
         recentlyDone: "Recently Done",
-        activeAreas: "Recently touched modules:",
+        activeAreas: "Active work areas:",
         emptyInProgress: "No active in-progress tasks right now.",
-        emptyUpNext: "No queued tasks right now.",
+        emptyUpNext: "No public queued tasks right now.",
         emptyDone: "No recently completed tasks yet.",
         focusProgress: "Focus progress",
         defaultFocusLabel: "Live on Stream",
       },
       systems: {
-        eyebrow: "ARCHITECTURE & ROADMAP",
-        title: "Implemented & Planned Systems",
-        subtitle: "Detailed completion status across core gameplay mechanics, world building, vehicles, and multiplayer.",
+        eyebrow: "CORE BUILD SYSTEMS",
+        title: "Implemented & Active Systems",
+        subtitle: "Status of core gameplay mechanics, world, vehicles, and UI currently in the build.",
         showAll: "Show all ({count})",
         showLess: "Show less",
         updated: "Upd.",
@@ -208,7 +175,6 @@
         all: "All",
         done: "Done",
         in_progress: "In Progress",
-        planned: "Planned",
       },
       releases: {
         eyebrow: "BUILD LOG",
@@ -217,77 +183,26 @@
         inProgressBadge: "In Progress",
         releasedBadge: "Released",
       },
-      obs: {
-        eyebrow: "STREAM BROWSER SOURCE",
-        title: "OBS Stream Widget",
-        subtitle:
-          "Transparent live progress overlay for OBS Studio. Pick a layout, copy the URL, and add it as a Browser Source.",
-        layoutLabel: "Widget Layout",
-        layoutCard: "Card",
-        layoutBar: "Bottom Bar",
-        layoutSidebar: "Sidebar",
-        langLabel: "Overlay Language",
-        bgLabel: "Background",
-        bgGlass: "Glass",
-        bgSolid: "Solid",
-        bgMinimal: "Minimal",
-        rotateLabel: "Auto-Rotate",
-        rot10: "10s",
-        rot15: "15s",
-        rotOff: "Off",
-        sourceHostLabel: "Copy URL Target",
-        hostLocal: "Local (Live SSE)",
-        hostPublic: "benzejigames.xyz",
-        urlLabel: "OBS Browser Source URL",
-        copyUrl: "Copy URL",
-        openTab: "Open Standalone",
-        previewTitle: "Live Overlay Preview",
-        dimensionsHint: "Recommended OBS Browser Source size: {w} × {h} px (transparent background built-in).",
-        shorthandHtml: "Shorthand redirect also works: <code>{url}</code>",
-        copied: "OBS URL copied to clipboard",
-        copyFailed: "Could not copy automatically — select the field manually",
-      },
       error: {
         title: "Could not load development status",
         detail: "Check your connection or try refreshing.",
         retry: "Retry",
       },
+      footer: {
+        copyright: "© Benzeji Games {year} all rights reserved",
+        youtube: "YouTube",
+        twitter: "X",
+        patreon: "Patreon",
+        tiktok: "TikTok",
+        discord: "Discord",
+        steam: "Steam",
+        privacyPolicy: "Privacy Policy",
+        careers: "Join the Team",
+        contact: "Contact",
+      },
       toastLiveUpdate: "Status updated live",
-      footerCopy: "© Benzeji Games {year} · Project Zarya",
     },
   };
-
-  const OBS_PRESETS = {
-    card: { width: 420, height: 430 },
-    bar: { width: 1220, height: 80 },
-    sidebar: { width: 370, height: 660 },
-  };
-
-  const ITEM_CATEGORY_LABELS = {
-    ru: {
-      Food: "Еда",
-      Components: "Компоненты",
-      VehicleParts: "Запчасти",
-      Medicine: "Медицина",
-      Resources: "Ресурсы",
-      Electrical: "Электрика",
-      Weapons: "Оружие",
-      Ammunition: "Патроны",
-      Clothing: "Одежда",
-      Tools: "Инструменты",
-      Construction: "Стройка",
-      Base: "База",
-    },
-    en: {
-      VehicleParts: "Vehicle Parts",
-    },
-  };
-
-  const isLoopbackHost =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1" ||
-    window.location.hostname === "::1" ||
-    window.location.hostname === "[::1]";
 
   const state = {
     lang: resolveInitialLang(),
@@ -298,15 +213,6 @@
     isLocalLiveServer: false,
     sseConnected: false,
     lastFetchAt: 0,
-    obsHostUserSelected: false,
-    obs: {
-      layout: "card",
-      lang: resolveInitialLang(),
-      bg: "glass",
-      rotate: "10",
-      host: "public",
-    },
-    lastIframeSrc: "",
   };
 
   let eventSource = null;
@@ -425,14 +331,26 @@
 
     const footerCopy = document.getElementById("footer-copy");
     if (footerCopy) {
-      footerCopy.textContent = ui("footerCopy", { year: new Date().getFullYear() });
+      footerCopy.textContent = ui("footer.copyright", { year: new Date().getFullYear() });
     }
+
+    const siteOrigin = state.isLocalLiveServer ? "https://benzejigames.xyz" : "";
+    const langQuery = state.lang === "ru" ? "?lang=ru" : "";
+    document.querySelectorAll("[data-site-path]").forEach((link) => {
+      const path = link.getAttribute("data-site-path");
+      if (path) link.setAttribute("href", `${siteOrigin}${path}${langQuery}`);
+    });
+  }
+
+  function getPublicSystems(data) {
+    const raw = Array.isArray(data?.systems) ? data.systems : [];
+    return raw.filter((s) => s && (s.status === "done" || s.status === "in_progress"));
   }
 
   function renderHero(data) {
     const project = data.project || {};
     const metrics = data.metrics || {};
-    const systems = Array.isArray(data.systems) ? data.systems : [];
+    const systems = getPublicSystems(data);
 
     const phaseEl = document.getElementById("hero-phase");
     if (phaseEl) phaseEl.textContent = tText(project.phase) || "—";
@@ -471,16 +389,9 @@
 
     const activityEl = document.getElementById("hero-activity-note");
     if (activityEl) {
-      const parts = [];
-      if (project.lastCommitDate) {
-        parts.push(`${ui("hero.lastCommit")}: ${formatDateOnly(project.lastCommitDate)}`);
-      }
-      const dirty = Number(project.dirtyFilesCount || 0);
-      if (dirty > 0) {
-        const formattedDirty = dirty.toLocaleString(state.lang === "ru" ? "ru-RU" : "en-US");
-        parts.push(`${ui("hero.dirtyChanges")}: ${formattedDirty}`);
-      }
-      activityEl.textContent = parts.join(" · ") || "—";
+      activityEl.textContent = project.lastCommitDate
+        ? `${ui("hero.lastCommit")}: ${formatDateOnly(project.lastCommitDate)}`
+        : "—";
     }
 
     const pct = clampPercent(project.overallProgress);
@@ -497,17 +408,13 @@
     const wipCount = Number.isFinite(metrics.systemsInProgress)
       ? metrics.systemsInProgress
       : systems.filter((s) => s.status === "in_progress").length;
-    const plannedCount = Number.isFinite(metrics.systemsPlanned)
-      ? metrics.systemsPlanned
-      : systems.filter((s) => s.status === "planned").length;
-    const totalCount = Number.isFinite(metrics.systemsTotal) ? metrics.systemsTotal : systems.length;
+    const totalCount = Number.isFinite(metrics.systemsTotal) ? metrics.systemsTotal : doneCount + wipCount;
 
     const breakdownEl = document.getElementById("hero-systems-breakdown");
     if (breakdownEl) {
       breakdownEl.textContent = ui("hero.systemsBreakdown", {
         done: doneCount,
         wip: wipCount,
-        planned: plannedCount,
         total: totalCount,
       });
     }
@@ -524,17 +431,6 @@
     const grid = document.getElementById("telemetry-grid");
     if (!grid) return;
 
-    let itemSub = ui("metrics.itemsSub");
-    if (metrics.itemsByCategory && typeof metrics.itemsByCategory === "object") {
-      const catLabels = ITEM_CATEGORY_LABELS[state.lang] || {};
-      const topCats = Object.entries(metrics.itemsByCategory)
-        .filter(([, count]) => Number(count) > 0)
-        .sort((a, b) => Number(b[1]) - Number(a[1]))
-        .slice(0, 3)
-        .map(([name, count]) => `${catLabels[name] || name}: ${count}`);
-      if (topCats.length) itemSub = topCats.join(" · ");
-    }
-
     const cards = [
       {
         label: ui("metrics.vehicles"),
@@ -544,22 +440,17 @@
       {
         label: ui("metrics.items"),
         value: Number(metrics.items ?? 0),
-        sub: itemSub,
+        sub: ui("metrics.itemsSub"),
       },
       {
-        label: ui("metrics.systems"),
+        label: ui("metrics.systemsDone"),
         value: `${doneCount}/${totalCount}`,
-        sub: ui("metrics.systemsSub", { wip: wipCount }),
+        sub: ui("metrics.systemsDoneSub"),
       },
       {
-        label: ui("metrics.tests"),
-        value: Number(metrics.tests ?? 0),
-        sub: ui("metrics.testsSub"),
-      },
-      {
-        label: ui("metrics.docs"),
-        value: Number(metrics.docs ?? 0),
-        sub: ui("metrics.docsSub"),
+        label: ui("metrics.systemsWip"),
+        value: Number(wipCount ?? 0),
+        sub: ui("metrics.systemsWipSub"),
       },
     ];
 
@@ -638,8 +529,16 @@
     if (unCount) unCount.textContent = String(upNext.length);
     if (rdCount) rdCount.textContent = String(recentlyDone.length);
 
+    const sprintGrid = document.getElementById("sprint-grid");
+    const upNextCol = document.getElementById("up-next-column");
+    const hasUpNext = upNext.length > 0;
+    if (upNextCol) upNextCol.hidden = !hasUpNext;
+    if (sprintGrid) sprintGrid.classList.toggle("is-two-col", !hasUpNext);
+
     renderTaskList("in-progress-list", inProgress, "wip", ui("current.emptyInProgress"));
-    renderTaskList("up-next-list", upNext, "next", ui("current.emptyUpNext"));
+    if (hasUpNext) {
+      renderTaskList("up-next-list", upNext, "next", ui("current.emptyUpNext"));
+    }
     renderTaskList("recently-done-list", recentlyDone, "done", ui("current.emptyDone"));
 
     const areas = Array.isArray(cw.activeAreas) ? cw.activeAreas : [];
@@ -651,14 +550,10 @@
         areasList.innerHTML = areas
           .map((area) => {
             const label = tText(area.label);
-            const changed = Number(area.filesChanged || 0);
-            return `
-              <span class="area-chip">
-                <span>${escapeHtml(label)}</span>
-                ${changed > 0 ? `<span class="area-chip-count">+${changed}</span>` : ""}
-              </span>
-            `;
+            if (!label) return "";
+            return `<span class="area-chip"><span>${escapeHtml(label)}</span></span>`;
           })
+          .filter(Boolean)
           .join("");
       } else {
         areasWrap.hidden = true;
@@ -715,12 +610,14 @@
   }
 
   function renderSystems(data) {
-    const systems = Array.isArray(data.systems) ? data.systems : [];
+    const systems = getPublicSystems(data);
+    if (!["all", "done", "in_progress"].includes(state.filter)) {
+      state.filter = "all";
+    }
     const counts = {
       all: systems.length,
       done: systems.filter((s) => s.status === "done").length,
       in_progress: systems.filter((s) => s.status === "in_progress").length,
-      planned: systems.filter((s) => s.status === "planned").length,
     };
 
     Object.entries(counts).forEach(([key, count]) => {
@@ -746,7 +643,7 @@
     grid.innerHTML = filtered
       .map((sys) => {
         const id = String(sys.id || tText(sys.title));
-        const status = ["done", "in_progress", "planned"].includes(sys.status) ? sys.status : "planned";
+        const status = sys.status === "done" ? "done" : "in_progress";
         const pct = clampPercent(sys.progress);
         const statusLabel = ui(`status.${status}`);
         const catKey = sys.category ? `categories.${sys.category}` : "";
@@ -859,103 +756,6 @@
       .join("");
   }
 
-  function buildObsQuery(extra = {}) {
-    const params = new URLSearchParams();
-    Object.entries(extra).forEach(([k, v]) => params.set(k, v));
-    params.set("layout", state.obs.layout);
-    params.set("lang", state.obs.lang);
-    params.set("bg", state.obs.bg);
-    params.set("rotate", state.obs.rotate);
-    return params.toString();
-  }
-
-  function getObsBaseUrl() {
-    if (state.isLocalLiveServer && state.obs.host === "local") {
-      return new URL("./", window.location.href).href;
-    }
-    if (state.obs.host === "public" && isLoopbackHost) {
-      return state.data?.project?.statusUrl || PUBLIC_STATUS_BASE;
-    }
-    if (window.location.protocol.startsWith("http")) {
-      return new URL("./", window.location.href).href;
-    }
-    return state.data?.project?.statusUrl || PUBLIC_STATUS_BASE;
-  }
-
-  function renderObsWidgetControls(forceReloadIframe = false) {
-    const syncActive = (selector, attr, value) => {
-      document.querySelectorAll(selector).forEach((btn) => {
-        btn.classList.toggle("is-active", btn.getAttribute(attr) === value);
-      });
-    };
-
-    syncActive("[data-obs-layout]", "data-obs-layout", state.obs.layout);
-    syncActive("[data-obs-lang]", "data-obs-lang", state.obs.lang);
-    syncActive("[data-obs-bg]", "data-obs-bg", state.obs.bg);
-    syncActive("[data-obs-rotate]", "data-obs-rotate", state.obs.rotate);
-    syncActive("[data-obs-host]", "data-obs-host", state.obs.host);
-
-    const hostWrap = document.getElementById("obs-host-toggle-wrap");
-    if (hostWrap) hostWrap.hidden = !state.isLocalLiveServer;
-
-    const query = buildObsQuery();
-    const baseUrl = getObsBaseUrl().replace(/\/?$/, "/");
-    const fullObsUrl = `${baseUrl}obs.html?${query}`;
-    const shorthandUrl = `${baseUrl}?${buildObsQuery({ mode: "obs" })}`;
-    const relativePreviewSrc = `./obs.html?${query}`;
-
-    const urlInput = document.getElementById("obs-url-output");
-    if (urlInput) urlInput.value = fullObsUrl;
-
-    const openLink = document.getElementById("obs-open-link");
-    if (openLink) openLink.href = relativePreviewSrc;
-
-    const preset = OBS_PRESETS[state.obs.layout] || OBS_PRESETS.card;
-    const dimHint = document.getElementById("obs-dimensions-hint");
-    if (dimHint) {
-      dimHint.textContent = ui("obs.dimensionsHint", { w: preset.width, h: preset.height });
-    }
-
-    const stageLabel = document.getElementById("obs-stage-label");
-    if (stageLabel) {
-      stageLabel.textContent = `${preset.width} × ${preset.height} px`;
-    }
-
-    const shorthandEl = document.getElementById("obs-shorthand-hint");
-    if (shorthandEl) {
-      shorthandEl.innerHTML = ui("obs.shorthandHtml", { url: escapeHtml(shorthandUrl) });
-    }
-
-    const iframe = document.getElementById("obs-preview-iframe");
-    if (iframe && (forceReloadIframe || state.lastIframeSrc !== relativePreviewSrc)) {
-      state.lastIframeSrc = relativePreviewSrc;
-      iframe.src = relativePreviewSrc;
-    }
-
-    scaleObsPreview();
-  }
-
-  function scaleObsPreview() {
-    const stage = document.getElementById("obs-stage");
-    const wrap = document.getElementById("obs-preview-frame-wrap");
-    const iframe = document.getElementById("obs-preview-iframe");
-    if (!stage || !wrap || !iframe) return;
-
-    const preset = OBS_PRESETS[state.obs.layout] || OBS_PRESETS.card;
-    const style = window.getComputedStyle(stage);
-    const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
-    const availableW = Math.max(220, stage.clientWidth - padX);
-    const maxPreviewH = state.obs.layout === "sidebar" ? 560 : 420;
-    const scale = Math.min(1, availableW / preset.width, maxPreviewH / preset.height);
-
-    iframe.style.width = `${preset.width}px`;
-    iframe.style.height = `${preset.height}px`;
-    iframe.style.transform = `scale(${scale})`;
-
-    wrap.style.width = `${Math.ceil(preset.width * scale)}px`;
-    wrap.style.height = `${Math.ceil(preset.height * scale)}px`;
-  }
-
   function renderAll() {
     applyStaticUiStrings();
     if (state.data) {
@@ -964,7 +764,6 @@
       renderSystems(state.data);
       renderReleases(state.data);
     }
-    renderObsWidgetControls(false);
   }
 
   function setErrorState(visible, detail) {
@@ -997,11 +796,6 @@
       const isLocal = (response.headers.get("X-Zarya-Mode") || "").toLowerCase() === "local";
       const data = await response.json();
       state.isLocalLiveServer = isLocal;
-      if (isLocal && !state.obsHostUserSelected) {
-        state.obs.host = "local";
-      } else if (!isLocal) {
-        state.obs.host = "public";
-      }
       state.data = data;
       state.lastDataSignature = JSON.stringify(data);
       state.lastFetchAt = Date.now();
@@ -1088,7 +882,6 @@
     if (nextLang !== "ru" && nextLang !== "en") return;
     if (state.lang === nextLang) return;
     state.lang = nextLang;
-    state.obs.lang = nextLang;
     saveLang(nextLang);
     hideToast();
     try {
@@ -1097,26 +890,6 @@
       window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
     } catch {}
     renderAll();
-  }
-
-  async function copyObsUrl() {
-    const input = document.getElementById("obs-url-output");
-    if (!input) return;
-    const text = input.value;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        input.focus();
-        input.select();
-        document.execCommand("copy");
-      }
-      showToast(ui("obs.copied"));
-    } catch {
-      input.focus();
-      input.select();
-      showToast(ui("obs.copyFailed"));
-    }
   }
 
   function bindEvents() {
@@ -1146,56 +919,11 @@
       if (state.data) renderSystems(state.data);
     });
 
-    const obsBuilder = document.querySelector(".obs-controls-panel");
-    obsBuilder?.addEventListener("click", (event) => {
-      const layoutBtn = event.target.closest("[data-obs-layout]");
-      if (layoutBtn) {
-        state.obs.layout = layoutBtn.getAttribute("data-obs-layout") || "card";
-        renderObsWidgetControls(false);
-        return;
-      }
-      const langBtn = event.target.closest("[data-obs-lang]");
-      if (langBtn) {
-        state.obs.lang = langBtn.getAttribute("data-obs-lang") || "ru";
-        renderObsWidgetControls(false);
-        return;
-      }
-      const bgBtn = event.target.closest("[data-obs-bg]");
-      if (bgBtn) {
-        state.obs.bg = bgBtn.getAttribute("data-obs-bg") || "glass";
-        renderObsWidgetControls(false);
-        return;
-      }
-      const rotBtn = event.target.closest("[data-obs-rotate]");
-      if (rotBtn) {
-        state.obs.rotate = rotBtn.getAttribute("data-obs-rotate") || "10";
-        renderObsWidgetControls(false);
-        return;
-      }
-      const hostBtn = event.target.closest("[data-obs-host]");
-      if (hostBtn) {
-        state.obsHostUserSelected = true;
-        state.obs.host = hostBtn.getAttribute("data-obs-host") || "public";
-        renderObsWidgetControls(false);
-      }
-    });
-
-    document.getElementById("obs-copy-btn")?.addEventListener("click", () => {
-      void copyObsUrl();
-    });
-
     document.getElementById("retry-btn")?.addEventListener("click", () => {
       void fetchStatusData({ silent: false }).then((res) => {
         if (res.ok) connectLiveTransport(res.isLocal);
       });
     });
-
-    const stage = document.getElementById("obs-stage");
-    if (stage && typeof window.ResizeObserver === "function") {
-      new window.ResizeObserver(() => scaleObsPreview()).observe(stage);
-    } else {
-      window.addEventListener("resize", scaleObsPreview);
-    }
 
     window.addEventListener("beforeunload", () => {
       if (eventSource) eventSource.close();
@@ -1206,7 +934,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     applyStaticUiStrings();
     bindEvents();
-    renderObsWidgetControls(true);
     void fetchStatusData({ silent: false }).then((res) => {
       connectLiveTransport(res.ok && res.isLocal);
     });

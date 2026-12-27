@@ -18,7 +18,7 @@
     <title>Project Zarya — Статус разработки | Benzeji Games</title>
     <meta
       name="description"
-      content="Текущий статус разработки Project Zarya: реализованные системы, активный спринт, история версий и виджет прогресса для OBS."
+      content="Текущий статус разработки Project Zarya: реализованные системы, активный спринт и история версий."
     >
     <meta name="theme-color" content="#090b10">
     <link
@@ -71,7 +71,7 @@
             class="local-badge"
             href="./control.html"
             hidden
-            title="Открыть локальную панель управления OBS"
+            title="Открыть локальную панель управления"
           >
             <span class="live-dot live-dot-cyan" aria-hidden="true"></span>
             <span data-ui="header.localLive">Local Live</span>
@@ -81,8 +81,6 @@
             <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
             <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
           </div>
-
-          <a class="obs-cta" href="#obs-widget" data-ui="header.obsWidget">OBS Виджет</a>
         </nav>
       </div>
     </header>
@@ -103,9 +101,9 @@
             <div class="hero-pills">
               <span class="phase-pill">
                 <span class="phase-dot" aria-hidden="true"></span>
-                <span id="hero-phase">Вертикальный срез / Прототип</span>
+                <span id="hero-phase">Вертикальный срез</span>
               </span>
-              <span id="hero-engine" class="meta-pill">Unity 6000.7 (URP + DOTS)</span>
+              <span id="hero-engine" class="meta-pill">Unity</span>
             </div>
 
             <div class="sync-indicator" aria-live="polite">
@@ -121,7 +119,7 @@
                 PROJECT<br><span>ZARYA</span>
               </h1>
               <p class="hero-description" data-ui="hero.description">
-                Прозрачный статус разработки постапокалиптического выживания в открытом мире: что уже работает в билде, над чем идёт работа прямо сейчас и что запланировано дальше.
+                Публичный статус разработки Project Zarya: какие базовые системы уже работают в билде и над чем идёт работа прямо сейчас.
               </p>
             </div>
 
@@ -146,7 +144,6 @@
                   <span data-ui="hero.steamWishlist">Страница в Steam</span>
                   <span aria-hidden="true">↗</span>
                 </a>
-                <a class="btn btn-ghost btn-sm" href="#obs-widget" data-ui="hero.addObs">Добавить в OBS</a>
               </div>
             </aside>
           </div>
@@ -154,7 +151,7 @@
           <div class="overall-progress-card">
             <div class="overall-progress-head">
               <div>
-                <span class="overall-label" data-ui="hero.overallLabel">Общий прогресс разработки</span>
+                <span class="overall-label" data-ui="hero.overallLabel">Готовность базовых систем</span>
                 <p id="hero-systems-breakdown" class="overall-sub">—</p>
               </div>
               <div class="overall-percent-wrap">
@@ -169,7 +166,7 @@
               aria-valuemin="0"
               aria-valuemax="100"
               aria-valuenow="0"
-              aria-label="Общий прогресс разработки Project Zarya"
+              aria-label="Готовность базовых систем Project Zarya"
             >
               <span id="hero-progress-fill" class="progress-fill" style="width: 0%"></span>
             </div>
@@ -179,13 +176,11 @@
               <span class="overall-legend">
                 <span class="legend-item"><i class="dot dot-done"></i><span data-ui="status.done">Сделано</span></span>
                 <span class="legend-item"><i class="dot dot-wip"></i><span data-ui="status.in_progress">В работе</span></span>
-                <span class="legend-item"><i class="dot dot-planned"></i><span data-ui="status.planned">В планах</span></span>
               </span>
             </div>
           </div>
 
           <div id="telemetry-grid" class="telemetry-grid" aria-label="Метрики проекта">
-            <article class="stat-card is-skeleton"><span class="stat-label">—</span><strong class="stat-value">0</strong></article>
             <article class="stat-card is-skeleton"><span class="stat-label">—</span><strong class="stat-value">0</strong></article>
             <article class="stat-card is-skeleton"><span class="stat-label">—</span><strong class="stat-value">0</strong></article>
             <article class="stat-card is-skeleton"><span class="stat-label">—</span><strong class="stat-value">0</strong></article>
@@ -206,7 +201,7 @@
 
           <div id="stream-focus-slot" class="stream-focus-slot" hidden></div>
 
-          <div class="sprint-grid">
+          <div id="sprint-grid" class="sprint-grid">
             <article class="sprint-column sprint-column-wip">
               <header class="sprint-col-head">
                 <div class="sprint-col-title-wrap">
@@ -218,7 +213,7 @@
               <ul id="in-progress-list" class="task-list"></ul>
             </article>
 
-            <article class="sprint-column sprint-column-next">
+            <article id="up-next-column" class="sprint-column sprint-column-next">
               <header class="sprint-col-head">
                 <div class="sprint-col-title-wrap">
                   <span class="col-indicator col-indicator-next" aria-hidden="true"></span>
@@ -242,7 +237,7 @@
           </div>
 
           <div id="active-areas-wrap" class="active-areas-bar" hidden>
-            <span class="active-areas-label" data-ui="current.activeAreas">Недавно затронутые модули:</span>
+            <span class="active-areas-label" data-ui="current.activeAreas">Области активной работы:</span>
             <div id="active-areas-list" class="active-areas-chips"></div>
           </div>
         </div>
@@ -252,10 +247,10 @@
         <div class="container">
           <div class="section-head section-head-wrap">
             <div>
-              <p class="eyebrow" data-ui="systems.eyebrow">АРХИТЕКТУРА И ДОРОЖНАЯ КАРТА</p>
+              <p class="eyebrow" data-ui="systems.eyebrow">БАЗОВЫЕ СИСТЕМЫ БИЛДА</p>
               <h2 id="systems-heading" class="section-title" data-ui="systems.title">Что сделано по игре</h2>
               <p class="section-subtitle" data-ui="systems.subtitle">
-                Подробный статус всех ключевых игровых механик, мира, транспорта и сетевых модулей.
+                Подробный статус базовых игровых механик, мира, транспорта и интерфейса.
               </p>
             </div>
 
@@ -271,10 +266,6 @@
               <button type="button" class="filter-pill" data-filter="in_progress" role="tab" aria-selected="false">
                 <span data-ui="filters.in_progress">В работе</span>
                 <span class="filter-count" data-filter-count="in_progress">0</span>
-              </button>
-              <button type="button" class="filter-pill" data-filter="planned" role="tab" aria-selected="false">
-                <span data-ui="filters.planned">В планах</span>
-                <span class="filter-count" data-filter-count="planned">0</span>
               </button>
             </div>
           </div>
@@ -298,122 +289,44 @@
           <ol id="releases-timeline" class="timeline"></ol>
         </div>
       </section>
-
-      <section id="obs-widget" class="section section-surface-2" aria-labelledby="obs-heading">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow" data-ui="obs.eyebrow">BROWSER SOURCE ДЛЯ СТРИМОВ</p>
-              <h2 id="obs-heading" class="section-title" data-ui="obs.title">Виджет для стрима в OBS</h2>
-              <p class="section-subtitle" data-ui="obs.subtitle">
-                Прозрачный оверлей прогресса для OBS Studio. Выберите формат, скопируйте ссылку и добавьте как Browser Source.
-              </p>
-            </div>
-          </div>
-
-          <div class="obs-builder">
-            <div class="obs-controls-panel">
-              <div class="obs-control-group">
-                <span class="obs-control-label" data-ui="obs.layoutLabel">Макет виджета</span>
-                <div id="obs-layout-group" class="segmented" role="group" aria-label="Макет виджета">
-                  <button type="button" class="seg-btn is-active" data-obs-layout="card" data-ui="obs.layoutCard">Карточка</button>
-                  <button type="button" class="seg-btn" data-obs-layout="bar" data-ui="obs.layoutBar">Нижняя полоса</button>
-                  <button type="button" class="seg-btn" data-obs-layout="sidebar" data-ui="obs.layoutSidebar">Боковая панель</button>
-                </div>
-              </div>
-
-              <div class="obs-control-row">
-                <div class="obs-control-group">
-                  <span class="obs-control-label" data-ui="obs.langLabel">Язык оверлея</span>
-                  <div id="obs-lang-group" class="segmented" role="group" aria-label="Язык оверлея">
-                    <button type="button" class="seg-btn is-active" data-obs-lang="ru">RU</button>
-                    <button type="button" class="seg-btn" data-obs-lang="en">EN</button>
-                  </div>
-                </div>
-
-                <div class="obs-control-group">
-                  <span class="obs-control-label" data-ui="obs.bgLabel">Фон</span>
-                  <div id="obs-bg-group" class="segmented" role="group" aria-label="Фон виджета">
-                    <button type="button" class="seg-btn is-active" data-obs-bg="glass" data-ui="obs.bgGlass">Стекло</button>
-                    <button type="button" class="seg-btn" data-obs-bg="solid" data-ui="obs.bgSolid">Плотный</button>
-                    <button type="button" class="seg-btn" data-obs-bg="minimal" data-ui="obs.bgMinimal">Минимал</button>
-                  </div>
-                </div>
-
-                <div class="obs-control-group">
-                  <span class="obs-control-label" data-ui="obs.rotateLabel">Ротация вкладок</span>
-                  <div id="obs-rotate-group" class="segmented" role="group" aria-label="Интервал ротации">
-                    <button type="button" class="seg-btn is-active" data-obs-rotate="10" data-ui="obs.rot10">10 сек</button>
-                    <button type="button" class="seg-btn" data-obs-rotate="15" data-ui="obs.rot15">15 сек</button>
-                    <button type="button" class="seg-btn" data-obs-rotate="0" data-ui="obs.rotOff">Выкл</button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="obs-host-toggle-wrap" class="obs-control-group" hidden>
-                <span class="obs-control-label" data-ui="obs.sourceHostLabel">Источник URL для копирования</span>
-                <div id="obs-host-group" class="segmented" role="group" aria-label="Источник URL">
-                  <button type="button" class="seg-btn is-active" data-obs-host="local" data-ui="obs.hostLocal">Локальный (Live SSE)</button>
-                  <button type="button" class="seg-btn" data-obs-host="public" data-ui="obs.hostPublic">Сайт benzejigames.xyz</button>
-                </div>
-              </div>
-
-              <div class="obs-url-box">
-                <label class="obs-control-label" for="obs-url-output" data-ui="obs.urlLabel">Ссылка для OBS Browser Source</label>
-                <div class="obs-url-row">
-                  <input id="obs-url-output" class="obs-url-input" type="text" readonly value="./obs.html?layout=card&lang=ru&bg=glass&rotate=10">
-                  <button id="obs-copy-btn" type="button" class="btn btn-primary" data-ui="obs.copyUrl">Копировать URL</button>
-                </div>
-                <div class="obs-meta-row">
-                  <span id="obs-dimensions-hint" class="obs-hint">—</span>
-                  <a id="obs-open-link" class="obs-open-link" href="./obs.html" target="_blank" rel="noopener noreferrer">
-                    <span data-ui="obs.openTab">Открыть отдельно</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-                <p id="obs-shorthand-hint" class="obs-shorthand">—</p>
-              </div>
-            </div>
-
-            <div class="obs-preview-panel">
-              <div class="obs-stage-chrome">
-                <span class="obs-stage-title">
-                  <span class="live-dot" aria-hidden="true"></span>
-                  <span data-ui="obs.previewTitle">Живой предпросмотр оверлея</span>
-                </span>
-                <span id="obs-stage-label" class="obs-stage-dims">420 × 430 px</span>
-              </div>
-              <div id="obs-stage" class="obs-stage">
-                <div id="obs-preview-frame-wrap" class="obs-preview-frame-wrap">
-                  <iframe
-                    id="obs-preview-iframe"
-                    class="obs-preview-iframe"
-                    title="OBS Widget Live Preview"
-                    src="about:blank"
-                    loading="lazy"
-                    allowtransparency="true"
-                  ></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-links">
-          <a class="footer-brand-link" href="https://benzejigames.xyz/">
-            <span aria-hidden="true">←</span>
-            <span>Benzeji Games</span>
-          </a>
-          <a href="https://store.steampowered.com/app/3921280/Project_Zarya/" target="_blank" rel="noopener noreferrer">Steam ↗</a>
-          <a href="https://www.twitch.tv/benzeji" target="_blank" rel="noopener noreferrer">Twitch ↗</a>
-          <a href="https://discord.gg/ThkzJvhSUg" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-          <a href="https://www.youtube.com/@BenzejiGames" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      <div class="container">
+        <div class="footer-main">
+          <div class="socials">
+            <a class="social youtube" href="https://www.youtube.com/@BenzejiGames" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.5 6.7a3 3 0 0 0-2.1-2.1C18.6 4.1 12 4.1 12 4.1s-6.6 0-8.4.5a3 3 0 0 0-2.1 2.1C1 8.5 1 12.2 1 12.2s0 3.7.5 5.5a3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1c.5-1.8.5-5.5.5-5.5s0-3.7-.5-5.5ZM9.8 15.7V8.8l5.8 3.4-5.8 3.5Z"></path></svg>
+              <span class="tooltip" data-ui="footer.youtube">YouTube</span>
+            </a>
+            <a class="social twitter" href="https://x.com/benzejiGames" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.9 10.4 21.4 2h-1.8l-6.5 7.3L7.9 2h-6l7.9 11.2L1.9 22h1.8l6.9-7.7L16.1 22h6l-8.2-11.6Zm-2.5 2.8-.8-1.1L4.3 3.3h2.8l5.1 7.1.8 1.1 6.7 9.3h-2.8l-5.5-7.6Z"></path></svg>
+              <span class="tooltip" data-ui="footer.twitter">X</span>
+            </a>
+            <a class="social patreon" href="https://www.patreon.com/BenzejiGames" target="_blank" rel="noopener noreferrer" aria-label="Patreon">
+              <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 3a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 15.4 3zM3 3h3.3v18H3z"></path></svg>
+              <span class="tooltip" data-ui="footer.patreon">Patreon</span>
+            </a>
+            <a class="social tiktok" href="https://www.tiktok.com/@benzejigames" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2c.3 2.4 1.7 3.9 4.1 4.1v3.5c-1.4.1-2.7-.3-4-1.1v6.5c0 6.8-7.4 8.9-11.4 4-2.6-3.2-1.6-8.9 5.2-9.1v3.7c-.5.1-1.1.2-1.6.4-1.5.6-2.3 1.8-1.9 3.3.7 2.8 6 3.6 6-1.8V2h3.6Z"></path></svg>
+              <span class="tooltip" data-ui="footer.tiktok">TikTok</span>
+            </a>
+            <a class="social discord" href="https://discord.gg/ThkzJvhSUg" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+              <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.5A17 17 0 0 0 16.1 3l-.5 1.1a15.8 15.8 0 0 0-7.2 0L7.9 3a17 17 0 0 0-4.2 1.5C1 8.5.3 12.4.7 16.2A17.2 17.2 0 0 0 5.8 19l1.1-1.8a10.8 10.8 0 0 1-1.7-.8l.4-.3a12.4 12.4 0 0 0 12.8 0l.4.3a10.8 10.8 0 0 1-1.7.8l1.1 1.8a17.2 17.2 0 0 0 5.1-2.8c.5-4.4-.8-8.2-3-11.7ZM8.1 13.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2c1 0 1.8.9 1.8 2s-.8 2-1.8 2Zm7.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"></path></svg>
+              <span class="tooltip" data-ui="footer.discord">Discord</span>
+            </a>
+            <a class="social steam" href="https://store.steampowered.com/developer/benzejiGames" target="_blank" rel="noopener noreferrer" aria-label="Steam">
+              <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-11 10.7l5.9 2.4a3.1 3.1 0 0 1 1.8-.5l2.6-3.8v-.1a4.1 4.1 0 1 1 4.1 4.1h-.1l-3.7 2.7a3.2 3.2 0 0 1-6.3-.6L1.1 14.2A11 11 0 1 0 12 1ZM8.5 18.1l-1.4-.6a2.3 2.3 0 1 0 1-3.1l1.5.6a1.7 1.7 0 1 1-1.1 3.1Zm6.9-5.7a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4Zm0-.7a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"></path></svg>
+              <span class="tooltip" data-ui="footer.steam">Steam</span>
+            </a>
+          </div>
+          <nav class="footer-links" aria-label="Навигация подвала">
+            <a class="footer-link" href="/privacy-policy/" data-site-path="/privacy-policy/" data-ui="footer.privacyPolicy">Политика конфиденциальности</a>
+            <a class="footer-link" href="/careers/" data-site-path="/careers/" data-ui="footer.careers">Присоединиться к команде</a>
+            <a class="footer-link" href="/contact/" data-site-path="/contact/" data-ui="footer.contact">Контакты</a>
+          </nav>
         </div>
-        <p id="footer-copy" class="footer-copy">© Benzeji Games 2026</p>
+        <div class="footer-bottom"><span id="footer-copy">© Benzeji Games 2026 все права защищены</span></div>
       </div>
     </footer>
 

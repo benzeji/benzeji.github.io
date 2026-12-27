@@ -1,22 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T21:01:43.224Z",
+  "generatedAt": "2026-12-27T21:56:13.864Z",
   "project": {
     "name": "Project Zarya",
     "studio": "Benzeji Games",
     "siteUrl": "https://benzejigames.xyz/",
     "statusUrl": "https://benzejigames.xyz/status/",
-    "engine": "Unity 6000.7 (URP + DOTS)",
+    "engine": "Unity",
     "version": "0.0.70",
     "nextVersion": "0.0.71",
     "phase": {
-      "ru": "Вертикальный срез / Прототип",
-      "en": "Vertical Slice / Prototype"
+      "ru": "Вертикальный срез",
+      "en": "Vertical Slice"
     },
-    "overallProgress": 68,
+    "overallProgress": 86,
     "lastCommitDate": "2026-12-22T00:29:08.000Z",
-    "lastActivityDate": "2026-12-27T21:01:34.710Z",
-    "dirtyFilesCount": 1254
+    "lastActivityDate": "2026-12-27T21:41:08.312Z"
   },
   "streamFocus": {
     "active": true,
@@ -29,48 +28,30 @@
       "en": "Vehicle polish & collision physics"
     },
     "note": {
-      "ru": "Доводка камеры вождения, таран зомби, обломки кузова и новые авто для v0.0.71",
-      "en": "Driving camera smoothing, zombie ramming, wreck cleanup & new vehicles for v0.0.71"
+      "ru": "Доводка камеры вождения, столкновений и поведения транспорта для v0.0.71",
+      "en": "Refining driving camera, collisions & vehicle handling for v0.0.71"
     },
     "progress": 65,
-    "updatedAt": "2026-12-27T21:01:34.710Z"
+    "updatedAt": "2026-12-27T21:11:34.448Z"
   },
   "metrics": {
     "vehicles": 7,
     "items": 117,
-    "enemies": 4,
-    "docs": 27,
-    "tests": 19,
     "systemsDone": 7,
     "systemsInProgress": 4,
-    "systemsPlanned": 3,
-    "systemsTotal": 14,
-    "itemsByCategory": {
-      "Ammunition": 2,
-      "Clothing": 2,
-      "Components": 19,
-      "Construction": 1,
-      "Electrical": 6,
-      "Food": 42,
-      "Medicine": 13,
-      "Resources": 12,
-      "Tools": 1,
-      "VehicleParts": 14,
-      "Weapons": 3,
-      "Base": 2
-    }
+    "systemsTotal": 11
   },
   "currentWork": {
     "sprintTitle": {
-      "ru": "Спринт v0.0.71 — Транспорт и Канонерский остров",
-      "en": "Sprint v0.0.71 — Vehicles & Kanonersky Island"
+      "ru": "Спринт v0.0.71 — Транспорт и игровой мир",
+      "en": "Sprint v0.0.71 — Vehicles & Game World"
     },
     "inProgress": [
       {
         "id": "sprint-vehicle-polish",
         "title": {
-          "ru": "Полировка транспорта: камера, таран и обломки",
-          "en": "Vehicle polish: camera, ramming & wreck cleanup"
+          "ru": "Полировка транспорта: камера вождения, столкновения и обломки",
+          "en": "Vehicle polish: driving camera, collisions & wreck cleanup"
         },
         "source": "sprint",
         "tag": {
@@ -80,10 +61,10 @@
         "priority": "high"
       },
       {
-        "id": "sprint-kanonersky-block",
+        "id": "sprint-world-district",
         "title": {
-          "ru": "Финализация стартового квартала Канонерского острова",
-          "en": "Finalizing Kanonersky Island Hero Block"
+          "ru": "Финализация стартового игрового района и интерьеров",
+          "en": "Finalizing starting playable district and interiors"
         },
         "source": "sprint",
         "tag": {
@@ -95,8 +76,8 @@
       {
         "id": "sprint-release-0071",
         "title": {
-          "ru": "Стабилизация и подготовка коммита v0.0.71",
-          "en": "Stabilizing and packaging v0.0.71 milestone"
+          "ru": "Стабилизация и подготовка билда v0.0.71",
+          "en": "Stabilizing and preparing build v0.0.71"
         },
         "source": "sprint",
         "tag": {
@@ -106,146 +87,40 @@
         "priority": "medium"
       }
     ],
-    "upNext": [
-      {
-        "id": "kanban-2db403a6-0798-48ad-9bb7-a64bfa1b6fe5",
-        "title": {
-          "ru": "Нельзя подойти к тело машины, и нужно чтобы пропадали запчасти машины через какое то время, чтобы оставался только кузов",
-          "en": "Fix approaching wrecked car body & despawn detached parts over time leaving chassis"
-        },
-        "source": "kanban",
-        "tag": {
-          "ru": "Транспорт",
-          "en": "Vehicles"
-        },
-        "priority": "low"
-      },
-      {
-        "id": "kanban-34920826-c3cc-418a-b2df-a6c69d5bdd80",
-        "title": {
-          "ru": "Исправить тряску камеры когда едешь",
-          "en": "Fix camera jitter while driving"
-        },
-        "source": "kanban",
-        "tag": {
-          "ru": "Камера",
-          "en": "Camera"
-        },
-        "priority": "low"
-      },
-      {
-        "id": "kanban-bfefd290-1916-467e-a8b3-dc82482cb77a",
-        "title": {
-          "ru": "Исправить камеру когда садишься в машину, слишком кривой переход",
-          "en": "Smooth camera transition when entering a vehicle"
-        },
-        "source": "kanban",
-        "tag": {
-          "ru": "Камера",
-          "en": "Camera"
-        },
-        "priority": "low"
-      },
-      {
-        "id": "kanban-e02ac951-c2e6-45aa-9ce7-05b249498e3e",
-        "title": {
-          "ru": "Исправить баг, ногой можно сдувать колеса, и наносить такой урон что тачка начинает дымится",
-          "en": "Fix unarmed kick puncturing tires and smoking the engine"
-        },
-        "source": "kanban",
-        "tag": {
-          "ru": "Транспорт",
-          "en": "Vehicles"
-        },
-        "priority": "low"
-      },
-      {
-        "id": "kanban-17442b1c-aecc-491e-a1b6-7debf1acea2f",
-        "title": {
-          "ru": "Зомби как стена, нужно сделать чтобы можно было сбивать их на машине",
-          "en": "Allow ramming zombies with vehicles instead of hitting a wall"
-        },
-        "source": "kanban",
-        "tag": {
-          "ru": "Зомби",
-          "en": "Zombies"
-        },
-        "priority": "low"
-      },
-      {
-        "id": "kanban-2f7b3e41-e351-425e-9acb-7c7da0b4afe3",
-        "title": {
-          "ru": "Добавить Mazda 3 2012 BL хетчбек",
-          "en": "Add Mazda 3 2012 BL hatchback"
-        },
-        "source": "kanban",
-        "tag": {
-          "ru": "Транспорт",
-          "en": "Vehicles"
-        },
-        "priority": "low"
-      }
-    ],
+    "upNext": [],
     "recentlyDone": [
       {
-        "id": "kanban-6183e257-4f43-4ad8-a4a7-cdd415e7a643",
+        "id": "sprint-done-vehicle-impacts",
         "title": {
-          "ru": "Убрать следы с асфальта",
-          "en": "Remove footprints and tire tracks from asphalt surfaces"
-        },
-        "source": "kanban",
-        "completedAt": "2026-12-27"
-      },
-      {
-        "id": "kanban-14f0fa41-b2f9-4575-9ef7-5fce2f482de5",
-        "title": {
-          "ru": "Добавить mazda bongo 1998 года",
-          "en": "Add Mazda Bongo Van (1998)"
-        },
-        "source": "kanban",
-        "completedAt": "2026-12-27"
-      },
-      {
-        "id": "sprint-done-zombie-ramming",
-        "title": {
-          "ru": "Физика наезда на зомби и игрока с ragdoll-нокдауном",
-          "en": "Vehicle ramming against zombies & players with ragdoll knockdown"
+          "ru": "Физика столкновений транспорта с врагами и игроком",
+          "en": "Vehicle collision physics against enemies and player"
         },
         "source": "sprint",
         "completedAt": "2026-12-27"
       },
       {
-        "id": "sprint-done-kick-vehicle-fix",
+        "id": "sprint-done-melee-vehicle-fix",
         "title": {
-          "ru": "Защита машин от урона двигателю и шинам при пинке",
-          "en": "Fixed unarmed kick damaging car engines & puncturing tires"
+          "ru": "Исправление урона транспорту от ближних ударов",
+          "en": "Fixed close-combat strikes causing excessive vehicle damage"
         },
         "source": "sprint",
         "completedAt": "2026-12-27"
       },
       {
-        "id": "kanban-5dd26fc5-3ddd-4333-a291-7a1c35103fea",
+        "id": "sprint-done-soft-tracks",
         "title": {
-          "ru": "Добавить багажник для машины инвентарь",
-          "en": "Add vehicle trunk inventory storage"
+          "ru": "Следы шин и шагов отображаются только на мягком грунте",
+          "en": "Restricted tire tracks and footprints to soft ground surfaces"
         },
-        "source": "kanban",
-        "completedAt": "2026-12-25"
+        "source": "sprint",
+        "completedAt": "2026-12-27"
       },
       {
-        "id": "kanban-2bcabc28-68d5-4799-8600-091bfc0f8ce8",
+        "id": "sprint-done-trunk-audio",
         "title": {
-          "ru": "Исправить звук машины",
-          "en": "Fix vehicle engine & driving audio"
-        },
-        "source": "kanban",
-        "completedAt": "2026-12-25"
-      },
-      {
-        "id": "sprint-done-rsh12",
-        "title": {
-          "ru": "Штурмовой револьвер РШ-12 (12,7×55) с двуручным IK и барабаном",
-          "en": "RSh-12 assault revolver (12.7×55) with two-handed IK & cylinder"
+          "ru": "Багажник-инвентарь и обновлённая озвучка транспорта",
+          "en": "Vehicle trunk inventory storage and upgraded vehicle audio"
         },
         "source": "sprint",
         "completedAt": "2026-12-25"
@@ -253,76 +128,44 @@
     ],
     "activeAreas": [
       {
-        "id": "ui",
+        "id": "ai",
         "label": {
-          "ru": "Интерфейс (UI)",
-          "en": "User Interface"
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
         },
-        "updatedAt": "2026-12-27T21:01:34.710Z",
-        "filesChanged": 17
-      },
-      {
-        "id": "tests",
-        "label": {
-          "ru": "Автотесты (EditMode)",
-          "en": "EditMode Tests"
-        },
-        "updatedAt": "2026-12-27T21:01:34.710Z",
-        "filesChanged": 11
+        "updatedAt": "2026-12-27T21:41:08.312Z"
       },
       {
         "id": "vehicles",
         "label": {
-          "ru": "Транспорт и физика",
-          "en": "Vehicles & Physics"
+          "ru": "Транспорт",
+          "en": "Vehicles"
         },
-        "updatedAt": "2026-12-27T20:58:16.726Z",
-        "filesChanged": 445
-      },
-      {
-        "id": "creatures",
-        "label": {
-          "ru": "Зомби и существа",
-          "en": "Zombies & Creatures"
-        },
-        "updatedAt": "2026-12-27T20:57:54.290Z",
-        "filesChanged": 26
+        "updatedAt": "2026-12-27T21:41:08.063Z"
       },
       {
         "id": "player",
         "label": {
-          "ru": "Персонаж и показатели",
-          "en": "Player & Vitals"
+          "ru": "Персонаж и выживание",
+          "en": "Player & Survival"
         },
-        "updatedAt": "2026-12-27T20:24:22.173Z",
-        "filesChanged": 6
+        "updatedAt": "2026-12-27T20:24:22.173Z"
       },
       {
         "id": "combat",
         "label": {
-          "ru": "Оружие и бой",
-          "en": "Weapons & Combat"
+          "ru": "Боевая система",
+          "en": "Combat"
         },
-        "updatedAt": "2026-12-27T20:19:16.571Z",
-        "filesChanged": 23
+        "updatedAt": "2026-12-27T20:19:16.571Z"
       },
       {
         "id": "world",
         "label": {
-          "ru": "Канонерский остров / Мир",
-          "en": "Kanonersky Island / World"
+          "ru": "Игровой мир",
+          "en": "Game World"
         },
-        "updatedAt": "2026-12-27T19:39:32.795Z",
-        "filesChanged": 233
-      },
-      {
-        "id": "surfaces",
-        "label": {
-          "ru": "Поверхности и декали",
-          "en": "Surfaces & Decals"
-        },
-        "updatedAt": "2026-12-27T18:41:57.026Z",
-        "filesChanged": 17
+        "updatedAt": "2026-12-27T19:39:32.795Z"
       }
     ]
   },
@@ -331,228 +174,255 @@
       "id": "core",
       "category": "core",
       "status": "done",
-      "progress": 92,
+      "progress": 100,
       "title": {
-        "ru": "Ядро, сохранения и архитектура",
-        "en": "Core Architecture & Saves"
+        "ru": "База игры и сохранения",
+        "en": "Core Foundation & Saves"
       },
       "summary": {
-        "ru": "Модульная архитектура на ServiceLocator и EventBus, сохранения JSON + Steam Cloud, 14 локалей и 19 наборов автотестов.",
-        "en": "Modular ServiceLocator & EventBus architecture, JSON + Steam Cloud saves, 14 locales, and 19 EditMode test suites."
+        "ru": "Стабильная основа проекта, переходы между экранами, система сохранений и поддержка нескольких языков.",
+        "en": "Stable game foundation, scene transitions, save system, and multi-language support."
       },
       "doneItems": [
         {
-          "ru": "ServiceLocator + EventBus без синглтонов и глобальных поисков",
-          "en": "ServiceLocator + EventBus with explicit DI (zero singletons)"
+          "ru": "Загрузка главного меню и основной игровой сцены",
+          "en": "Main menu and core gameplay scene pipeline"
         },
         {
-          "ru": "Цепочка сцен Bootstrap → MainMenu → Game и 9 модулей asmdef",
-          "en": "Bootstrap → MainMenu → Game scene pipeline & 9 asmdef modules"
+          "ru": "Сохранение профиля, настроек и состояния игрового мира",
+          "en": "Profile, settings, and world state persistence"
         },
         {
-          "ru": "Сохранения профиля, настроек и мира (JSON + Steam Cloud)",
-          "en": "Profile, settings & world saves (JSON + Steam Cloud sync)"
-        },
-        {
-          "ru": "Локализация на 14 языков, консоль разработчика и 19 наборов тестов",
-          "en": "14-language localization, developer console & 19 EditMode test suites"
+          "ru": "Поддержка нескольких языков интерфейса",
+          "en": "Multi-language interface support"
         }
       ],
-      "wipItems": [
-        {
-          "ru": "Вынос оставшихся геймплейных модулей в отдельные Assembly Definitions",
-          "en": "Moving remaining gameplay modules into dedicated Assembly Definitions"
-        }
-      ],
+      "wipItems": [],
       "updatedAt": "2026-12-27"
     },
     {
       "id": "movement",
       "category": "gameplay",
       "status": "done",
-      "progress": 90,
+      "progress": 100,
       "title": {
-        "ru": "Передвижение, камера и мир",
-        "en": "Movement, Camera & Interaction"
+        "ru": "Передвижение и камера",
+        "en": "Movement & Camera"
       },
       "summary": {
-        "ru": "Изометрическая камера с прицелом мышью, паркур на контейнеры и крыши, IK-ворота, скрытие интерьеров и следы на грунте.",
-        "en": "Isometric mouse-aim camera, container & roof climbing, IK roller gates, interior dither fade, and soft-ground footprints."
+        "ru": "Изометрическая камера с прицеливанием, свободное передвижение, паркур по уступам и взаимодействие с объектами мира.",
+        "en": "Isometric aiming camera, responsive movement, ledge traversal, and interactive world objects."
       },
       "doneItems": [
         {
-          "ru": "Ходьба, бег, присед и фиксированная камера с зумом и отдачей",
-          "en": "Walk, sprint, crouch & fixed isometric camera with zoom and recoil"
+          "ru": "Ходьба, бег, присед и обзор с масштабированием камеры",
+          "en": "Walk, sprint, crouch, and zoomable isometric camera"
         },
         {
-          "ru": "Залезание на контейнеры и крыши до 2,8 м (RoofTraversal)",
-          "en": "Climbing containers and ledges up to 2.8m (RoofTraversal)"
+          "ru": "Залезание на препятствия и крыши, интерактивные ворота",
+          "en": "Ledge & roof climbing plus interactive gates"
         },
         {
-          "ru": "Интерактивные ворота с двуручным IK и скрытие крыш при входе в здания",
-          "en": "Two-handed IK roller gates & roof/exterior dither fade for interiors"
+          "ru": "Плавное скрытие крыш и стен при входе внутрь зданий",
+          "en": "Smooth roof and wall visibility fade inside buildings"
         },
         {
-          "ru": "Объёмные следы ботинок и шин на мягком грунте и песке (SoftGroundDecals)",
-          "en": "Volumetric footprints & tire tracks restricted to soft ground and sand"
+          "ru": "Следы шагов и шин на мягком грунте и песке",
+          "en": "Footprints and tire tracks on soft ground and sand"
         }
       ],
-      "wipItems": [
-        {
-          "ru": "Анимации и объекты приставных лестниц (PlayerLadder)",
-          "en": "Ladder climbing animations & world ladder interactables"
-        }
-      ],
+      "wipItems": [],
       "updatedAt": "2026-12-27"
     },
     {
       "id": "survival",
       "category": "gameplay",
       "status": "done",
-      "progress": 88,
+      "progress": 100,
       "title": {
         "ru": "Выживание и показатели",
-        "en": "Player Vitals & Survival"
+        "en": "Survival & Vitals"
       },
       "summary": {
-        "ru": "Голод, жажда, выносливость, кровотечение, инфекция, интоксикация, радиация, нокдаун с ползанием и физический ragdoll.",
-        "en": "Hunger, thirst, stamina, bleeding, infection, intoxication, radiation, downed crawling, and physical ragdoll."
+        "ru": "Здоровье, голод, жажда, выносливость, статусные эффекты, состояние нокдауна и физическая реакция на урон.",
+        "en": "Health, hunger, thirst, stamina, status effects, downed state, and physical damage response."
       },
       "doneItems": [
         {
-          "ru": "Показатели HP, голода, жажды, стамины и статусные эффекты с HUD-иконками",
-          "en": "HP, hunger, thirst, stamina & timed status effects with HUD icons"
+          "ru": "Показатели здоровья, голода, жажды и выносливости",
+          "en": "Health, hunger, thirst, and stamina tracking"
         },
         {
-          "ru": "Отравление и рвота с анимацией, VFX-частицами и FMOD-звуком",
-          "en": "Poisoning & vomiting with animation, VFX Graph particles & FMOD audio"
+          "ru": "Кровотечение, заражение, отравление и статусные эффекты",
+          "en": "Bleeding, infection, poisoning, and timed status effects"
         },
         {
-          "ru": "Нокдаун с ползанием, криком о помощи и физической ragdoll-смертью",
-          "en": "Downed crawling, help call attracting zombies & physical ragdoll death"
-        },
-        {
-          "ru": "Физика наезда авто на пешего игрока с временным ragdoll-нокдауном",
-          "en": "Vehicle-on-player impact system with recoverable ragdoll knockdown"
+          "ru": "Нокдаун с ползанием и физическая реакция тела при падении",
+          "en": "Downed crawling state and physical fall reactions"
         }
       ],
-      "wipItems": [
-        {
-          "ru": "Расширение травм, болезней и влияния температуры на персонажа",
-          "en": "Expanded injuries, illnesses & temperature exposure effects"
-        }
-      ],
+      "wipItems": [],
       "updatedAt": "2026-12-27"
     },
     {
       "id": "inventory",
       "category": "gameplay",
       "status": "done",
-      "progress": 92,
+      "progress": 100,
       "title": {
         "ru": "Инвентарь, экипировка и лут",
         "en": "Inventory, Equipment & Looting"
       },
       "summary": {
-        "ru": "Карманы, хотбар, переносимый вес, рюкзаки с вложенным хранилищем, 3D-превью персонажа и 117 настроенных предметов.",
-        "en": "Pockets, hotbar, carry weight, nested backpack storage, 3D character preview, and 117 configured items."
+        "ru": "Инвентарь с хотбаром, системой веса, рюкзаками, контейнерами лута и базой из более сотни предметов.",
+        "en": "Inventory with hotbar, carry weight, nested backpacks, lootable containers, and over a hundred items."
       },
       "doneItems": [
         {
-          "ru": "Карманы (12 слотов), хотбар (6 слотов), drag-and-drop, деление и выброс в мир",
-          "en": "12-slot pockets, 6-slot hotbar, drag-and-drop, splitting & world drop"
+          "ru": "Карманы, хотбар, лимит веса, перетаскивание, деление и выброс",
+          "en": "Pockets, hotbar, weight limit, drag-and-drop, splitting & dropping"
         },
         {
-          "ru": "Сохранение состояния экземпляра: прочность, порча, патроны, жидкость, рюкзак",
-          "en": "Per-instance item state: durability, spoilage, ammo, liquids & nested backpacks"
+          "ru": "Рюкзаки с вложенным хранилищем и сохранением состояния вещей",
+          "en": "Nested backpack storage with per-item durability & spoilage"
         },
         {
-          "ru": "Контейнеры с таблицами лута, 3D-превью героя и 117 ScriptableObject предметов",
-          "en": "Lootable containers, 3D character preview & 117 ScriptableObject items"
+          "ru": "Контейнеры с лутом и 3D-предпросмотр персонажа в инвентаре",
+          "en": "Loot containers and 3D character preview in inventory"
         }
       ],
-      "wipItems": [
-        {
-          "ru": "3D-визуалы для всех слотов одежды, шлемов и бронежилетов",
-          "en": "3D visuals for remaining clothing, headwear & armor slots"
-        }
-      ],
+      "wipItems": [],
       "updatedAt": "2026-12-27"
     },
     {
       "id": "electricity",
       "category": "gameplay",
       "status": "done",
-      "progress": 85,
+      "progress": 100,
       "title": {
-        "ru": "Электричество и размещение",
+        "ru": "Электричество и обустройство",
         "en": "Electricity & Placement"
       },
       "summary": {
-        "ru": "Голографическая расстановка устройств, генератор на топливе, прокладка проводов по точкам и питание холодильника.",
-        "en": "Holographic device placement, fueled generator, multi-point cable wiring, and powered refrigerator."
+        "ru": "Размещение устройств в мире, топливные генераторы, прокладка кабелей и подключение потребителей.",
+        "en": "In-world device placement, fuel generators, cable routing, and powered appliances."
       },
       "doneItems": [
         {
-          "ru": "Голографическое предпросмотровое размещение (генератор, холодильник, ящик)",
-          "en": "Holographic placement preview for generator, refrigerator & storage boxes"
+          "ru": "Голографический предпросмотр и размещение объектов в мире",
+          "en": "Holographic preview and in-world device placement"
         },
         {
-          "ru": "Бензогенератор 1200 Вт с заправкой, расходом топлива и окном GeneratorUI",
-          "en": "1200W fuel generator with refueling, burn rate & dedicated GeneratorUI"
+          "ru": "Топливный генератор с заправкой, расходом и окном управления",
+          "en": "Fuel generator with refueling, consumption & control UI"
         },
         {
-          "ru": "Прокладка кабелей (до 64 точек, шаг 45°, замер метража) и демонтаж",
-          "en": "Multi-point cable wiring (up to 64 bends, 45° snap, length readout & dismantle)"
-        },
-        {
-          "ru": "Питание холодильника (120 Вт) с замедлением порчи еды в 2 раза",
-          "en": "Powered refrigerator (120W) slowing food spoilage by 2×"
+          "ru": "Прокладка и демонтаж электрокабелей, питание холодильника",
+          "en": "Cable routing & dismantling with powered refrigeration"
         }
       ],
-      "wipItems": [
-        {
-          "ru": "Заряд/разряд аккумуляторов, сохранение электропроводки и светильники",
-          "en": "Battery charge/discharge, saved wiring persistence & electric lamps"
-        }
-      ],
+      "wipItems": [],
       "updatedAt": "2026-11-24"
     },
     {
       "id": "combat",
       "category": "gameplay",
       "status": "done",
-      "progress": 85,
+      "progress": 100,
       "title": {
-        "ru": "Стрельба и рукопашный бой",
-        "en": "Firearms & Unarmed Combat"
+        "ru": "Стрельба и ближний бой",
+        "en": "Gunplay & Close Combat"
       },
       "summary": {
-        "ru": "Баллистическая стрельба (АК-74М, РШ-12), отдача, динамический прицел, гильзы, попадания по 6 поверхностям, толчок и пинок.",
-        "en": "Ballistic gunplay (AK-74M, RSh-12), recoil, dynamic reticle, casings, 6 surface impacts, close shove & kick."
+        "ru": "Баллистическая стрельба с отдачей и перезарядкой, динамический прицел, эффекты попаданий, толчок и пинок.",
+        "en": "Ballistic shooting with recoil & reloads, dynamic reticle, impact effects, shove, and kick."
       },
       "doneItems": [
         {
-          "ru": "Баллистика ProjectileSystem, АК-74М (5,45×39) и револьвер РШ-12 (12,7×55)",
-          "en": "ProjectileSystem ballistics, AK-74M (5.45×39) & RSh-12 revolver (12.7×55)"
+          "ru": "Баллистика стрелкового оружия, прицеливание, отдача и перезарядка",
+          "en": "Firearm ballistics, aiming, accumulated recoil & reload system"
         },
         {
-          "ru": "Двуручный IK для пистолетов, откидной барабан, перезарядка, гильзы и трассеры",
-          "en": "Two-handed handgun IK, flip-out cylinder, reloads, brass casings & tracers"
+          "ru": "Динамический прицел, вспышки, гильзы, трассеры и следы попаданий",
+          "en": "Dynamic reticle, muzzle effects, casings, tracers & surface impacts"
         },
         {
-          "ru": "Динамический прицел, вспышки/дым, 6 типов поверхностей и мокрые декали крови",
-          "en": "Dynamic reticle, muzzle flash/smoke, 6 impact surface types & wet blood decals"
+          "ru": "Толчок в упоре и отталкивающий пинок с расходом выносливости",
+          "en": "Close-range shove and kick with stamina management"
+        }
+      ],
+      "wipItems": [],
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "audio-fx",
+      "category": "content",
+      "status": "done",
+      "progress": 100,
+      "title": {
+        "ru": "Освещение, погода и звук",
+        "en": "Lighting, Weather & Audio"
+      },
+      "summary": {
+        "ru": "Суточный цикл дня и ночи, погодные профили освещения, адаптация глаз и объёмный 3D-звук.",
+        "en": "Day/night cycle, weather lighting profiles, eye adaptation, and spatial 3D audio."
+      },
+      "doneItems": [
+        {
+          "ru": "Суточный цикл освещения, температура и смена погодных условий",
+          "en": "24-hour lighting cycle, temperature & weather mood profiles"
         },
         {
-          "ru": "Толчок руками в упоре, пинок на Z со стаминой и защитой от укуса в замахе",
-          "en": "Close-range shove & Z kick with stamina, cooldowns & bite-interrupt window"
+          "ru": "Плавная адаптация зрения при входе и выходе из помещений",
+          "en": "Smooth eye adaptation entering and leaving interiors"
+        },
+        {
+          "ru": "Объёмная озвучка транспорта, стрельбы, врагов, шагов и окружения",
+          "en": "Spatial 3D audio for vehicles, weapons, enemies, footsteps & ambience"
+        }
+      ],
+      "wipItems": [],
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "vehicles",
+      "category": "gameplay",
+      "status": "in_progress",
+      "progress": 80,
+      "title": {
+        "ru": "Транспорт и вождение",
+        "en": "Vehicles & Driving"
+      },
+      "summary": {
+        "ru": "Управляемые автомобили с физикой подвески, сменными узлами, багажниками, повреждениями и озвучкой.",
+        "en": "Drivable vehicles with suspension physics, swappable parts, trunks, damage, and spatial audio."
+      },
+      "doneItems": [
+        {
+          "ru": "Автопарк с индивидуальной физикой подвески, привода и переворотов",
+          "en": "Vehicle fleet with tailored suspension, drivetrain & rollover physics"
+        },
+        {
+          "ru": "Анимации посадки, пересаживания, выхода и выпрыгивания на ходу",
+          "en": "Boarding, seat switching, exit, and high-speed bailout animations"
+        },
+        {
+          "ru": "Осмотр и замена внутренних узлов, багажник-инвентарь и заправка",
+          "en": "Internal parts inspection & swapping, trunk storage & refueling"
+        },
+        {
+          "ru": "Разрушаемые стёкла, деформация кузова, прокол шин, дым и фары",
+          "en": "Shattering glass, body deformation, flat tires, smoke & headlights"
         }
       ],
       "wipItems": [
         {
-          "ru": "Новые виды огнестрела, обвесы и анимации ближнего боя с оружием",
-          "en": "Additional firearms, weapon attachments & melee weapon animations"
+          "ru": "Сглаживание тряски камеры при езде и перехода при посадке",
+          "en": "Smoothing driving camera jitter and vehicle entry transitions"
+        },
+        {
+          "ru": "Полировка обломков кузова и расширение автопарка",
+          "en": "Polishing wrecked chassis debris and expanding the fleet"
         }
       ],
       "updatedAt": "2026-12-27"
@@ -561,88 +431,33 @@
       "id": "zombies",
       "category": "gameplay",
       "status": "in_progress",
-      "progress": 82,
+      "progress": 75,
       "title": {
-        "ru": "Зомби и ИИ существ",
-        "en": "Zombies & Creature AI"
+        "ru": "Зомби и поведение врагов",
+        "en": "Zombies & Enemy AI"
       },
       "summary": {
-        "ru": "Гибрид DOTS/Burst + A* RecastGraph, пул существ, 3 типа зомби, поведение толпы, захваты, ragdoll и столкновения с авто.",
-        "en": "DOTS/Burst + A* RecastGraph hybrid, pooled spawners, 3 zombie types, crowd routing, grabs, ragdoll & car impacts."
+        "ru": "Оптимизированные толпы заражённых с навигацией по уровню, реакцией на шум, захватами и физикой столкновений.",
+        "en": "Optimized infected crowds with level navigation, sound awareness, grabs, and impact physics."
       },
       "doneItems": [
         {
-          "ru": "Гибрид Entity (Burst) + GameObject с пулом до 64 существ и спавнерами",
-          "en": "Burst ECS + GameObject hybrid with 64-entity pool & world spawners"
+          "ru": "Спавнеры и оптимизированное поведение групп заражённых",
+          "en": "World spawners and optimized crowd behavior for infected"
         },
         {
-          "ru": "3 вида зомби: Полицейский, Кусака и Девушка с ragdoll и заморозкой трупов",
-          "en": "3 zombie variants (Cop, Biter, Girl) with ragdoll & frozen corpse layer"
+          "ru": "Обход препятствий, окружение, слух, захваты и укусы",
+          "en": "Obstacle routing, surrounding, hearing, grabs & bite attacks"
         },
         {
-          "ru": "Навигация в толпе, окружение игрока, слух, захват/укус и реакция на пинок",
-          "en": "Crowd steering, surrounding, hearing, neck grabs/bites & shove stagger"
-        },
-        {
-          "ru": "Исключение слоя Enemy из кузова авто для естественного тарана",
-          "en": "Vehicle-vs-zombie ramming collision & ragdoll knockdown integration"
+          "ru": "Физическая реакция врагов на удары, выстрелы и наезд транспорта",
+          "en": "Physical reactions to strikes, gunshots & vehicle impacts"
         }
       ],
       "wipItems": [
         {
-          "ru": "Обнаружение по углу обзора (FOV) и лучам препятствий, урон по Animation Event",
-          "en": "FOV + line-of-sight raycast perception & Animation Event attack timing"
-        },
-        {
-          "ru": "Дикие животные (агрессивные/пугливые) и выбор целей в мультиплеере",
-          "en": "Wildlife AI (aggressive/skittish) & multi-player target selection"
-        }
-      ],
-      "updatedAt": "2026-12-27"
-    },
-    {
-      "id": "vehicles",
-      "category": "gameplay",
-      "status": "in_progress",
-      "progress": 86,
-      "title": {
-        "ru": "Транспорт и вождение",
-        "en": "Vehicles & Driving"
-      },
-      "summary": {
-        "ru": "7 управляемых автомобилей, кастомная подвеска, 8 съёмных узлов, багажники, разрушаемые стёкла и кузов, 67+ тестов.",
-        "en": "7 drivable vehicles, custom suspension, 8 swappable parts, trunk storage, GPU shatter glass, deformation & 67+ tests."
-      },
-      "doneItems": [
-        {
-          "ru": "7 авто в сцене: Нива 1600, Tora 60, УАЗ-452, Волжанка-24, BMW E30, Silvia S14, Mazda Bongo",
-          "en": "7 drivable cars: Niva 1600, Tora 60, UAZ-452, Volzhanka-24, BMW E30, Silvia S14, Mazda Bongo"
-        },
-        {
-          "ru": "Raycast/SphereCast-подвеска, перевороты, IK-посадка, пересаживание и выпрыгивание",
-          "en": "Custom suspension, overturn physics, IK boarding, seat switching & high-speed bailout"
-        },
-        {
-          "ru": "8 внутренних узлов и VehicleInspectionUI, багажник-инвентарь, топливо и заправка",
-          "en": "8 swappable engine/chassis parts + Inspection UI, trunk storage & refueling"
-        },
-        {
-          "ru": "GPU-разрушение стёкол, деформация кузова, отрыв деталей, прокол шин, дым и FMOD-звук",
-          "en": "GPU shatter glass, body deformation, detachable parts, tire shreds, VFX & FMOD engines"
-        }
-      ],
-      "wipItems": [
-        {
-          "ru": "Устранение тряски камеры при езде и плавный переход при посадке",
-          "en": "Eliminating driving camera jitter & smoothing entry camera transition"
-        },
-        {
-          "ru": "Исчезновение оторванных деталей со временем и подход к остову машины",
-          "en": "Despawning detached debris over time & approaching wrecked car chassis"
-        },
-        {
-          "ru": "Добавление Mazda 3 2012 BL хетчбек",
-          "en": "Adding Mazda 3 2012 BL hatchback"
+          "ru": "Доработка восприятия врагов и баланса столкновений с толпой",
+          "en": "Refining enemy perception and crowd combat balance"
         }
       ],
       "updatedAt": "2026-12-27"
@@ -651,72 +466,33 @@
       "id": "world",
       "category": "world",
       "status": "in_progress",
-      "progress": 55,
+      "progress": 50,
       "title": {
-        "ru": "Мир — Канонерский остров",
-        "en": "World — Kanonersky Island"
+        "ru": "Игровой мир и окружение",
+        "en": "Game World & Environment"
       },
       "summary": {
-        "ru": "Стартовый квартал Санкт-Петербурга 100×140 м в масштабе 1:1 с входимым домом № 24, набережной, буксиром и панорамой порта.",
-        "en": "1:1 scale St. Petersburg 100×140m Hero Block with enterable House #24, waterfront promenade, tugboat & port skyline."
+        "ru": "Детализированный стартовый игровой район с входимыми интерьерами, дорогами, водоёмами и интерактивным окружением.",
+        "en": "Detailed starting playable district with enterable interiors, roads, coastal water & interactive props."
       },
       "doneItems": [
         {
-          "ru": "Стартовый квартал 100×140 м: Путиловская набережная, КСРЗ, буксир, Большой порт и ЗСД",
-          "en": "100×140m Hero Block: Putilovskaya Emb., KSRZ, tugboat, Big Port & ZSD backdrop"
+          "ru": "Стартовый игровой район с высокой детализацией улиц и окружения",
+          "en": "High-detail starting playable district and street layout"
         },
         {
-          "ru": "Входимый 3-комнатный дом № 24 (1906 г.) с чистым скрытием крыши и интерьером",
-          "en": "Enterable 3-room historic House #24 with seamless roof fade & interior props"
+          "ru": "Входимые интерьеры зданий с бесшовным переключением камеры",
+          "en": "Enterable building interiors with seamless camera visibility"
         },
         {
-          "ru": "20 PBR-материалов на 2K/4K фотосканах, 72 ранжированных декали, 101–126 FPS",
-          "en": "20 photo-scanned 2K/4K PBR materials, 72 layered decals, 101–126 FPS"
-        },
-        {
-          "ru": "Шейдеры прибрежного PBR-песка, морской воды и ранние прототипы автосервиса/косы",
-          "en": "Coastal PBR sand & sea water shaders plus earlier AutoService & Cape prototypes"
+          "ru": "Реалистичные покрытия, прибрежная вода и растительность",
+          "en": "Detailed ground materials, coastal water & foliage"
         }
       ],
       "wipItems": [
         {
-          "ru": "Поквартальное расширение острова: жилые дворы, верфь КСРЗ и новые интерьеры",
-          "en": "Quarter-by-quarter island expansion: residential yards, shipyard & new interiors"
-        }
-      ],
-      "updatedAt": "2026-12-27"
-    },
-    {
-      "id": "audio-fx",
-      "category": "content",
-      "status": "done",
-      "progress": 88,
-      "title": {
-        "ru": "Графика, погода и звук (FMOD)",
-        "en": "Graphics, Weather & Audio"
-      },
-      "summary": {
-        "ru": "URP Forward+, суточный цикл, ясная/пасмурная погода, APV Sky Occlusion, адаптация глаз и 3D-звук на FMOD 2.04.",
-        "en": "URP Forward+, 24h day/night cycle, weather lighting, APV Sky Occlusion, eye adaptation & FMOD 2.04 spatial audio."
-      },
-      "doneItems": [
-        {
-          "ru": "24-часовой цикл дня/ночи, температура, ясный и пасмурный профили освещения",
-          "en": "24h day/night cycle, temperature, clear & overcast lighting profiles"
-        },
-        {
-          "ru": "URP Forward+, APV Sky Occlusion, SSAO, отражения и адаптация глаз в помещениях",
-          "en": "URP Forward+, APV Sky Occlusion, SSAO, reflection probes & indoor eye adaptation"
-        },
-        {
-          "ru": "FMOD 2.04: озвучка двигателей авто, оружия, стёкол, зомби, шагов и предметов",
-          "en": "FMOD 2.04 spatial audio for car engines, firearms, glass, zombies, footsteps & items"
-        }
-      ],
-      "wipItems": [
-        {
-          "ru": "Динамические осадки (дождь с VFX), саундтрек и эмбиент разных районов",
-          "en": "Dynamic rain VFX weather, soundtrack & district ambient soundscapes"
+          "ru": "Поэтапное расширение игровой карты и новых точек интереса",
+          "en": "Expanding the playable map and adding new points of interest"
         }
       ],
       "updatedAt": "2026-12-27"
@@ -725,137 +501,32 @@
       "id": "ui-settings",
       "category": "core",
       "status": "in_progress",
-      "progress": 50,
+      "progress": 55,
       "title": {
-        "ru": "Интерфейс, настройки и классы",
-        "en": "UI, Settings & Classes"
+        "ru": "Интерфейс и настройки",
+        "en": "UI & Settings"
       },
       "summary": {
-        "ru": "Игровой HUD, окна инвентаря, генератора и транспорта готовы; впереди экраны настроек и выбор класса персонажа.",
-        "en": "Gameplay HUD, inventory, generator & vehicle windows done; settings screens and character classes ahead."
+        "ru": "Игровой HUD, окна инвентаря, генератора и транспорта готовы; продолжается доработка меню настроек.",
+        "en": "Gameplay HUD, inventory, generator & vehicle windows ready; settings screens in progress."
       },
       "doneItems": [
         {
-          "ru": "HUD показателей, хотбар, динамический прицел, HUD транспорта и окно осмотра узлов",
-          "en": "Vitals HUD, hotbar, dynamic weapon reticle, vehicle HUD & parts inspection UI"
+          "ru": "HUD выживания, хотбар, прицел, HUD транспорта и окно осмотра узлов",
+          "en": "Survival HUD, hotbar, reticle, vehicle HUD & parts inspection window"
         },
         {
-          "ru": "Главное меню, окно генератора, экран смерти и алерты с PrimeTween-анимациями",
-          "en": "Main menu, generator UI, death screen & PrimeTween-animated alerts"
+          "ru": "Главное меню, окно генератора, экран смерти и уведомления",
+          "en": "Main menu, generator UI, death screen & animated alerts"
         }
       ],
       "wipItems": [
         {
           "ru": "Меню настроек графики, управления и переназначения клавиш",
           "en": "Graphics settings, controls & keybinding customization menus"
-        },
-        {
-          "ru": "Экран создания персонажа и 12 игровых классов с бонусами",
-          "en": "Character creation screen & 12 playable starting classes"
         }
       ],
       "updatedAt": "2026-12-27"
-    },
-    {
-      "id": "crafting",
-      "category": "content",
-      "status": "planned",
-      "progress": 15,
-      "title": {
-        "ru": "Крафт, переработка и база",
-        "en": "Crafting, Recycling & Base Building"
-      },
-      "summary": {
-        "ru": "Подготовлена база ресурсов и компонентов (31 предмет); в планах рецепты, верстаки, баррикады и ловушки.",
-        "en": "Resources & components database ready (31 items); recipes, workbenches, door upgrades & traps planned."
-      },
-      "doneItems": [
-        {
-          "ru": "База ресурсов (12) и компонентов (19) с метаданными крафта/переработки",
-          "en": "Resources (12) & components (19) database with craft/recycle metadata"
-        }
-      ],
-      "wipItems": [
-        {
-          "ru": "Система рецептов крафта, верстак, костёр и переработка материалов",
-          "en": "Crafting recipe system, workbenches, campfires & material recycling"
-        },
-        {
-          "ru": "Укрепление дверей, ловушки и автономное обустройство убежища",
-          "en": "Door fortification upgrades, traps & expanded shelter building"
-        }
-      ],
-      "updatedAt": "2026-12-22"
-    },
-    {
-      "id": "factions",
-      "category": "content",
-      "status": "planned",
-      "progress": 20,
-      "title": {
-        "ru": "Фракции, NPC и сюжет",
-        "en": "Factions, NPCs & Story"
-      },
-      "summary": {
-        "ru": "Дизайн 9 фракций, 20 концептов NPC и 2 готовые 3D-модели Портовых; впереди ИИ людей, торговля и задания.",
-        "en": "9 factions designed, 20 NPC concepts & 2 rigged Port 3D models ready; human AI, trading & quests planned."
-      },
-      "doneItems": [
-        {
-          "ru": "Проработаны 9 фракций, шкала уважения и 20 концептов (Портовые и Братва)",
-          "en": "9 factions, respect scale & 20 character concepts (Port & Bratva)"
-        },
-        {
-          "ru": "2 гуманоидные 3D-модели NPC в игре (Крановщица и Ольга) на общем риге",
-          "en": "2 rigged humanoid 3D NPC models in-engine (Crane Operator & Olga)"
-        }
-      ],
-      "wipItems": [
-        {
-          "ru": "ИИ людей-NPC, патрули районов, торговля и задания фракций",
-          "en": "Human NPC AI, district patrols, trading & faction contracts"
-        },
-        {
-          "ru": "Сюжетная линия вируса «Заря» с выбором концовки",
-          "en": "Project Zarya main storyline with faction-driven endings"
-        }
-      ],
-      "updatedAt": "2026-12-16"
-    },
-    {
-      "id": "multiplayer",
-      "category": "multiplayer",
-      "status": "planned",
-      "progress": 25,
-      "title": {
-        "ru": "Кооперативный мультиплеер",
-        "en": "Co-op Multiplayer"
-      },
-      "summary": {
-        "ru": "База Netcode + Facepunch Steam подключена и работает в PlayerStats; в планах полная сетевая синхронизация мира.",
-        "en": "Netcode + Facepunch Steam transport integrated in PlayerStats; full world & combat networking planned."
-      },
-      "doneItems": [
-        {
-          "ru": "Подключены Netcode for GameObjects + Facepunch Transport для Steam",
-          "en": "Netcode for GameObjects + Facepunch Steam Transport integrated"
-        },
-        {
-          "ru": "Сетевые переменные показателей игрока (NetworkVariable в PlayerStats)",
-          "en": "Networked player vitals via NetworkVariable in PlayerStats"
-        }
-      ],
-      "wipItems": [
-        {
-          "ru": "Сетевая синхронизация транспорта, стрельбы, зомби и электросети",
-          "en": "Network replication for vehicles, firearms, zombie AI & electricity"
-        },
-        {
-          "ru": "Лобби Steam-друзей и встроенный голосовой чат",
-          "en": "Steam friends co-op lobbies & proximity voice chat"
-        }
-      ],
-      "updatedAt": "2026-12-22"
     }
   ],
   "releases": [
@@ -864,21 +535,21 @@
       "date": "2026-12-27",
       "status": "in_progress",
       "title": {
-        "ru": "Транспорт (7 авто), Канонерский остров и РШ-12",
-        "en": "Vehicles (7 cars), Kanonersky Island & RSh-12"
+        "ru": "Транспорт, новый игровой район и расширение боёвки",
+        "en": "Vehicles, New Playable District & Combat Upgrades"
       },
       "highlights": [
         {
-          "ru": "Полноценная система транспорта: 7 авто, подвеска, 8 узлов, багажник, стёкла, деформация и 67+ тестов",
-          "en": "Full vehicle system: 7 cars, custom suspension, 8 parts, trunks, shatter glass, deformation & 67+ tests"
+          "ru": "Полноценная система транспорта: подвеска, сменные узлы, багажник, повреждения и озвучка",
+          "en": "Full vehicle system: suspension, swappable parts, trunks, damage & audio"
         },
         {
-          "ru": "Новый стартовый квартал Канонерского острова (100×140 м, входимый дом № 24, 101–126 FPS)",
-          "en": "New Kanonersky Island Hero Block (100×140m, enterable House #24, 101–126 FPS)"
+          "ru": "Новый детализированный стартовый игровой район с входимыми интерьерами",
+          "en": "New high-detail starting playable district with enterable interiors"
         },
         {
-          "ru": "Револьвер РШ-12 (12,7×55), двуручный IK, таран зомби/игрока и мягкие следы только на грунте",
-          "en": "RSh-12 revolver (12.7×55), handgun IK, vehicle ramming & soft-ground-only tracks"
+          "ru": "Новые механики стрельбы, физика столкновений с транспортом и следы только на грунте",
+          "en": "New firearm mechanics, vehicle impact physics & soft-ground-only tracks"
         }
       ]
     },
@@ -887,13 +558,13 @@
       "date": "2026-12-22",
       "status": "released",
       "title": {
-        "ru": "Навигация толпы зомби и улучшение стрельбы",
-        "en": "Zombie Crowd Routing & Gunplay Polish"
+        "ru": "Навигация толпы врагов и полировка стрельбы",
+        "en": "Enemy Crowd Routing & Gunplay Polish"
       },
       "highlights": [
         {
-          "ru": "Система движения толпы зомби, выбор проходов и окружение игрока",
-          "en": "Zombie crowd steering, doorway routing & player surrounding behavior"
+          "ru": "Улучшенное движение групп заражённых, обход проходов и окружение",
+          "en": "Improved infected group steering, doorway routing & surrounding"
         },
         {
           "ru": "Доработка стрельбы, трассеров, шагов и отдачи оружия",
@@ -907,12 +578,12 @@
       "status": "released",
       "title": {
         "ru": "Попадания по поверхностям, отдача и звук гильз",
-        "en": "Surface Impacts, Weapon Recoil & Casing Audio"
+        "en": "Surface Impacts, Recoil & Casing Audio"
       },
       "highlights": [
         {
-          "ru": "6 типов физических поверхностей со звуками, частицами и декалями попаданий",
-          "en": "6 physical surface impact types with custom VFX, decals & 3D audio"
+          "ru": "Разные эффекты и 3D-звуки попаданий по материалам окружения",
+          "en": "Material-aware impact particles, marks & 3D audio across surfaces"
         },
         {
           "ru": "Накопительная отдача оружия, импульс камеры и физический звон гильз",
@@ -925,17 +596,17 @@
       "date": "2026-12-15",
       "status": "released",
       "title": {
-        "ru": "Огнестрельное оружие, паркур и откатные ворота",
-        "en": "Firearms System, Roof Climbing & Roller Gate"
+        "ru": "Огнестрельное оружие, паркур и интерактивные ворота",
+        "en": "Firearms, Ledge Climbing & Interactive Gates"
       },
       "highlights": [
         {
-          "ru": "Баллистика ProjectileSystem, АК-74М, прицеливание, вспышки и мокрая кровь",
-          "en": "ProjectileSystem ballistics, AK-74M, ADS aiming, muzzle flash & wet blood"
+          "ru": "Баллистическая стрельба, прицеливание, вспышки и эффекты попаданий",
+          "en": "Ballistic shooting, aiming, muzzle effects & hit feedback"
         },
         {
-          "ru": "Залезание на крыши/контейнеры, IK-ворота автосервиса, толчок и пинок",
-          "en": "Roof/container climbing, IK roller gate, close shove & kick combat"
+          "ru": "Залезание на уступы, интерактивные ворота, ближний толчок и пинок",
+          "en": "Ledge climbing, interactive gates, close shove & kick combat"
         }
       ]
     },
@@ -944,17 +615,17 @@
       "date": "2026-12-08",
       "status": "released",
       "title": {
-        "ru": "Спавнеры зомби, камера и кинематографичная съёмка",
-        "en": "Zombie Spawners, Camera System & Trailer Pipeline"
+        "ru": "Спавнеры врагов и улучшение камеры",
+        "en": "Enemy Spawners & Camera Improvements"
       },
       "highlights": [
         {
-          "ru": "Спавнеры существ поверх CreaturePool и доработка анимаций зомби",
-          "en": "World CreatureSpawner on top of CreaturePool & zombie animation polish"
+          "ru": "Система спавнеров заражённых и доработка анимаций врагов",
+          "en": "World enemy spawner system and animation refinements"
         },
         {
-          "ru": "Система зон камеры помещений и мост записи FMOD в Unity Recorder",
-          "en": "Indoor camera trigger zones & FMOD-to-Unity-Recorder audio bridge"
+          "ru": "Плавные переходы камеры для помещений и наружных зон",
+          "en": "Smooth indoor and outdoor camera transitions"
         }
       ]
     },
@@ -963,13 +634,13 @@
       "date": "2026-12-04",
       "status": "released",
       "title": {
-        "ru": "Поверхности, декали и визуальная детализация",
-        "en": "Surfaces, Decals & Environment Detail"
+        "ru": "Детализация поверхностей и окружения",
+        "en": "Surface & Environment Detail"
       },
       "highlights": [
         {
-          "ru": "Мировая проекция материалов стен/асфальта и система DBuffer-декалей",
-          "en": "World-projected wall/asphalt shaders & DBuffer decal workflow"
+          "ru": "Улучшенные материалы окружения и система накладных деталей",
+          "en": "Upgraded environment materials and layered surface details"
         }
       ]
     }
