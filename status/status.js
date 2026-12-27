@@ -4,8 +4,8 @@
   const LOCALE_STORAGE_KEY = "benzeji-games-locale";
   const STATIC_POLL_MS = 120000;
   const CHECKLIST_PREVIEW_LIMIT = 6;
-  const TIMELINE_RECENT_DAYS = 7;
-  const TIMELINE_MIN_VISIBLE = 2;
+  const SYSTEMS_PREVIEW_LIMIT = 4;
+  const TIMELINE_PREVIEW_LIMIT = 5;
 
   const UI_STRINGS = {
     ru: {
@@ -71,6 +71,8 @@
         subtitle: "Подробный статус базовых игровых механик, мира, транспорта и интерфейса.",
         showAll: "Показать все ({count})",
         showLess: "Свернуть",
+        showAllCards: "Показать все системы (ещё {count})",
+        collapseCards: "Свернуть список систем",
         updated: "Обн.",
         emptyFilter: "В этой категории пока нет систем.",
       },
@@ -82,12 +84,12 @@
       timeline: {
         eyebrow: "ДНЕВНИК РАЗРАБОТКИ",
         title: "Хронология разработки",
-        subtitle: "Свежие обновления за последнюю неделю и полная история дат разработки Project Zarya.",
+        subtitle: "Свежие этапы и полная история дат разработки Project Zarya.",
         inProgressBadge: "В работе",
         doneBadge: "Готово",
         totalDates: "Всего дат: {count}",
         showAll: "Показать всю историю (ещё {count})",
-        showRecent: "Свернуть до последней недели",
+        showRecent: "Свернуть до последних 5",
       },
       error: {
         title: "Не удалось загрузить данные о статусе",
@@ -171,6 +173,8 @@
         subtitle: "Status of core gameplay mechanics, world, vehicles, and UI currently in the build.",
         showAll: "Show all ({count})",
         showLess: "Show less",
+        showAllCards: "Show all systems ({count} more)",
+        collapseCards: "Collapse systems list",
         updated: "Upd.",
         emptyFilter: "No systems match this filter.",
       },
@@ -182,12 +186,12 @@
       timeline: {
         eyebrow: "DEVELOPMENT LOG",
         title: "Development Timeline",
-        subtitle: "Recent updates from the past week plus the full history of Project Zarya development dates.",
+        subtitle: "Latest milestones plus the full history of Project Zarya development dates.",
         inProgressBadge: "In Progress",
         doneBadge: "Done",
         totalDates: "{count} dates total",
         showAll: "Show full history ({count} more)",
-        showRecent: "Collapse to last week",
+        showRecent: "Collapse to latest 5",
       },
       error: {
         title: "Could not load development status",
@@ -216,6 +220,7 @@
     lastDataSignature: "",
     filter: "all",
     expandedSystems: new Set(),
+    systemsExpanded: false,
     timelineExpanded: false,
     isLocalLiveServer: false,
     sseConnected: false,
@@ -660,14 +665,23 @@
 
     const filtered = state.filter === "all" ? systems : systems.filter((s) => s.status === state.filter);
     const grid = document.getElementById("systems-grid");
+    const systemsToggleWrap = document.getElementById("systems-toggle-wrap");
+    const systemsToggleBtn = document.getElementById("systems-toggle-btn");
     if (!grid) return;
 
     if (!filtered.length) {
       grid.innerHTML = `<p class="task-empty">${escapeHtml(ui("systems.emptyFilter"))}</p>`;
+      if (systemsToggleWrap) systemsToggleWrap.hidden = true;
       return;
     }
 
-    grid.innerHTML = filtered
+    const hiddenSystemsCount = Math.max(0, filtered.length - SYSTEMS_PREVIEW_LIMIT);
+    const visibleSystems =
+      state.systemsExpanded || hiddenSystemsCount === 0
+        ? filtered
+        : filtered.slice(0, SYSTEMS_PREVIEW_LIMIT);
+
+    grid.innerHTML = visibleSystems
       .map((sys) => {
         const id = String(sys.id || tText(sys.title));
         const status = sys.status === "done" ? "done" : "in_progress";
@@ -743,30 +757,21 @@
         `;
       })
       .join("");
-  }
 
-  function parseYmdUtcMs(ymd) {
-    if (!ymd) return NaN;
-    const str = String(ymd).slice(0, 10);
-    const parsed = Date.parse(`${str}T12:00:00Z`);
-    return Number.isNaN(parsed) ? NaN : parsed;
-  }
-
-  function getRecentTimelineEntries(entries) {
-    if (!entries.length) return [];
-    const anchorMs = parseYmdUtcMs(entries[0]?.date);
-    if (Number.isNaN(anchorMs)) {
-      return entries.slice(0, TIMELINE_MIN_VISIBLE);
+    if (systemsToggleWrap && systemsToggleBtn) {
+      if (hiddenSystemsCount > 0) {
+        systemsToggleWrap.hidden = false;
+        systemsToggleBtn.setAttribute("aria-expanded", String(state.systemsExpanded));
+        systemsToggleBtn.classList.toggle("is-expanded", state.systemsExpanded);
+        const label = state.systemsExpanded
+          ? ui("systems.collapseCards")
+          : ui("systems.showAllCards", { count: hiddenSystemsCount });
+        const arrow = state.systemsExpanded ? "↑" : "↓";
+        systemsToggleBtn.innerHTML = `<span>${escapeHtml(label)}</span><span class="timeline-toggle-arrow" aria-hidden="true">${arrow}</span>`;
+      } else {
+        systemsToggleWrap.hidden = true;
+      }
     }
-    const maxAgeMs = TIMELINE_RECENT_DAYS * 24 * 60 * 60 * 1000;
-    const recent = entries.filter((entry) => {
-      const ms = parseYmdUtcMs(entry?.date);
-      return !Number.isNaN(ms) && anchorMs - ms <= maxAgeMs;
-    });
-    if (recent.length < Math.min(TIMELINE_MIN_VISIBLE, entries.length)) {
-      return entries.slice(0, TIMELINE_MIN_VISIBLE);
-    }
-    return recent;
   }
 
   function renderTimeline(data) {
@@ -793,9 +798,11 @@
       return;
     }
 
-    const recentEntries = getRecentTimelineEntries(entries);
-    const hiddenCount = Math.max(0, entries.length - recentEntries.length);
-    const visibleEntries = state.timelineExpanded || hiddenCount === 0 ? entries : recentEntries;
+    const hiddenCount = Math.max(0, entries.length - TIMELINE_PREVIEW_LIMIT);
+    const visibleEntries =
+      state.timelineExpanded || hiddenCount === 0
+        ? entries
+        : entries.slice(0, TIMELINE_PREVIEW_LIMIT);
 
     timeline.innerHTML = visibleEntries
       .map((entry) => {
@@ -815,21 +822,24 @@
 
         return `
           <li class="timeline-item ${isWip ? "is-wip" : ""} ${isCompact ? "is-compact" : ""}">
-            <div class="timeline-head">
-              ${dateStr ? `<time class="timeline-date" datetime="${escapeHtml(dateAttr)}">${escapeHtml(dateStr)}</time>` : ""}
-              <span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                ${dateStr ? `<time class="timeline-date" datetime="${escapeHtml(dateAttr)}">${escapeHtml(dateStr)}</time>` : ""}
+                <span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+              </div>
+              ${cleanTitle ? `<h3 class="timeline-title">${escapeHtml(cleanTitle)}</h3>` : ""}
+              ${
+                highlights.length
+                  ? `<ul class="timeline-highlights">${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
+                  : ""
+              }
+              ${
+                !highlights.length && areas.length
+                  ? `<div class="timeline-areas">${areas.map((a) => `<span class="timeline-area-chip">${escapeHtml(a)}</span>`).join("")}</div>`
+                  : ""
+              }
             </div>
-            ${cleanTitle ? `<h3 class="timeline-title">${escapeHtml(cleanTitle)}</h3>` : ""}
-            ${
-              highlights.length
-                ? `<ul class="timeline-highlights">${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
-                : ""
-            }
-            ${
-              !highlights.length && areas.length
-                ? `<div class="timeline-areas">${areas.map((a) => `<span class="timeline-area-chip">${escapeHtml(a)}</span>`).join("")}</div>`
-                : ""
-            }
           </li>
         `;
       })
@@ -1000,7 +1010,21 @@
       const btn = event.target.closest("[data-filter]");
       if (!btn) return;
       state.filter = btn.getAttribute("data-filter") || "all";
+      state.systemsExpanded = false;
       if (state.data) renderSystems(state.data);
+    });
+
+    const systemsToggle = document.getElementById("systems-toggle-btn");
+    systemsToggle?.addEventListener("click", () => {
+      const wasExpanded = state.systemsExpanded;
+      state.systemsExpanded = !wasExpanded;
+      if (state.data) renderSystems(state.data);
+      if (wasExpanded) {
+        const section = document.getElementById("systems");
+        if (section && section.getBoundingClientRect().top < 0) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
     });
 
     const timelineToggle = document.getElementById("timeline-toggle-btn");

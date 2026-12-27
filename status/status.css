@@ -1359,7 +1359,7 @@ input:focus-visible {
   position: relative;
   list-style: none;
   margin: 0;
-  padding: 0 0 0 32px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -1367,54 +1367,72 @@ input:focus-visible {
 
 .timeline-item {
   position: relative;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface-inset);
-  padding: 20px 24px;
+  padding-left: 32px;
 }
 
-.timeline-item.is-compact {
-  padding: 20px 24px 16px;
+/* Upper half of vertical rail (from midpoint of gap above to vertical center of this card) */
+.timeline-item:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: -10px;
+  bottom: 50%;
+  width: 2px;
+  background: rgba(52, 211, 153, 0.55);
+  z-index: 1;
+  pointer-events: none;
 }
 
-/* Pixel-perfect connector from dot N center to dot N+1 center (zero top/bottom overhang) */
+/* Lower half of vertical rail (from vertical center of this card to midpoint of gap below) */
 .timeline-item:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: -23px;
-  top: 32px;
+  left: 10px;
+  top: 50%;
+  bottom: -10px;
   width: 2px;
-  height: calc(100% + 20px);
-  background: linear-gradient(180deg, rgba(225, 106, 105, 0.45), rgba(255, 255, 255, 0.14));
+  background: rgba(52, 211, 153, 0.55);
   z-index: 1;
   pointer-events: none;
 }
 
 .timeline-item.is-wip:not(:last-child)::after {
-  background: linear-gradient(180deg, var(--accent-light), rgba(52, 211, 153, 0.42));
+  background: linear-gradient(180deg, var(--accent-light), rgba(52, 211, 153, 0.55));
 }
 
-.timeline-item::before {
-  content: "";
+.timeline-dot {
   position: absolute;
-  left: -29px;
-  top: 25px;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 14px;
   height: 14px;
   border-radius: 50%;
   border: 3px solid var(--surface-1);
   background: var(--done);
   z-index: 2;
+  pointer-events: none;
 }
 
-.timeline-item.is-wip {
-  border-color: rgba(225, 106, 105, 0.45);
-  background: linear-gradient(135deg, rgba(191, 67, 66, 0.12), var(--surface-inset) 55%);
-}
-
-.timeline-item.is-wip::before {
+.timeline-item.is-wip .timeline-dot {
   background: var(--accent-peach);
   box-shadow: 0 0 14px var(--accent-peach);
+}
+
+.timeline-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-inset);
+  padding: 20px 24px;
+}
+
+.timeline-item.is-compact .timeline-card {
+  padding: 18px 24px;
+}
+
+.timeline-item.is-wip .timeline-card {
+  border-color: rgba(225, 106, 105, 0.45);
+  background: linear-gradient(135deg, rgba(191, 67, 66, 0.12), var(--surface-inset) 55%);
 }
 
 .timeline-head {
@@ -1484,6 +1502,12 @@ input:focus-visible {
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1.3;
+}
+
+.section-toggle-wrap {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
 }
 
 .timeline-toggle-wrap {
@@ -1800,24 +1824,30 @@ input:focus-visible {
   }
 
   .timeline {
-    padding-left: 24px;
     gap: 14px;
   }
 
-  .timeline-item,
-  .timeline-item.is-compact {
-    padding: 18px;
+  .timeline-item {
+    padding-left: 24px;
   }
 
-  .timeline-item::before {
-    left: -24px;
-    top: 23px;
+  .timeline-item:not(:first-child)::before {
+    left: 7px;
+    top: -8px;
   }
 
   .timeline-item:not(:last-child)::after {
-    left: -18px;
-    top: 30px;
-    height: calc(100% + 16px);
+    left: 7px;
+    bottom: -8px;
+  }
+
+  .timeline-dot {
+    left: 1px;
+  }
+
+  .timeline-card,
+  .timeline-item.is-compact .timeline-card {
+    padding: 18px;
   }
 
   .timeline-toggle-wrap {
