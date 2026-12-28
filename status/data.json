@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T00:08:09.941Z",
+  "generatedAt": "2026-12-28T00:12:32.141Z",
   "project": {
     "name": "Project Zarya",
     "studio": "Benzeji Games",
@@ -535,21 +535,21 @@
       "date": "2026-12-28",
       "status": "in_progress",
       "title": {
-        "ru": "Транспорт, новый игровой район и расширение боёвки",
-        "en": "Vehicles, New Playable District & Combat Upgrades"
+        "ru": "Наезд на врагов, следы крови на кузове и доводка камеры",
+        "en": "Vehicle Impacts, Chassis Blood Splatter & Driving Camera"
       },
       "highlights": [
         {
-          "ru": "Полноценная система транспорта: подвеска, сменные узлы, багажник, повреждения и озвучка",
-          "en": "Full vehicle system: suspension, swappable parts, trunks, damage & audio"
+          "ru": "Следы крови на панелях кузова при столкновении транспорта с заражёнными",
+          "en": "Dynamic blood splatter across vehicle body panels after enemy impacts"
         },
         {
-          "ru": "Новый детализированный стартовый игровой район с входимыми интерьерами",
-          "en": "New high-detail starting playable district with enterable interiors"
+          "ru": "Физика тарана врагов и столкновений с игроком, доводка подвески колёс",
+          "en": "Enemy ramming and pedestrian collision physics plus wheel suspension tuning"
         },
         {
-          "ru": "Новые механики стрельбы, физика столкновений с транспортом и следы только на грунте",
-          "en": "New firearm mechanics, vehicle impact physics & soft-ground-only tracks"
+          "ru": "Полировка камеры вождения и физической реакции заражённых при ударе",
+          "en": "Driving camera polish and ragdoll death response on vehicle hits"
         }
       ]
     },
@@ -557,141 +557,89 @@
       "version": "",
       "date": "2026-12-27",
       "status": "released",
-      "auto": true,
       "title": {
-        "ru": "Транспорт, боевая система и ИИ врагов",
-        "en": "Vehicles, Combat & Enemy AI"
+        "ru": "Повреждения транспорта, озвучка двигателя и ближний бой",
+        "en": "Vehicle Damage, Engine Audio & Melee Polish"
       },
-      "areas": [
+      "highlights": [
         {
-          "ru": "Транспорт",
-          "en": "Vehicles"
+          "ru": "Деформация кузова, отлетающие детали, дым из-под капота и эффекты выхлопа",
+          "en": "Body deformation, detached parts, engine smoke & exhaust effects"
         },
         {
-          "ru": "Боевая система",
-          "en": "Combat"
+          "ru": "Озвучка разгона и работы двигателя, анимации посадки/высадки и HUD осмотра узлов",
+          "en": "Engine & acceleration audio, entry/exit cabin poses & vehicle inspection HUD"
         },
         {
-          "ru": "ИИ врагов",
-          "en": "Enemy AI"
-        },
-        {
-          "ru": "Инвентарь и лут",
-          "en": "Inventory & Loot"
-        },
-        {
-          "ru": "Персонаж и выживание",
-          "en": "Character & Survival"
-        },
-        {
-          "ru": "Камера и управление",
-          "en": "Camera & Controls"
+          "ru": "Исправление урона транспорту от ближнего боя и физическая реакция тел",
+          "en": "Fixed close-combat vehicle damage and improved body impact physics"
         }
-      ],
-      "highlights": []
+      ]
     },
     {
       "version": "",
       "date": "2026-12-26",
       "status": "released",
-      "auto": true,
       "title": {
-        "ru": "Транспорт, боевая система и ИИ врагов",
-        "en": "Vehicles, Combat & Enemy AI"
+        "ru": "Стёкла, двери, фары, капот и система сменных узлов",
+        "en": "Breakable Glass, Doors, Lights, Hood & Swappable Parts"
       },
-      "areas": [
+      "highlights": [
         {
-          "ru": "Транспорт",
-          "en": "Vehicles"
+          "ru": "Интерактивные двери, капот, фары, кузовные панели и разрушаемые стёкла",
+          "en": "Interactive doors, hood, headlights, body panels & breakable windows"
         },
         {
-          "ru": "Боевая система",
-          "en": "Combat"
+          "ru": "Сменные внутренние узлы, окно слотов осмотра и прокол/износ шин",
+          "en": "Swappable internal parts, inspection slot UI & tire puncture physics"
         },
         {
-          "ru": "ИИ врагов",
-          "en": "Enemy AI"
-        },
-        {
-          "ru": "Инвентарь и лут",
-          "en": "Inventory & Loot"
-        },
-        {
-          "ru": "Персонаж и выживание",
-          "en": "Character & Survival"
-        },
-        {
-          "ru": "Взаимодействие с миром",
-          "en": "World Interaction"
+          "ru": "Следы шин на мягком грунте и физика переворота транспорта",
+          "en": "Soft-ground tire tracks and vehicle overturn physics"
         }
-      ],
-      "highlights": []
+      ]
     },
     {
       "version": "",
       "date": "2026-12-25",
       "status": "released",
-      "auto": true,
       "title": {
-        "ru": "Транспорт, боевая система и электричество",
-        "en": "Vehicles, Combat & Electricity"
+        "ru": "Следы на грунте, выпрыгивание из авто и позы оружия",
+        "en": "Ground Tracks, Vehicle Bailout & Weapon Poses"
       },
-      "areas": [
+      "highlights": [
         {
-          "ru": "Транспорт",
-          "en": "Vehicles"
+          "ru": "Оси колёс, профили камеры вождения и выпрыгивание из машины на ходу",
+          "en": "Wheel axles, driving camera profiles & mid-drive vehicle bailout"
         },
         {
-          "ru": "Боевая система",
-          "en": "Combat"
+          "ru": "Система следов шагов и шин на песке и мягком грунте",
+          "en": "Footprints and tire tracks system on sand and soft ground"
         },
         {
-          "ru": "Электричество",
-          "en": "Electricity"
-        },
-        {
-          "ru": "Инвентарь и лут",
-          "en": "Inventory & Loot"
-        },
-        {
-          "ru": "Персонаж и выживание",
-          "en": "Character & Survival"
-        },
-        {
-          "ru": "Взаимодействие с миром",
-          "en": "World Interaction"
+          "ru": "Доработка поз удержания оружия, пула гильз и подсказок взаимодействия",
+          "en": "Refined weapon holding poses, shell casing pooling & interaction prompts"
         }
-      ],
-      "highlights": []
+      ]
     },
     {
       "version": "",
       "date": "2026-12-23",
       "status": "released",
-      "auto": true,
       "title": {
-        "ru": "ИИ врагов, инвентарь и выживание",
-        "en": "Enemy AI, Inventory & Survival"
+        "ru": "Управление персонажем, захваты и обновление инвентаря",
+        "en": "Character Controls, Grab Poses & Inventory Updates"
       },
-      "areas": [
+      "highlights": [
         {
-          "ru": "ИИ врагов",
-          "en": "Enemy AI"
+          "ru": "Доработка контроллера персонажа и анимации захвата",
+          "en": "Refined character controller and grab pose animations"
         },
         {
-          "ru": "Инвентарь и лут",
-          "en": "Inventory & Loot"
-        },
-        {
-          "ru": "Персонаж и выживание",
-          "en": "Character & Survival"
-        },
-        {
-          "ru": "Камера и управление",
-          "en": "Camera & Controls"
+          "ru": "Обновление показателей выживания и отображения слотов инвентаря",
+          "en": "Updated survival stats and inventory slot views"
         }
-      ],
-      "highlights": []
+      ]
     },
     {
       "version": "0.0.70",
@@ -790,8 +738,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "ИИ врагов, электричество и инвентарь",
-        "en": "Enemy AI, Electricity & Inventory"
+        "ru": "Интерфейс, HUD и настройки · Поведение и физика врагов",
+        "en": "UI, HUD & Settings · Enemy AI & Reactions"
       },
       "areas": [
         {
@@ -813,13 +761,22 @@
         {
           "ru": "Камера и управление",
           "en": "Camera & Controls"
-        },
-        {
-          "ru": "Звук и атмосфера",
-          "en": "Audio & Atmosphere"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Поведение заражённых, навигация групп, спавнеры и физическая реакция на урон",
+          "en": "Infected behavior, group routing, spawners & physical damage reactions"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.64",
@@ -827,13 +784,17 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, управление и игровой мир",
-        "en": "Combat, Controls & Game World"
+        "ru": "Стрельба и баллистика оружия · Инвентарь, слоты и предметы",
+        "en": "Gunplay & Ballistics · Inventory, Slots & Items"
       },
       "areas": [
         {
           "ru": "Боевая система",
           "en": "Combat"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
         },
         {
           "ru": "Камера и управление",
@@ -844,7 +805,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        },
+        {
+          "ru": "Механики ближнего боя, удары, захваты и анимации рукопашной",
+          "en": "Close-combat strikes, grabs & melee animations"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        }
+      ]
     },
     {
       "version": "0.0.63",
@@ -852,8 +826,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "ИИ врагов, электричество и инвентарь",
-        "en": "Enemy AI, Electricity & Inventory"
+        "ru": "Сохранения и базовая архитектура · Инвентарь, слоты и предметы",
+        "en": "Saves & Core Systems · Inventory, Slots & Items"
       },
       "areas": [
         {
@@ -875,13 +849,22 @@
         {
           "ru": "Взаимодействие с миром",
           "en": "World Interaction"
-        },
-        {
-          "ru": "Камера и управление",
-          "en": "Camera & Controls"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "",
@@ -893,7 +876,12 @@
         "en": "Engine & Project Infrastructure Update"
       },
       "areas": [],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Переход на актуальную версию Unity и обновление правил сборки",
+          "en": "Upgraded to the latest Unity build and updated project guidelines"
+        }
+      ]
     },
     {
       "version": "0.0.62",
@@ -901,8 +889,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Электричество, управление и игровой мир",
-        "en": "Electricity, Controls & Game World"
+        "ru": "Генераторы и электричество · Игровая карта и окружение",
+        "en": "Generators & Electricity · Playable Map & Environment"
       },
       "areas": [
         {
@@ -918,7 +906,16 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.61",
@@ -926,8 +923,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Игровой мир",
-        "en": "Game World"
+        "ru": "Игровая карта и окружение",
+        "en": "Playable Map & Environment"
       },
       "areas": [
         {
@@ -935,7 +932,12 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.60",
@@ -943,8 +945,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, ИИ врагов и инвентарь",
-        "en": "Combat, Enemy AI & Inventory"
+        "ru": "Инвентарь, слоты и предметы · Поведение и физика врагов",
+        "en": "Inventory, Slots & Items · Enemy AI & Reactions"
       },
       "areas": [
         {
@@ -966,13 +968,22 @@
         {
           "ru": "Взаимодействие с миром",
           "en": "World Interaction"
-        },
-        {
-          "ru": "Камера и управление",
-          "en": "Camera & Controls"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Поведение заражённых, навигация групп, спавнеры и физическая реакция на урон",
+          "en": "Infected behavior, group routing, spawners & physical damage reactions"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.59",
@@ -980,8 +991,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "ИИ врагов, выживание и управление",
-        "en": "Enemy AI, Survival & Controls"
+        "ru": "Поведение и физика врагов · Передвижение и управление",
+        "en": "Enemy AI & Reactions · Movement & Controls"
       },
       "areas": [
         {
@@ -1001,7 +1012,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Поведение заражённых, навигация групп, спавнеры и физическая реакция на урон",
+          "en": "Infected behavior, group routing, spawners & physical damage reactions"
+        },
+        {
+          "ru": "Управление персонажем, анимации движения и отклик ввода",
+          "en": "Character controls, locomotion animations & input responsiveness"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.58",
@@ -1009,8 +1033,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "ИИ врагов, выживание и взаимодействие",
-        "en": "Enemy AI, Survival & Interaction"
+        "ru": "Поведение и физика врагов · Выживание и статусные эффекты",
+        "en": "Enemy AI & Reactions · Survival & Status Effects"
       },
       "areas": [
         {
@@ -1034,7 +1058,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Поведение заражённых, навигация групп, спавнеры и физическая реакция на урон",
+          "en": "Infected behavior, group routing, spawners & physical damage reactions"
+        },
+        {
+          "ru": "Показатели выживания персонажа, статусные эффекты и реакция на урон",
+          "en": "Character vitals, status effects & damage response"
+        },
+        {
+          "ru": "Управление персонажем, анимации движения и отклик ввода",
+          "en": "Character controls, locomotion animations & input responsiveness"
+        }
+      ]
     },
     {
       "version": "0.0.57",
@@ -1042,8 +1079,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "ИИ врагов, электричество и выживание",
-        "en": "Enemy AI, Electricity & Survival"
+        "ru": "Поведение и физика врагов · Генераторы и электричество",
+        "en": "Enemy AI & Reactions · Generators & Electricity"
       },
       "areas": [
         {
@@ -1065,13 +1102,22 @@
         {
           "ru": "Камера и управление",
           "en": "Camera & Controls"
-        },
-        {
-          "ru": "Интерфейс и настройки",
-          "en": "UI & Settings"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Поведение заражённых, навигация групп, спавнеры и физическая реакция на урон",
+          "en": "Infected behavior, group routing, spawners & physical damage reactions"
+        },
+        {
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        }
+      ]
     },
     {
       "version": "0.0.56",
@@ -1079,8 +1125,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Игровой мир и база игры",
-        "en": "Game World & Core"
+        "ru": "Игровая карта и окружение · Сохранения и базовая архитектура",
+        "en": "Playable Map & Environment · Saves & Core Systems"
       },
       "areas": [
         {
@@ -1092,7 +1138,16 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.55",
@@ -1100,8 +1155,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Электричество, инвентарь и выживание",
-        "en": "Electricity, Inventory & Survival"
+        "ru": "Инвентарь, слоты и предметы · Генераторы и электричество",
+        "en": "Inventory, Slots & Items · Generators & Electricity"
       },
       "areas": [
         {
@@ -1123,13 +1178,22 @@
         {
           "ru": "Камера и управление",
           "en": "Camera & Controls"
-        },
-        {
-          "ru": "Интерфейс и настройки",
-          "en": "UI & Settings"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
+        },
+        {
+          "ru": "Изометрическая камера, профили обзора и плавное скрытие крыш/стен",
+          "en": "Isometric camera, viewing profiles & smooth roof/wall fading"
+        }
+      ]
     },
     {
       "version": "0.0.54",
@@ -1137,8 +1201,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Электричество, инвентарь и выживание",
-        "en": "Electricity, Inventory & Survival"
+        "ru": "Интерфейс, HUD и настройки · Инвентарь, слоты и предметы",
+        "en": "UI, HUD & Settings · Inventory, Slots & Items"
       },
       "areas": [
         {
@@ -1160,13 +1224,22 @@
         {
           "ru": "Камера и управление",
           "en": "Camera & Controls"
-        },
-        {
-          "ru": "Звук и атмосфера",
-          "en": "Audio & Atmosphere"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.53",
@@ -1174,8 +1247,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, взаимодействие и интерфейс",
-        "en": "Inventory, Interaction & UI"
+        "ru": "Инвентарь, слоты и предметы · Сохранения и базовая архитектура",
+        "en": "Inventory, Slots & Items · Saves & Core Systems"
       },
       "areas": [
         {
@@ -1199,7 +1272,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Генерация лута, контейнеры хранения и перенос предметов",
+          "en": "Loot generation, storage containers & item transfers"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.52",
@@ -1207,8 +1293,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, взаимодействие и звук",
-        "en": "Inventory, Interaction & Audio"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -1230,13 +1316,22 @@
         {
           "ru": "Игровой мир",
           "en": "Game World"
-        },
-        {
-          "ru": "База игры и сохранения",
-          "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.51",
@@ -1244,8 +1339,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Электричество, инвентарь и звук",
-        "en": "Electricity, Inventory & Audio"
+        "ru": "Генераторы и электричество · Инвентарь, слоты и предметы",
+        "en": "Generators & Electricity · Inventory, Slots & Items"
       },
       "areas": [
         {
@@ -1269,7 +1364,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Настройка звукового движка, озвучка действий, шагов и окружения",
+          "en": "Audio pipeline tuning, action sound effects, footsteps & ambience"
+        }
+      ]
     },
     {
       "version": "0.0.50",
@@ -1277,8 +1385,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Электричество, инвентарь и взаимодействие",
-        "en": "Electricity, Inventory & Interaction"
+        "ru": "Генераторы и электричество · Инвентарь, слоты и предметы",
+        "en": "Generators & Electricity · Inventory, Slots & Items"
       },
       "areas": [
         {
@@ -1300,13 +1408,22 @@
         {
           "ru": "Интерфейс и настройки",
           "en": "UI & Settings"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        }
+      ]
     },
     {
       "version": "0.0.49",
@@ -1314,8 +1431,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Электричество, инвентарь и выживание",
-        "en": "Electricity, Inventory & Survival"
+        "ru": "Инвентарь, слоты и предметы · Генераторы и электричество",
+        "en": "Inventory, Slots & Items · Generators & Electricity"
       },
       "areas": [
         {
@@ -1337,13 +1454,22 @@
         {
           "ru": "Камера и управление",
           "en": "Camera & Controls"
-        },
-        {
-          "ru": "Интерфейс и настройки",
-          "en": "UI & Settings"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.48",
@@ -1351,8 +1477,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Электричество, инвентарь и управление",
-        "en": "Electricity, Inventory & Controls"
+        "ru": "Инвентарь, слоты и предметы · Камера и обзор в зданиях",
+        "en": "Inventory, Slots & Items · Camera & Interior Visibility"
       },
       "areas": [
         {
@@ -1368,11 +1494,28 @@
           "en": "Camera & Controls"
         },
         {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
           "ru": "Игровой мир",
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Изометрическая камера, профили обзора и плавное скрытие крыш/стен",
+          "en": "Isometric camera, viewing profiles & smooth roof/wall fading"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.47",
@@ -1380,8 +1523,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, электричество и инвентарь",
-        "en": "Combat, Electricity & Inventory"
+        "ru": "Инвентарь, слоты и предметы · Генераторы и электричество",
+        "en": "Inventory, Slots & Items · Generators & Electricity"
       },
       "areas": [
         {
@@ -1403,13 +1546,22 @@
         {
           "ru": "Камера и управление",
           "en": "Camera & Controls"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        }
+      ]
     },
     {
       "version": "0.0.46",
@@ -1417,8 +1569,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и выживание",
-        "en": "Combat, Inventory & Survival"
+        "ru": "Инвентарь, слоты и предметы · Стрельба и баллистика оружия",
+        "en": "Inventory, Slots & Items · Gunplay & Ballistics"
       },
       "areas": [
         {
@@ -1440,13 +1592,22 @@
         {
           "ru": "Камера и управление",
           "en": "Camera & Controls"
-        },
-        {
-          "ru": "Интерфейс и настройки",
-          "en": "UI & Settings"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        }
+      ]
     },
     {
       "version": "0.0.45",
@@ -1454,8 +1615,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и взаимодействие",
-        "en": "Inventory, Survival & Interaction"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -1477,13 +1638,22 @@
         {
           "ru": "Интерфейс и настройки",
           "en": "UI & Settings"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Генерация лута, контейнеры хранения и перенос предметов",
+          "en": "Loot generation, storage containers & item transfers"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.44",
@@ -1491,8 +1661,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, взаимодействие и управление",
-        "en": "Inventory, Interaction & Controls"
+        "ru": "Игровая карта и окружение · Сохранения и базовая архитектура",
+        "en": "Playable Map & Environment · Saves & Core Systems"
       },
       "areas": [
         {
@@ -1516,7 +1686,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        }
+      ]
     },
     {
       "version": "0.0.42",
@@ -1524,8 +1707,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Электричество, инвентарь и выживание",
-        "en": "Electricity, Inventory & Survival"
+        "ru": "Инвентарь, слоты и предметы · Генераторы и электричество",
+        "en": "Inventory, Slots & Items · Generators & Electricity"
       },
       "areas": [
         {
@@ -1547,13 +1730,22 @@
         {
           "ru": "Звук и атмосфера",
           "en": "Audio & Atmosphere"
-        },
-        {
-          "ru": "Интерфейс и настройки",
-          "en": "UI & Settings"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.41",
@@ -1561,8 +1753,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и звук",
-        "en": "Inventory, Survival & Audio"
+        "ru": "Инвентарь, слоты и предметы · Игровая карта и окружение",
+        "en": "Inventory, Slots & Items · Playable Map & Environment"
       },
       "areas": [
         {
@@ -1586,7 +1778,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Настройка звукового движка, озвучка действий, шагов и окружения",
+          "en": "Audio pipeline tuning, action sound effects, footsteps & ambience"
+        }
+      ]
     },
     {
       "version": "0.0.40",
@@ -1594,8 +1799,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и взаимодействие",
-        "en": "Inventory, Survival & Interaction"
+        "ru": "Игровая карта и окружение · Сохранения и базовая архитектура",
+        "en": "Playable Map & Environment · Saves & Core Systems"
       },
       "areas": [
         {
@@ -1611,15 +1816,28 @@
           "en": "World Interaction"
         },
         {
-          "ru": "Игровой мир",
-          "en": "Game World"
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
         },
         {
-          "ru": "База игры и сохранения",
-          "en": "Core & Saves"
+          "ru": "Игровой мир",
+          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        }
+      ]
     },
     {
       "version": "0.0.39",
@@ -1627,8 +1845,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и интерфейс",
-        "en": "Inventory, Survival & UI"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -1648,7 +1866,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.38",
@@ -1656,8 +1887,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и взаимодействие",
-        "en": "Inventory, Survival & Interaction"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -1679,13 +1910,22 @@
         {
           "ru": "Интерфейс и настройки",
           "en": "UI & Settings"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Показатели выживания персонажа, статусные эффекты и реакция на урон",
+          "en": "Character vitals, status effects & damage response"
+        }
+      ]
     },
     {
       "version": "0.0.37",
@@ -1693,8 +1933,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, интерфейс и игровой мир",
-        "en": "Inventory, UI & Game World"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -1714,7 +1954,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.35",
@@ -1722,8 +1975,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, взаимодействие и управление",
-        "en": "Inventory, Interaction & Controls"
+        "ru": "Инвентарь, слоты и предметы · Взаимодействие с объектами мира",
+        "en": "Inventory, Slots & Items · World Objects & Interaction"
       },
       "areas": [
         {
@@ -1745,13 +1998,22 @@
         {
           "ru": "Интерфейс и настройки",
           "en": "UI & Settings"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        },
+        {
+          "ru": "Настройка звукового движка, озвучка действий, шагов и окружения",
+          "en": "Audio pipeline tuning, action sound effects, footsteps & ambience"
+        }
+      ]
     },
     {
       "version": "0.0.33",
@@ -1759,8 +2021,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Взаимодействие, звук и интерфейс",
-        "en": "Interaction, Audio & UI"
+        "ru": "Интерфейс, HUD и настройки · Игровая карта и окружение",
+        "en": "UI, HUD & Settings · Playable Map & Environment"
       },
       "areas": [
         {
@@ -1780,7 +2042,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        }
+      ]
     },
     {
       "version": "0.0.32",
@@ -1788,8 +2063,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, взаимодействие и управление",
-        "en": "Inventory, Interaction & Controls"
+        "ru": "Интерфейс, HUD и настройки · Инвентарь, слоты и предметы",
+        "en": "UI, HUD & Settings · Inventory, Slots & Items"
       },
       "areas": [
         {
@@ -1813,7 +2088,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        }
+      ]
     },
     {
       "version": "0.0.31",
@@ -1821,8 +2109,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и взаимодействие",
-        "en": "Inventory, Survival & Interaction"
+        "ru": "Взаимодействие с объектами мира · Инвентарь, слоты и предметы",
+        "en": "World Objects & Interaction · Inventory, Slots & Items"
       },
       "areas": [
         {
@@ -1838,7 +2126,16 @@
           "en": "World Interaction"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        }
+      ]
     },
     {
       "version": "0.0.30",
@@ -1846,8 +2143,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Взаимодействие и управление",
-        "en": "Interaction & Controls"
+        "ru": "Взаимодействие с объектами мира",
+        "en": "World Objects & Interaction"
       },
       "areas": [
         {
@@ -1859,7 +2156,12 @@
           "en": "Camera & Controls"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        }
+      ]
     },
     {
       "version": "0.0.29",
@@ -1867,8 +2169,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и взаимодействие",
-        "en": "Inventory, Survival & Interaction"
+        "ru": "Инвентарь, слоты и предметы · Взаимодействие с объектами мира",
+        "en": "Inventory, Slots & Items · World Objects & Interaction"
       },
       "areas": [
         {
@@ -1892,7 +2194,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.28",
@@ -1900,8 +2215,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и игровой мир",
-        "en": "Inventory, Survival & Game World"
+        "ru": "Игровая карта и окружение · Сохранения и базовая архитектура",
+        "en": "Playable Map & Environment · Saves & Core Systems"
       },
       "areas": [
         {
@@ -1913,6 +2228,10 @@
           "en": "Character & Survival"
         },
         {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
           "ru": "Игровой мир",
           "en": "Game World"
         },
@@ -1921,7 +2240,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        }
+      ]
     },
     {
       "version": "0.0.27",
@@ -1929,8 +2261,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и выживание",
-        "en": "Combat, Inventory & Survival"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -1952,13 +2284,22 @@
         {
           "ru": "Интерфейс и настройки",
           "en": "UI & Settings"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        }
+      ]
     },
     {
       "version": "0.0.26",
@@ -1966,8 +2307,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и игровой мир",
-        "en": "Combat, Inventory & Game World"
+        "ru": "Инвентарь, слоты и предметы · Стрельба и баллистика оружия",
+        "en": "Inventory, Slots & Items · Gunplay & Ballistics"
       },
       "areas": [
         {
@@ -1979,11 +2320,28 @@
           "en": "Inventory & Loot"
         },
         {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
           "ru": "Игровой мир",
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.25",
@@ -1991,8 +2349,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и интерфейс",
-        "en": "Combat, Inventory & UI"
+        "ru": "Инвентарь, слоты и предметы · Стрельба и баллистика оружия",
+        "en": "Inventory, Slots & Items · Gunplay & Ballistics"
       },
       "areas": [
         {
@@ -2012,7 +2370,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.24",
@@ -2020,8 +2391,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и игровой мир",
-        "en": "Combat, Inventory & Game World"
+        "ru": "Инвентарь, слоты и предметы · Стрельба и баллистика оружия",
+        "en": "Inventory, Slots & Items · Gunplay & Ballistics"
       },
       "areas": [
         {
@@ -2033,11 +2404,28 @@
           "en": "Inventory & Loot"
         },
         {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
           "ru": "Игровой мир",
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.23",
@@ -2045,8 +2433,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь и игровой мир",
-        "en": "Inventory & Game World"
+        "ru": "Инвентарь, слоты и предметы · Игровая карта и окружение",
+        "en": "Inventory, Slots & Items · Playable Map & Environment"
       },
       "areas": [
         {
@@ -2058,7 +2446,16 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.22",
@@ -2066,8 +2463,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и выживание",
-        "en": "Combat, Inventory & Survival"
+        "ru": "Инвентарь, слоты и предметы · Стрельба и баллистика оружия",
+        "en": "Inventory, Slots & Items · Gunplay & Ballistics"
       },
       "areas": [
         {
@@ -2091,7 +2488,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.21",
@@ -2099,8 +2509,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, выживание и интерфейс",
-        "en": "Inventory, Survival & UI"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -2120,7 +2530,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.20",
@@ -2128,8 +2551,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, интерфейс и игровой мир",
-        "en": "Inventory, UI & Game World"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -2145,7 +2568,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Генерация лута, контейнеры хранения и перенос предметов",
+          "en": "Loot generation, storage containers & item transfers"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.19",
@@ -2153,8 +2589,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и выживание",
-        "en": "Combat, Inventory & Survival"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -2176,13 +2612,22 @@
         {
           "ru": "Игровой мир",
           "en": "Game World"
-        },
-        {
-          "ru": "База игры и сохранения",
-          "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.18",
@@ -2190,8 +2635,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и управление",
-        "en": "Combat, Inventory & Controls"
+        "ru": "Сохранения и базовая архитектура · Инвентарь, слоты и предметы",
+        "en": "Saves & Core Systems · Inventory, Slots & Items"
       },
       "areas": [
         {
@@ -2213,13 +2658,22 @@
         {
           "ru": "Игровой мир",
           "en": "Game World"
-        },
-        {
-          "ru": "База игры и сохранения",
-          "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.17",
@@ -2227,8 +2681,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и взаимодействие",
-        "en": "Combat, Inventory & Interaction"
+        "ru": "Камера и обзор в зданиях · Инвентарь, слоты и предметы",
+        "en": "Camera & Interior Visibility · Inventory, Slots & Items"
       },
       "areas": [
         {
@@ -2250,13 +2704,22 @@
         {
           "ru": "Интерфейс и настройки",
           "en": "UI & Settings"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Изометрическая камера, профили обзора и плавное скрытие крыш/стен",
+          "en": "Isometric camera, viewing profiles & smooth roof/wall fading"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.16",
@@ -2264,8 +2727,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, управление и звук",
-        "en": "Inventory, Controls & Audio"
+        "ru": "Интерфейс, HUD и настройки · Камера и обзор в зданиях",
+        "en": "UI, HUD & Settings · Camera & Interior Visibility"
       },
       "areas": [
         {
@@ -2287,13 +2750,22 @@
         {
           "ru": "Игровой мир",
           "en": "Game World"
-        },
-        {
-          "ru": "База игры и сохранения",
-          "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Изометрическая камера, профили обзора и плавное скрытие крыш/стен",
+          "en": "Isometric camera, viewing profiles & smooth roof/wall fading"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.15",
@@ -2301,8 +2773,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и взаимодействие",
-        "en": "Combat, Inventory & Interaction"
+        "ru": "Инвентарь, слоты и предметы · Сохранения и базовая архитектура",
+        "en": "Inventory, Slots & Items · Saves & Core Systems"
       },
       "areas": [
         {
@@ -2324,13 +2796,22 @@
         {
           "ru": "Интерфейс и настройки",
           "en": "UI & Settings"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Генерация лута, контейнеры хранения и перенос предметов",
+          "en": "Loot generation, storage containers & item transfers"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.14",
@@ -2338,8 +2819,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, взаимодействие и игровой мир",
-        "en": "Inventory, Interaction & Game World"
+        "ru": "Инвентарь, слоты и предметы · Взаимодействие с объектами мира",
+        "en": "Inventory, Slots & Items · World Objects & Interaction"
       },
       "areas": [
         {
@@ -2355,7 +2836,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.12",
@@ -2363,8 +2857,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и взаимодействие",
-        "en": "Combat, Inventory & Interaction"
+        "ru": "Инвентарь, слоты и предметы · Стрельба и баллистика оружия",
+        "en": "Inventory, Slots & Items · Gunplay & Ballistics"
       },
       "areas": [
         {
@@ -2386,13 +2880,22 @@
         {
           "ru": "Интерфейс и настройки",
           "en": "UI & Settings"
-        },
-        {
-          "ru": "Игровой мир",
-          "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Генерация лута, контейнеры хранения и перенос предметов",
+          "en": "Loot generation, storage containers & item transfers"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        }
+      ]
     },
     {
       "version": "0.0.11",
@@ -2400,8 +2903,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, управление и интерфейс",
-        "en": "Inventory, Controls & UI"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -2421,7 +2924,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Генерация лута, контейнеры хранения и перенос предметов",
+          "en": "Loot generation, storage containers & item transfers"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.10",
@@ -2429,8 +2945,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и управление",
-        "en": "Combat, Inventory & Controls"
+        "ru": "Инвентарь, слоты и предметы · Игровая карта и окружение",
+        "en": "Inventory, Slots & Items · Playable Map & Environment"
       },
       "areas": [
         {
@@ -2454,7 +2970,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Генерация лута, контейнеры хранения и перенос предметов",
+          "en": "Loot generation, storage containers & item transfers"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.9",
@@ -2462,8 +2991,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, взаимодействие и управление",
-        "en": "Inventory, Interaction & Controls"
+        "ru": "Инвентарь, слоты и предметы · Взаимодействие с объектами мира",
+        "en": "Inventory, Slots & Items · World Objects & Interaction"
       },
       "areas": [
         {
@@ -2487,7 +3016,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Генерация лута, контейнеры хранения и перенос предметов",
+          "en": "Loot generation, storage containers & item transfers"
+        },
+        {
+          "ru": "Интерактивные объекты, подсказки взаимодействия и расстановка элементов",
+          "en": "Interactive world objects, interaction prompts & object placement"
+        }
+      ]
     },
     {
       "version": "0.0.8",
@@ -2495,8 +3037,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Инвентарь, интерфейс и игровой мир",
-        "en": "Inventory, UI & Game World"
+        "ru": "Инвентарь, слоты и предметы · Игровая карта и окружение",
+        "en": "Inventory, Slots & Items · Playable Map & Environment"
       },
       "areas": [
         {
@@ -2512,7 +3054,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        }
+      ]
     },
     {
       "version": "0.0.7",
@@ -2520,8 +3075,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Боевая система, инвентарь и управление",
-        "en": "Combat, Inventory & Controls"
+        "ru": "Инвентарь, слоты и предметы · Передвижение и управление",
+        "en": "Inventory, Slots & Items · Movement & Controls"
       },
       "areas": [
         {
@@ -2545,7 +3100,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Управление персонажем, анимации движения и отклик ввода",
+          "en": "Character controls, locomotion animations & input responsiveness"
+        },
+        {
+          "ru": "Доработка стрельбы, боеприпасов, гильз, отдачи и визуала оружия",
+          "en": "Refined shooting, ammunition, casings, recoil & weapon visuals"
+        }
+      ]
     },
     {
       "version": "0.0.6",
@@ -2553,8 +3121,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Управление, интерфейс и игровой мир",
-        "en": "Controls, UI & Game World"
+        "ru": "Передвижение и управление · Интерфейс, HUD и настройки",
+        "en": "Movement & Controls · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -2570,7 +3138,20 @@
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Управление персонажем, анимации движения и отклик ввода",
+          "en": "Character controls, locomotion animations & input responsiveness"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        }
+      ]
     },
     {
       "version": "0.0.5",
@@ -2578,8 +3159,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "ИИ врагов, инвентарь и управление",
-        "en": "Enemy AI, Inventory & Controls"
+        "ru": "Интерфейс, HUD и настройки · Игровая карта и окружение",
+        "en": "UI, HUD & Settings · Playable Map & Environment"
       },
       "areas": [
         {
@@ -2601,13 +3182,22 @@
         {
           "ru": "Игровой мир",
           "en": "Game World"
-        },
-        {
-          "ru": "База игры и сохранения",
-          "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Поведение заражённых, навигация групп, спавнеры и физическая реакция на урон",
+          "en": "Infected behavior, group routing, spawners & physical damage reactions"
+        }
+      ]
     },
     {
       "version": "0.0.4",
@@ -2615,8 +3205,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Управление, звук и интерфейс",
-        "en": "Controls, Audio & UI"
+        "ru": "Звук и озвучка систем · Интерфейс, HUD и настройки",
+        "en": "Audio & Sound Effects · UI, HUD & Settings"
       },
       "areas": [
         {
@@ -2640,7 +3230,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Настройка звукового движка, озвучка действий, шагов и окружения",
+          "en": "Audio pipeline tuning, action sound effects, footsteps & ambience"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Управление персонажем, анимации движения и отклик ввода",
+          "en": "Character controls, locomotion animations & input responsiveness"
+        }
+      ]
     },
     {
       "version": "0.0.3",
@@ -2648,8 +3251,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Управление, звук и игровой мир",
-        "en": "Controls, Audio & Game World"
+        "ru": "Звук и озвучка систем · Игровая карта и окружение",
+        "en": "Audio & Sound Effects · Playable Map & Environment"
       },
       "areas": [
         {
@@ -2661,11 +3264,28 @@
           "en": "Audio & Atmosphere"
         },
         {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
           "ru": "Игровой мир",
           "en": "Game World"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Настройка звукового движка, озвучка действий, шагов и окружения",
+          "en": "Audio pipeline tuning, action sound effects, footsteps & ambience"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Управление персонажем, анимации движения и отклик ввода",
+          "en": "Character controls, locomotion animations & input responsiveness"
+        }
+      ]
     },
     {
       "version": "0.0.2",
@@ -2673,8 +3293,8 @@
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Выживание, интерфейс и игровой мир",
-        "en": "Survival, UI & Game World"
+        "ru": "Интерфейс, HUD и настройки · Игровая карта и окружение",
+        "en": "UI, HUD & Settings · Playable Map & Environment"
       },
       "areas": [
         {
@@ -2694,7 +3314,20 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        }
+      ]
     },
     {
       "version": "0.0.1",
@@ -2711,6 +3344,10 @@
           "en": "Camera & Controls"
         },
         {
+          "ru": "Интерфейс и настройки",
+          "en": "UI & Settings"
+        },
+        {
           "ru": "Игровой мир",
           "en": "Game World"
         },
@@ -2719,7 +3356,12 @@
           "en": "Core & Saves"
         }
       ],
-      "highlights": []
+      "highlights": [
+        {
+          "ru": "Базовая структура проекта, загрузка сцен и первичное управление",
+          "en": "Initial project foundation, scene loading & basic character controls"
+        }
+      ]
     }
   ]
 }
