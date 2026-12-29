@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T00:12:32.141Z",
+  "generatedAt": "2026-12-29T15:23:51.239Z",
   "project": {
     "name": "Project Zarya",
     "studio": "Benzeji Games",
@@ -13,30 +13,33 @@
       "ru": "Вертикальный срез",
       "en": "Vertical Slice"
     },
-    "overallProgress": 86,
+    "overallProgress": 90,
     "lastCommitDate": "2026-12-22T00:29:08.000Z",
-    "lastActivityDate": "2026-12-27T23:31:46.423Z"
+    "lastActivityDate": "2026-12-29T15:23:41.777Z"
   },
   "streamFocus": {
     "active": true,
+    "mode": "auto",
+    "source": "agent",
+    "resolvedFrom": "agent",
     "label": {
       "ru": "Сейчас на стриме",
       "en": "Live on Stream"
     },
     "title": {
-      "ru": "Полировка транспорта и коллизий",
-      "en": "Vehicle polish & collision physics"
+      "ru": "Динамическое глобальное освещение",
+      "en": "Real-time global illumination"
     },
     "note": {
-      "ru": "Доводка камеры вождения, столкновений и поведения транспорта",
-      "en": "Refining driving camera, collisions & vehicle handling"
+      "ru": "Проверяю освещение в игре и снимаю контрольные кадры",
+      "en": "Verifying real-time GI in Play Mode and capturing shots"
     },
-    "progress": 65,
-    "updatedAt": "2026-12-27T21:11:34.448Z"
+    "progress": 70,
+    "updatedAt": "2026-12-29T15:19:45.057Z"
   },
   "metrics": {
-    "vehicles": 7,
-    "items": 117,
+    "vehicles": 12,
+    "items": 120,
     "systemsDone": 7,
     "systemsInProgress": 4,
     "systemsTotal": 11
@@ -48,47 +51,70 @@
     },
     "inProgress": [
       {
-        "id": "sprint-vehicle-polish",
+        "id": "codex-01a2c1e0-d4a",
         "title": {
-          "ru": "Полировка транспорта: камера вождения, столкновения и обломки",
-          "en": "Vehicle polish: driving camera, collisions & wreck cleanup"
+          "ru": "Игровой интерфейс и HUD",
+          "en": "Gameplay UI & HUD polish"
         },
-        "source": "sprint",
+        "source": "codex",
         "tag": {
-          "ru": "Транспорт",
-          "en": "Vehicles"
+          "ru": "Интерфейс",
+          "en": "UI"
         },
         "priority": "high"
       },
       {
-        "id": "sprint-world-district",
+        "id": "codex-01a2be33-437",
         "title": {
-          "ru": "Финализация стартового игрового района и интерьеров",
-          "en": "Finalizing starting playable district and interiors"
+          "ru": "Найди сессию в Antigravity я просил там траву сделать…",
+          "en": "Найди сессию в Antigravity я просил там траву сделать…"
         },
-        "source": "sprint",
+        "source": "codex",
         "tag": {
-          "ru": "Мир",
-          "en": "World"
+          "ru": "Задача",
+          "en": "Task"
         },
         "priority": "high"
-      },
-      {
-        "id": "sprint-current-stage",
-        "title": {
-          "ru": "Стабилизация и подготовка текущего этапа",
-          "en": "Stabilizing and polishing the current milestone"
-        },
-        "source": "sprint",
-        "tag": {
-          "ru": "Этап",
-          "en": "Milestone"
-        },
-        "priority": "medium"
       }
     ],
     "upNext": [],
     "recentlyDone": [
+      {
+        "id": "codex-done-01a2c1f8-b28",
+        "title": {
+          "ru": "Поведение, навигация и физика врагов",
+          "en": "Enemy AI, routing & impact physics"
+        },
+        "source": "codex",
+        "completedAt": "2026-12-29"
+      },
+      {
+        "id": "codex-done-01a2beb4-7b6",
+        "title": {
+          "ru": "По чертежам из референсов VAZ-2101, добавь реальные…",
+          "en": "По чертежам из референсов VAZ-2101, добавь реальные…"
+        },
+        "source": "codex",
+        "completedAt": "2026-12-29"
+      },
+      {
+        "id": "codex-done-01a2bf17-9ae",
+        "title": {
+          "ru": "Оформление и детализация игрового мира",
+          "en": "Game world art & detailing"
+        },
+        "source": "codex",
+        "completedAt": "2026-12-29"
+      },
+      {
+        "id": "codex-done-01a2beae-696",
+        "title": {
+          "ru": "Улучши VFX огня у машины когда горит с эффектом жара и…",
+          "en": "Улучши VFX огня у машины когда горит с эффектом жара и…"
+        },
+        "source": "codex",
+        "completedAt": "2026-12-29"
+      },
       {
         "id": "sprint-done-vehicle-impacts",
         "title": {
@@ -128,20 +154,12 @@
     ],
     "activeAreas": [
       {
-        "id": "ai",
+        "id": "world",
         "label": {
-          "ru": "ИИ врагов",
-          "en": "Enemy AI"
+          "ru": "Игровой мир",
+          "en": "Game World"
         },
-        "updatedAt": "2026-12-27T23:31:46.423Z"
-      },
-      {
-        "id": "vehicles",
-        "label": {
-          "ru": "Транспорт",
-          "en": "Vehicles"
-        },
-        "updatedAt": "2026-12-27T23:31:46.200Z"
+        "updatedAt": "2026-12-29T15:19:07.232Z"
       },
       {
         "id": "controls",
@@ -149,15 +167,15 @@
           "ru": "Камера и управление",
           "en": "Camera & Controls"
         },
-        "updatedAt": "2026-12-27T23:09:27.947Z"
+        "updatedAt": "2026-12-29T15:19:06.685Z"
       },
       {
-        "id": "world",
+        "id": "inventory",
         "label": {
-          "ru": "Игровой мир",
-          "en": "Game World"
+          "ru": "Инвентарь и предметы",
+          "en": "Inventory & Items"
         },
-        "updatedAt": "2026-12-27T22:59:30.417Z"
+        "updatedAt": "2026-12-29T14:53:24.296Z"
       },
       {
         "id": "player",
@@ -165,7 +183,15 @@
           "ru": "Персонаж и выживание",
           "en": "Player & Survival"
         },
-        "updatedAt": "2026-12-27T20:24:22.173Z"
+        "updatedAt": "2026-12-29T14:39:26.688Z"
+      },
+      {
+        "id": "vehicles",
+        "label": {
+          "ru": "Транспорт",
+          "en": "Vehicles"
+        },
+        "updatedAt": "2026-12-29T14:21:34.380Z"
       }
     ]
   },
@@ -198,7 +224,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "movement",
@@ -232,7 +258,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "survival",
@@ -262,7 +288,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "inventory",
@@ -292,7 +318,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "electricity",
@@ -352,7 +378,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "audio-fx",
@@ -382,13 +408,13 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "vehicles",
       "category": "gameplay",
       "status": "in_progress",
-      "progress": 80,
+      "progress": 94,
       "title": {
         "ru": "Транспорт и вождение",
         "en": "Vehicles & Driving"
@@ -425,13 +451,13 @@
           "en": "Polishing wrecked chassis debris and expanding the fleet"
         }
       ],
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "zombies",
       "category": "gameplay",
       "status": "in_progress",
-      "progress": 75,
+      "progress": 84,
       "title": {
         "ru": "Зомби и поведение врагов",
         "en": "Zombies & Enemy AI"
@@ -460,13 +486,13 @@
           "en": "Refining enemy perception and crowd combat balance"
         }
       ],
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "world",
       "category": "world",
       "status": "in_progress",
-      "progress": 50,
+      "progress": 57,
       "title": {
         "ru": "Игровой мир и окружение",
         "en": "Game World & Environment"
@@ -495,13 +521,13 @@
           "en": "Expanding the playable map and adding new points of interest"
         }
       ],
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "ui-settings",
       "category": "core",
       "status": "in_progress",
-      "progress": 55,
+      "progress": 63,
       "title": {
         "ru": "Интерфейс и настройки",
         "en": "UI & Settings"
@@ -526,13 +552,13 @@
           "en": "Graphics settings, controls & keybinding customization menus"
         }
       ],
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-29"
     }
   ],
   "releases": [
     {
       "version": "0.0.71",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "status": "in_progress",
       "title": {
         "ru": "Наезд на врагов, следы крови на кузове и доводка камеры",
@@ -550,6 +576,52 @@
         {
           "ru": "Полировка камеры вождения и физической реакции заражённых при ударе",
           "en": "Driving camera polish and ragdoll death response on vehicle hits"
+        }
+      ]
+    },
+    {
+      "version": "",
+      "date": "2026-12-28",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Сохранения и базовая архитектура · Игровая карта и окружение",
+        "en": "Saves & Core Systems · Playable Map & Environment"
+      },
+      "areas": [
+        {
+          "ru": "Транспорт",
+          "en": "Vehicles"
+        },
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        }
+      ],
+      "highlights": [
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
+        },
+        {
+          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
+          "en": "Playable scene layout, environment detailing & surface materials"
+        },
+        {
+          "ru": "Физика подвески и шин, посадка/высадка и поведение машины на дороге",
+          "en": "Suspension & tire physics, cabin entry/exit & road handling"
         }
       ]
     },

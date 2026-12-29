@@ -37,6 +37,7 @@
       liveLabel: "Сейчас на стриме",
       nowLabel: "Сейчас",
       taskLabel: "Задача",
+      tasksCount: (n) => `${n} задачи`,
       inWork: "В работе",
       done: "Готово",
       doneTag: "Готово",
@@ -51,6 +52,7 @@
       liveLabel: "Live on Stream",
       nowLabel: "Now",
       taskLabel: "Task",
+      tasksCount: (n) => `${n} tasks`,
       inWork: "In Progress",
       done: "Done",
       doneTag: "Done",
@@ -149,8 +151,8 @@
         p: data.project?.overallProgress,
         ph: data.project?.phase,
         f: data.streamFocus,
-        cw: data.currentWork?.inProgress?.length,
-        up: data.currentWork?.upNext?.length,
+        cw: (data.currentWork?.inProgress || []).map((i) => `${i.source}:${pickText(i.title, config.lang)}`),
+        up: (data.currentWork?.upNext || []).map((i) => `${i.source}:${pickText(i.title, config.lang)}`),
         sys: (data.systems || []).map((s) => `${s.id}:${s.status}:${s.progress}`),
       });
     } catch {
@@ -206,32 +208,43 @@
     return { done, total };
   }
 
-  function getPublicKanbanItems(data) {
+  function getLiveTaskItems(data) {
     const cw = data.currentWork || {};
     const inProg = Array.isArray(cw.inProgress) ? cw.inProgress : [];
     const upNext = Array.isArray(cw.upNext) ? cw.upNext : [];
-    return [...inProg, ...upNext].filter((item) => item && item.source === "kanban");
+    return [...inProg, ...upNext].filter(
+      (item) => item && (item.source === "codex" || item.source === "kanban")
+    );
   }
 
   function getActiveFocus(data) {
     const focus = data.streamFocus || {};
     if (focus.active && pickCleanText(focus.title, config.lang)) {
+      const hasNumericProgress =
+        focus.progress !== null &&
+        focus.progress !== undefined &&
+        focus.progress !== "" &&
+        Number.isFinite(Number(focus.progress));
       return {
         isLiveFocus: true,
+        resolvedFrom: focus.resolvedFrom || focus.source || "manual",
+        activeCount: Number(focus.activeCount) || 0,
         label: pickCleanText(focus.label, config.lang) || t.liveLabel,
         title: pickCleanText(focus.title, config.lang),
         note: pickCleanText(focus.note, config.lang),
-        progress: Number.isFinite(Number(focus.progress)) ? clampPct(focus.progress) : null,
+        progress: hasNumericProgress ? clampPct(focus.progress) : null,
       };
     }
 
-    const kanban = getPublicKanbanItems(data)[0];
-    if (kanban) {
+    const liveTask = getLiveTaskItems(data)[0];
+    if (liveTask) {
       return {
         isLiveFocus: false,
+        resolvedFrom: liveTask.source || "kanban",
+        activeCount: 1,
         label: t.nowLabel,
-        title: pickCleanText(kanban.title, config.lang),
-        note: pickCleanText(kanban.tag, config.lang),
+        title: pickCleanText(liveTask.title, config.lang),
+        note: pickCleanText(liveTask.tag, config.lang),
         progress: null,
       };
     }
@@ -240,6 +253,8 @@
     if (topWip) {
       return {
         isLiveFocus: false,
+        resolvedFrom: "system",
+        activeCount: 0,
         label: t.nowLabel,
         title: getShortSystemName(topWip, config.lang),
         note: pickCleanText(topWip.summary, config.lang),
@@ -249,6 +264,8 @@
 
     return {
       isLiveFocus: false,
+      resolvedFrom: "fallback",
+      activeCount: 0,
       label: t.nowLabel,
       title: data.project?.name || "Project Zarya",
       note: "",
@@ -256,15 +273,15 @@
     };
   }
 
-  function getActiveRows(data, maxCount) {
+  function getActiveRows(data, maxCount = Infinity) {
     const rows = [];
-    const kanban = getPublicKanbanItems(data);
-    for (const item of kanban) {
+    const liveTasks = getLiveTaskItems(data);
+    for (const item of liveTasks) {
       if (rows.length >= maxCount) break;
       rows.push({
         label: pickCleanText(item.title, config.lang),
         pct: null,
-        isKanban: true,
+        isTask: true,
       });
     }
     const wipSystems = getInProgressSystems(data);
@@ -273,10 +290,10 @@
       rows.push({
         label: getShortSystemName(sys, config.lang),
         pct: clampPct(sys.progress),
-        isKanban: false,
+        isTask: false,
       });
     }
-    return rows.slice(0, maxCount);
+    return Number.isFinite(maxCount) ? rows.slice(0, maxCount) : rows;
   }
 
   function renderHeaderBlock(data) {
@@ -317,6 +334,20 @@
   function renderFocusCard(focus) {
     const hasProgress = focus.progress !== null && focus.progress > 0;
     const hasNote = Boolean(focus.note);
+    const chipHtml = hasProgress
+      ? `<span class="obs-focus-progress-chip">
+           <span class="obs-focus-progress-key">${escapeHtml(t.taskLabel)}</span>
+           <span class="obs-focus-progress-val">${focus.progress}%</span>
+         </span>`
+      : focus.activeCount > 1
+        ? `<span class="obs-focus-progress-chip">
+             <span class="obs-focus-progress-val">${escapeHtml(t.tasksCount(focus.activeCount))}</span>
+           </span>`
+        : focus.resolvedFrom === "codex"
+          ? `<span class="obs-focus-progress-chip">
+               <span class="obs-focus-progress-val">${escapeHtml(t.wipTag)}</span>
+             </span>`
+          : "";
 
     return `
       <section class="obs-focus-card">
@@ -325,11 +356,7 @@
             <span class="obs-live-dot" aria-hidden="true"></span>
             ${escapeHtml(focus.label)}
           </span>
-          ${hasProgress ? `
-            <span class="obs-focus-progress-chip">
-              <span class="obs-focus-progress-key">${escapeHtml(t.taskLabel)}</span>
-              <span class="obs-focus-progress-val">${focus.progress}%</span>
-            </span>` : ""}
+          ${chipHtml}
         </div>
         <p class="obs-focus-title">${escapeHtml(focus.title)}</p>
         ${hasNote ? `<p class="obs-focus-note">${escapeHtml(focus.note)}</p>` : ""}
@@ -389,21 +416,26 @@
      ------------------------------------------------------------------------ */
   function renderCard(data) {
     const focus = getActiveFocus(data);
-    const activeRows = getActiveRows(data, 4);
+    const activeRows = getActiveRows(data);
     const doneSystems = getDoneSystems(data);
-    const wipTotal = getInProgressSystems(data).length || activeRows.length;
+    const wipTotal = activeRows.length;
 
     const slides = [];
 
-    // Slide 0: В работе (with horizontal mini progress bars)
-    slides.push({
-      group: "wip",
-      page: 1,
-      pageCount: 1,
-      html: `<ul class="obs-wip-list">${activeRows.map(renderWipRow).join("")}</ul>`,
-    });
+    // Slides 0..M: В работе (live tasks first, then WIP systems with progress bars, 4 per page)
+    const wipPerPage = 4;
+    const wipPages = Math.max(1, Math.ceil(activeRows.length / wipPerPage));
+    for (let p = 0; p < wipPages; p += 1) {
+      const slice = activeRows.slice(p * wipPerPage, p * wipPerPage + wipPerPage);
+      slides.push({
+        group: "wip",
+        page: p + 1,
+        pageCount: wipPages,
+        html: `<ul class="obs-wip-list">${slice.map(renderWipRow).join("")}</ul>`,
+      });
+    }
 
-    // Slides 1..N: Готово (emerald checkmark rows, 4 per page)
+    // Slides M..N: Готово (emerald checkmark rows, 4 per page)
     const donePerPage = 4;
     const donePages = Math.max(1, Math.ceil(doneSystems.length / donePerPage));
     for (let p = 0; p < donePages; p += 1) {
@@ -469,15 +501,22 @@
     root.querySelectorAll("[data-tab-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const group = btn.dataset.tabGroup;
+        const currentIdx = state.slideIndex % slides.length;
+        const current = slides[currentIdx];
         if (group === "wip") {
-          setActiveCardSlide(0, slides);
+          let nextIdx = 0;
+          if (current && current.group === "wip" && wipPages > 1) {
+            const candidate = currentIdx + 1;
+            nextIdx = candidate < wipPages ? candidate : 0;
+          }
+          setActiveCardSlide(nextIdx, slides);
           restartCardRotation(slides);
         } else {
-          const current = slides[state.slideIndex % slides.length];
-          let nextIdx = slides.findIndex((s) => s.group === "done");
+          const firstDone = slides.findIndex((s) => s.group === "done");
+          let nextIdx = firstDone;
           if (current && current.group === "done" && donePages > 1) {
-            const nextDone = (state.slideIndex % slides.length) + 1;
-            nextIdx = nextDone < slides.length ? nextDone : slides.findIndex((s) => s.group === "done");
+            const nextDone = currentIdx + 1;
+            nextIdx = nextDone < slides.length ? nextDone : firstDone;
           }
           if (nextIdx >= 0) {
             setActiveCardSlide(nextIdx, slides);
@@ -492,7 +531,7 @@
 
   function renderDeckPager(slides, activeIdx) {
     const meta = slides[activeIdx];
-    const pageText = meta && meta.group === "done" && meta.pageCount > 1
+    const pageText = meta && meta.pageCount > 1
       ? `<span class="obs-page-label">${meta.page}/${meta.pageCount}</span>`
       : "";
     const dots = slides.map((s, idx) => `

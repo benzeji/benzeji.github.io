@@ -48,6 +48,7 @@
         content: "Контент",
       },
       sources: {
+        codex: "В работе",
         kanban: "Задачи",
         sprint: "Спринт",
         manual: "Фокус",
@@ -150,6 +151,7 @@
         content: "Content",
       },
       sources: {
+        codex: "Active",
         kanban: "Tasks",
         sprint: "Sprint",
         manual: "Focus",
@@ -512,7 +514,13 @@
     const focusSlot = document.getElementById("stream-focus-slot");
     if (focusSlot) {
       if (focus && focus.active && tText(focus.title)) {
-        const focusPct = clampPercent(focus.progress);
+        const hasProgress =
+          focus.progress !== null &&
+          focus.progress !== undefined &&
+          focus.progress !== "" &&
+          Number.isFinite(Number(focus.progress)) &&
+          clampPercent(focus.progress) > 0;
+        const focusPct = hasProgress ? clampPercent(focus.progress) : 0;
         const focusLabel = tText(focus.label) || ui("current.defaultFocusLabel");
         const focusNote = tText(focus.note);
         const focusTime = focus.updatedAt ? formatDateTime(focus.updatedAt) : "";
@@ -532,6 +540,7 @@
                 <h3 class="stream-focus-title">${escapeHtml(tText(focus.title))}</h3>
                 ${focusNote ? `<p class="stream-focus-note">${escapeHtml(focusNote)}</p>` : ""}
               </div>
+              ${hasProgress ? `
               <div class="stream-focus-progress-box">
                 <div class="stream-focus-progress-head">
                   <span>${escapeHtml(ui("current.focusProgress"))}</span>
@@ -540,7 +549,7 @@
                 <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${focusPct}">
                   <span class="progress-fill" style="width: ${focusPct}%"></span>
                 </div>
-              </div>
+              </div>` : ""}
             </div>
           </article>
         `;
