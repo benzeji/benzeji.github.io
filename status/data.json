@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T15:23:51.239Z",
+  "generatedAt": "2026-12-30T01:59:53.974Z",
   "project": {
     "name": "Project Zarya",
     "studio": "Benzeji Games",
@@ -13,9 +13,9 @@
       "ru": "Вертикальный срез",
       "en": "Vertical Slice"
     },
-    "overallProgress": 90,
+    "overallProgress": 93,
     "lastCommitDate": "2026-12-22T00:29:08.000Z",
-    "lastActivityDate": "2026-12-29T15:23:41.777Z"
+    "lastActivityDate": "2026-12-30T01:58:18.105Z"
   },
   "streamFocus": {
     "active": true,
@@ -27,15 +27,15 @@
       "en": "Live on Stream"
     },
     "title": {
-      "ru": "Динамическое глобальное освещение",
-      "en": "Real-time global illumination"
+      "ru": "Оружие ближнего боя и выносливость",
+      "en": "Melee weapons & stamina"
     },
     "note": {
-      "ru": "Проверяю освещение в игре и снимаю контрольные кадры",
-      "en": "Verifying real-time GI in Play Mode and capturing shots"
+      "ru": "Проработка ближнего боя, попаданий по телу, шкалы выносливости и задела под навыки",
+      "en": "Building melee weapons, physical hits, stamina HUD and skill modifier hooks"
     },
-    "progress": 70,
-    "updatedAt": "2026-12-29T15:19:45.057Z"
+    "progress": 10,
+    "updatedAt": "2026-12-30T01:55:34.394Z"
   },
   "metrics": {
     "vehicles": 12,
@@ -62,55 +62,42 @@
           "en": "UI"
         },
         "priority": "high"
-      },
-      {
-        "id": "codex-01a2be33-437",
-        "title": {
-          "ru": "Найди сессию в Antigravity я просил там траву сделать…",
-          "en": "Найди сессию в Antigravity я просил там траву сделать…"
-        },
-        "source": "codex",
-        "tag": {
-          "ru": "Задача",
-          "en": "Task"
-        },
-        "priority": "high"
       }
     ],
     "upNext": [],
     "recentlyDone": [
       {
-        "id": "codex-done-01a2c1f8-b28",
-        "title": {
-          "ru": "Поведение, навигация и физика врагов",
-          "en": "Enemy AI, routing & impact physics"
-        },
-        "source": "codex",
-        "completedAt": "2026-12-29"
-      },
-      {
-        "id": "codex-done-01a2beb4-7b6",
-        "title": {
-          "ru": "По чертежам из референсов VAZ-2101, добавь реальные…",
-          "en": "По чертежам из референсов VAZ-2101, добавь реальные…"
-        },
-        "source": "codex",
-        "completedAt": "2026-12-29"
-      },
-      {
-        "id": "codex-done-01a2bf17-9ae",
+        "id": "codex-done-01a2c2bd-077",
         "title": {
           "ru": "Оформление и детализация игрового мира",
           "en": "Game world art & detailing"
         },
         "source": "codex",
-        "completedAt": "2026-12-29"
+        "completedAt": "2026-12-30"
       },
       {
-        "id": "codex-done-01a2beae-696",
+        "id": "codex-done-01a2be33-437",
         "title": {
-          "ru": "Улучши VFX огня у машины когда горит с эффектом жара и…",
-          "en": "Улучши VFX огня у машины когда горит с эффектом жара и…"
+          "ru": "Найди сессию в Antigravity я просил там траву сделать…",
+          "en": "Найди сессию в Antigravity я просил там траву сделать…"
+        },
+        "source": "codex",
+        "completedAt": "2026-12-30"
+      },
+      {
+        "id": "codex-done-01a2c396-178",
+        "title": {
+          "ru": "Боевая система, стрельба и ближний бой",
+          "en": "Gunplay & close combat polish"
+        },
+        "source": "codex",
+        "completedAt": "2026-12-30"
+      },
+      {
+        "id": "codex-done-01a2c379-478",
+        "title": {
+          "ru": "Исправь чтобы из машин ноги и голова не торчали со…",
+          "en": "Исправь чтобы из машин ноги и голова не торчали со…"
         },
         "source": "codex",
         "completedAt": "2026-12-29"
@@ -159,23 +146,23 @@
           "ru": "Игровой мир",
           "en": "Game World"
         },
-        "updatedAt": "2026-12-29T15:19:07.232Z"
+        "updatedAt": "2026-12-30T01:42:41.949Z"
       },
       {
-        "id": "controls",
+        "id": "ui",
         "label": {
-          "ru": "Камера и управление",
-          "en": "Camera & Controls"
+          "ru": "Интерфейс",
+          "en": "Interface"
         },
-        "updatedAt": "2026-12-29T15:19:06.685Z"
+        "updatedAt": "2026-12-30T01:42:40.629Z"
       },
       {
-        "id": "inventory",
+        "id": "audio",
         "label": {
-          "ru": "Инвентарь и предметы",
-          "en": "Inventory & Items"
+          "ru": "Звук и атмосфера",
+          "en": "Audio & Atmosphere"
         },
-        "updatedAt": "2026-12-29T14:53:24.296Z"
+        "updatedAt": "2026-12-30T00:34:56.823Z"
       },
       {
         "id": "player",
@@ -183,15 +170,15 @@
           "ru": "Персонаж и выживание",
           "en": "Player & Survival"
         },
-        "updatedAt": "2026-12-29T14:39:26.688Z"
+        "updatedAt": "2026-12-30T00:34:55.601Z"
       },
       {
-        "id": "vehicles",
+        "id": "controls",
         "label": {
-          "ru": "Транспорт",
-          "en": "Vehicles"
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
         },
-        "updatedAt": "2026-12-29T14:21:34.380Z"
+        "updatedAt": "2026-12-30T00:22:21.765Z"
       }
     ]
   },
@@ -258,7 +245,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "survival",
@@ -288,7 +275,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "inventory",
@@ -318,7 +305,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "electricity",
@@ -348,7 +335,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-11-24"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "combat",
@@ -378,7 +365,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "audio-fx",
@@ -408,13 +395,13 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "vehicles",
       "category": "gameplay",
       "status": "in_progress",
-      "progress": 94,
+      "progress": 95,
       "title": {
         "ru": "Транспорт и вождение",
         "en": "Vehicles & Driving"
@@ -486,13 +473,13 @@
           "en": "Refining enemy perception and crowd combat balance"
         }
       ],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "world",
       "category": "world",
       "status": "in_progress",
-      "progress": 57,
+      "progress": 65,
       "title": {
         "ru": "Игровой мир и окружение",
         "en": "Game World & Environment"
@@ -521,13 +508,13 @@
           "en": "Expanding the playable map and adding new points of interest"
         }
       ],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "ui-settings",
       "category": "core",
       "status": "in_progress",
-      "progress": 63,
+      "progress": 88,
       "title": {
         "ru": "Интерфейс и настройки",
         "en": "UI & Settings"
@@ -552,13 +539,13 @@
           "en": "Graphics settings, controls & keybinding customization menus"
         }
       ],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     }
   ],
   "releases": [
     {
       "version": "0.0.71",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "status": "in_progress",
       "title": {
         "ru": "Наезд на врагов, следы крови на кузове и доводка камеры",
@@ -576,6 +563,52 @@
         {
           "ru": "Полировка камеры вождения и физической реакции заражённых при ударе",
           "en": "Driving camera polish and ragdoll death response on vehicle hits"
+        }
+      ]
+    },
+    {
+      "version": "",
+      "date": "2026-12-29",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Интерфейс, HUD и настройки · Инвентарь, слоты и предметы",
+        "en": "UI, HUD & Settings · Inventory, Slots & Items"
+      },
+      "areas": [
+        {
+          "ru": "Транспорт",
+          "en": "Vehicles"
+        },
+        {
+          "ru": "Боевая система",
+          "en": "Combat"
+        },
+        {
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
+        },
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        }
+      ],
+      "highlights": [
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
+          "en": "Save persistence, scene loading & core stability improvements"
         }
       ]
     },
@@ -620,8 +653,8 @@
           "en": "Playable scene layout, environment detailing & surface materials"
         },
         {
-          "ru": "Физика подвески и шин, посадка/высадка и поведение машины на дороге",
-          "en": "Suspension & tire physics, cabin entry/exit & road handling"
+          "ru": "Деформация кузова, отлетающие детали, дым и выхлоп двигателя",
+          "en": "Body deformation, detached parts, engine smoke & exhaust"
         }
       ]
     },
