@@ -11,15 +11,19 @@
     ru: {
       pageTitle: "Project Zarya — Статус разработки | Benzeji Games",
       skipToContent: "Перейти к содержимому",
-      nav: { current: "Сейчас", systems: "Системы", timeline: "Хронология" },
+      nav: { systems: "Системы", timeline: "Хронология" },
       header: { localLive: "Local Live" },
       hero: {
-        eyebrow: "ЖИВОЙ ТРЕКЕР РАЗРАБОТКИ",
+        eyebrow: "ТРЕКЕР РАЗРАБОТКИ",
         description:
           "Публичный статус разработки Project Zarya: какие базовые системы уже работают в билде и над чем идёт работа прямо сейчас.",
         stageLabel: "ТЕКУЩИЙ ЭТАП",
         activeSprint: "Активный этап",
-        steamWishlist: "Страница в Steam",
+        steamWishlist: "В список желаемого Steam",
+        youtubeCta: "Видео на YouTube",
+        newsCta: "Новости",
+        discordCta: "Наш Discord",
+        viewSystems: "К системам игры",
         overallLabel: "Готовность базовых систем",
         loading: "Загрузка данных…",
         updatedPrefix: "Обновлено",
@@ -46,25 +50,6 @@
         gameplay: "Геймплей",
         world: "Мир",
         content: "Контент",
-      },
-      sources: {
-        codex: "В работе",
-        kanban: "Задачи",
-        sprint: "Спринт",
-        manual: "Фокус",
-      },
-      current: {
-        eyebrow: "АКТИВНЫЙ СПРИНТ",
-        title: "Что делается сейчас",
-        inProgress: "В работе сейчас",
-        upNext: "Ближайшие задачи",
-        recentlyDone: "Недавно завершено",
-        activeAreas: "Области активной работы:",
-        emptyInProgress: "Активных задач в работе пока нет.",
-        emptyUpNext: "Открытых публичных задач пока нет.",
-        emptyDone: "Пока нет недавно завершённых задач.",
-        focusProgress: "Готовность фокуса",
-        defaultFocusLabel: "Сейчас на стриме",
       },
       systems: {
         eyebrow: "БАЗОВЫЕ СИСТЕМЫ БИЛДА",
@@ -114,15 +99,19 @@
     en: {
       pageTitle: "Project Zarya — Development Status | Benzeji Games",
       skipToContent: "Skip to content",
-      nav: { current: "Current", systems: "Systems", timeline: "Timeline" },
+      nav: { systems: "Systems", timeline: "Timeline" },
       header: { localLive: "Local Live" },
       hero: {
-        eyebrow: "LIVE DEVELOPMENT TRACKER",
+        eyebrow: "DEVELOPMENT TRACKER",
         description:
           "Public development status for Project Zarya: which core systems are already working in the build and what is actively being refined right now.",
         stageLabel: "CURRENT STAGE",
         activeSprint: "Active Stage",
-        steamWishlist: "Steam Page",
+        steamWishlist: "Wishlist on Steam",
+        youtubeCta: "Watch on YouTube",
+        newsCta: "Devlog News",
+        discordCta: "Join Our Discord",
+        viewSystems: "View game systems",
         overallLabel: "Core Systems Progress",
         loading: "Loading status…",
         updatedPrefix: "Updated",
@@ -149,25 +138,6 @@
         gameplay: "Gameplay",
         world: "World",
         content: "Content",
-      },
-      sources: {
-        codex: "Active",
-        kanban: "Tasks",
-        sprint: "Sprint",
-        manual: "Focus",
-      },
-      current: {
-        eyebrow: "ACTIVE SPRINT",
-        title: "What's Being Built Now",
-        inProgress: "In Progress",
-        upNext: "Up Next",
-        recentlyDone: "Recently Done",
-        activeAreas: "Active work areas:",
-        emptyInProgress: "No active in-progress tasks right now.",
-        emptyUpNext: "No public queued tasks right now.",
-        emptyDone: "No recently completed tasks yet.",
-        focusProgress: "Focus progress",
-        defaultFocusLabel: "Live on Stream",
       },
       systems: {
         eyebrow: "CORE BUILD SYSTEMS",
@@ -501,155 +471,6 @@
       .join("");
   }
 
-  function renderCurrentWork(data) {
-    const cw = data.currentWork || {};
-    const focus = data.streamFocus || null;
-
-    const sprintTitleEl = document.getElementById("sprint-title-display");
-    if (sprintTitleEl) {
-      sprintTitleEl.textContent = stripVersionTokens(tText(cw.sprintTitle));
-      sprintTitleEl.hidden = !sprintTitleEl.textContent;
-    }
-
-    const focusSlot = document.getElementById("stream-focus-slot");
-    if (focusSlot) {
-      if (focus && focus.active && tText(focus.title)) {
-        const hasProgress =
-          focus.progress !== null &&
-          focus.progress !== undefined &&
-          focus.progress !== "" &&
-          Number.isFinite(Number(focus.progress)) &&
-          clampPercent(focus.progress) > 0;
-        const focusPct = hasProgress ? clampPercent(focus.progress) : 0;
-        const focusLabel = tText(focus.label) || ui("current.defaultFocusLabel");
-        const focusNote = tText(focus.note);
-        const focusTime = focus.updatedAt ? formatDateTime(focus.updatedAt) : "";
-
-        focusSlot.hidden = false;
-        focusSlot.innerHTML = `
-          <article class="stream-focus-card">
-            <div class="stream-focus-top">
-              <span class="stream-live-pill">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span>${escapeHtml(focusLabel)}</span>
-              </span>
-              ${focusTime ? `<span class="stream-focus-updated">${escapeHtml(focusTime)}</span>` : ""}
-            </div>
-            <div class="stream-focus-body">
-              <div>
-                <h3 class="stream-focus-title">${escapeHtml(tText(focus.title))}</h3>
-                ${focusNote ? `<p class="stream-focus-note">${escapeHtml(focusNote)}</p>` : ""}
-              </div>
-              ${hasProgress ? `
-              <div class="stream-focus-progress-box">
-                <div class="stream-focus-progress-head">
-                  <span>${escapeHtml(ui("current.focusProgress"))}</span>
-                  <strong>${focusPct}%</strong>
-                </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${focusPct}">
-                  <span class="progress-fill" style="width: ${focusPct}%"></span>
-                </div>
-              </div>` : ""}
-            </div>
-          </article>
-        `;
-      } else {
-        focusSlot.hidden = true;
-        focusSlot.innerHTML = "";
-      }
-    }
-
-    const inProgress = Array.isArray(cw.inProgress) ? cw.inProgress : [];
-    const upNext = Array.isArray(cw.upNext) ? cw.upNext : [];
-    const recentlyDone = Array.isArray(cw.recentlyDone) ? cw.recentlyDone : [];
-
-    const ipCount = document.getElementById("in-progress-count");
-    const unCount = document.getElementById("up-next-count");
-    const rdCount = document.getElementById("recently-done-count");
-    if (ipCount) ipCount.textContent = String(inProgress.length);
-    if (unCount) unCount.textContent = String(upNext.length);
-    if (rdCount) rdCount.textContent = String(recentlyDone.length);
-
-    const sprintGrid = document.getElementById("sprint-grid");
-    const upNextCol = document.getElementById("up-next-column");
-    const hasUpNext = upNext.length > 0;
-    if (upNextCol) upNextCol.hidden = !hasUpNext;
-    if (sprintGrid) sprintGrid.classList.toggle("is-two-col", !hasUpNext);
-
-    renderTaskList("in-progress-list", inProgress, "wip", ui("current.emptyInProgress"));
-    if (hasUpNext) {
-      renderTaskList("up-next-list", upNext, "next", ui("current.emptyUpNext"));
-    }
-    renderTaskList("recently-done-list", recentlyDone, "done", ui("current.emptyDone"));
-
-    const areas = Array.isArray(cw.activeAreas) ? cw.activeAreas : [];
-    const areasWrap = document.getElementById("active-areas-wrap");
-    const areasList = document.getElementById("active-areas-list");
-    if (areasWrap && areasList) {
-      if (areas.length) {
-        areasWrap.hidden = false;
-        areasList.innerHTML = areas
-          .map((area) => {
-            const label = tText(area.label);
-            if (!label) return "";
-            return `<span class="area-chip"><span>${escapeHtml(label)}</span></span>`;
-          })
-          .filter(Boolean)
-          .join("");
-      } else {
-        areasWrap.hidden = true;
-        areasList.innerHTML = "";
-      }
-    }
-  }
-
-  function renderTaskList(elementId, items, mode, emptyText) {
-    const list = document.getElementById(elementId);
-    if (!list) return;
-
-    if (!items.length) {
-      list.innerHTML = `<li class="task-empty">${escapeHtml(emptyText)}</li>`;
-      return;
-    }
-
-    list.innerHTML = items
-      .map((item) => {
-        const title = tText(item.title);
-        const tag = tText(item.tag);
-        const sourceKey = item.source ? `sources.${item.source}` : "";
-        const sourceLabel = item.source && getByPath(UI_STRINGS[state.lang], sourceKey) ? ui(sourceKey) : "";
-        const priority = ["high", "medium", "low"].includes(item.priority) ? item.priority : "medium";
-        const completed = item.completedAt ? formatDateOnly(item.completedAt) : "";
-
-        const bulletHtml =
-          mode === "done"
-            ? `<span class="task-bullet task-bullet-done" aria-hidden="true">✓</span>`
-            : `<span class="priority-dot priority-${priority}" aria-hidden="true"></span>`;
-
-        const metaChips = [];
-        if (tag) {
-          metaChips.push(`<span class="chip ${mode === "wip" ? "chip-accent" : ""}">${escapeHtml(tag)}</span>`);
-        }
-        if (sourceLabel) {
-          metaChips.push(`<span class="chip">${escapeHtml(sourceLabel)}</span>`);
-        }
-        if (completed) {
-          metaChips.push(`<span class="chip-date">${escapeHtml(completed)}</span>`);
-        }
-
-        return `
-          <li class="task-item">
-            <div class="task-item-top">
-              ${bulletHtml}
-              <span class="task-title">${escapeHtml(title)}</span>
-            </div>
-            ${metaChips.length ? `<div class="task-meta">${metaChips.join("")}</div>` : ""}
-          </li>
-        `;
-      })
-      .join("");
-  }
-
   function renderSystems(data) {
     const systems = getPublicSystems(data);
     if (!["all", "done", "in_progress"].includes(state.filter)) {
@@ -874,7 +695,6 @@
     applyStaticUiStrings();
     if (state.data) {
       renderHero(state.data);
-      renderCurrentWork(state.data);
       renderSystems(state.data);
       renderTimeline(state.data);
     }

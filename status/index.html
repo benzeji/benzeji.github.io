@@ -18,7 +18,7 @@
     <title>Project Zarya — Статус разработки | Benzeji Games</title>
     <meta
       name="description"
-      content="Текущий статус разработки Project Zarya: реализованные системы, активный спринт и хронология разработки."
+      content="Текущий статус разработки Project Zarya: реализованные системы и хронология разработки."
     >
     <meta name="theme-color" content="#090b10">
     <link
@@ -32,8 +32,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     >
-    <link rel="stylesheet" href="./status.css?v=tl7">
-    <script src="./status.js?v=tl7" defer></script>
+    <link rel="stylesheet" href="./status.css?v=tl11">
+    <script src="./status.js?v=tl11" defer></script>
   </head>
   <body data-locale="ru">
     <a class="skip-link" href="#main-content" data-ui="skipToContent">Перейти к содержимому</a>
@@ -48,7 +48,6 @@
 
         <nav class="header-actions" aria-label="Навигация страницы">
           <ul class="nav-links">
-            <li><a href="#current" data-ui="nav.current">Сейчас</a></li>
             <li><a href="#systems" data-ui="nav.systems">Системы</a></li>
             <li><a href="#timeline" data-ui="nav.timeline">Хронология</a></li>
           </ul>
@@ -82,73 +81,119 @@
       </div>
 
       <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-backdrop" aria-hidden="true"></div>
         <div class="hero-grid-bg" aria-hidden="true"></div>
         <div class="container hero-inner">
-          <div class="hero-top-row">
-            <p class="eyebrow hero-eyebrow" data-ui="hero.eyebrow">ЖИВОЙ ТРЕКЕР РАЗРАБОТКИ</p>
-          </div>
+          <div class="hero-showcase">
+            <p class="eyebrow hero-eyebrow" data-ui="hero.eyebrow">ТРЕКЕР РАЗРАБОТКИ</p>
+            <h1 id="hero-heading" class="hero-title">
+              PROJECT <span>ZARYA</span>
+            </h1>
+            <p class="hero-description" data-ui="hero.description">
+              Публичный статус разработки Project Zarya: какие базовые системы уже работают в билде и над чем идёт работа прямо сейчас.
+            </p>
 
-          <div class="hero-main-grid">
-            <div class="hero-title-block">
-              <h1 id="hero-heading" class="hero-title">
-                PROJECT<br><span>ZARYA</span>
-              </h1>
-              <p class="hero-description" data-ui="hero.description">
-                Публичный статус разработки Project Zarya: какие базовые системы уже работают в билде и над чем идёт работа прямо сейчас.
-              </p>
-            </div>
+            <div class="hero-cta-cluster">
+              <a
+                class="hero-cta-steam"
+                href="https://store.steampowered.com/app/3921280/Project_Zarya/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="hero-cta-icon-steam" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M12 1a11 11 0 0 0-11 10.7l5.9 2.4a3.1 3.1 0 0 1 1.8-.5l2.6-3.8v-.1a4.1 4.1 0 1 1 4.1 4.1h-.1l-3.7 2.7a3.2 3.2 0 0 1-6.3-.6L1.1 14.2A11 11 0 1 0 12 1ZM8.5 18.1l-1.4-.6a2.3 2.3 0 1 0 1-3.1l1.5.6a1.7 1.7 0 1 1-1.1 3.1Zm6.9-5.7a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4Zm0-.7a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"></path>
+                </svg>
+                <span data-ui="hero.steamWishlist">В список желаемого Steam</span>
+              </a>
 
-            <aside class="stage-card" aria-label="Текущий этап разработки">
-              <div class="stage-card-head">
-                <span class="stage-card-label" data-ui="hero.stageLabel">ТЕКУЩИЙ ЭТАП</span>
-                <span id="hero-sprint-badge" class="sprint-tag" data-ui="hero.activeSprint">Активный этап</span>
-              </div>
-              <time id="hero-stage-date" class="stage-date">—</time>
-              <p id="hero-stage-name" class="stage-name">—</p>
-              <div class="stage-card-actions">
+              <div class="hero-cta-secondary">
                 <a
-                  class="btn btn-outline btn-sm"
-                  href="https://store.steampowered.com/app/3921280/Project_Zarya/"
+                  class="hero-cta-sub"
+                  href="https://www.youtube.com/@BenzejiGames"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span data-ui="hero.steamWishlist">Страница в Steam</span>
-                  <span aria-hidden="true">↗</span>
+                  <svg class="hero-cta-sub-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M8 5.2v13.6L19 12 8 5.2Z"></path>
+                  </svg>
+                  <span data-ui="hero.youtubeCta">Видео на YouTube</span>
+                </a>
+
+                <a
+                  class="hero-cta-sub"
+                  href="/news/"
+                  data-site-path="/news/"
+                >
+                  <svg class="hero-cta-sub-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 7l8 6 8-6"></path>
+                  </svg>
+                  <span data-ui="hero.newsCta">Новости</span>
+                </a>
+
+                <a
+                  class="hero-cta-sub hero-cta-sub-discord"
+                  href="https://discord.gg/ThkzJvhSUg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="hero-cta-sub-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M20.3 4.5A17 17 0 0 0 16.1 3l-.5 1.1a15.8 15.8 0 0 0-7.2 0L7.9 3a17 17 0 0 0-4.2 1.5C1 8.5.3 12.4.7 16.2A17.2 17.2 0 0 0 5.8 19l1.1-1.8a10.8 10.8 0 0 1-1.7-.8l.4-.3a12.4 12.4 0 0 0 12.8 0l.4.3a10.8 10.8 0 0 1-1.7.8l1.1 1.8a17.2 17.2 0 0 0 5.1-2.8c.5-4.4-.8-8.2-3-11.7ZM8.1 13.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2c1 0 1.8.9 1.8 2s-.8 2-1.8 2Zm7.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"></path>
+                  </svg>
+                  <span data-ui="hero.discordCta">Наш Discord</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-dashboard-grid">
+            <div class="overall-progress-card">
+              <div class="overall-progress-head">
+                <div>
+                  <span class="overall-label" data-ui="hero.overallLabel">Готовность базовых систем</span>
+                  <p id="hero-systems-breakdown" class="overall-sub">—</p>
+                </div>
+                <div class="overall-percent-wrap">
+                  <strong id="hero-progress-pct" class="overall-percent">0%</strong>
+                </div>
+              </div>
+
+              <div
+                id="hero-progress-bar"
+                class="progress-track progress-track-lg"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                aria-label="Готовность базовых систем Project Zarya"
+              >
+                <span id="hero-progress-fill" class="progress-fill" style="width: 0%"></span>
+              </div>
+
+              <div class="overall-progress-foot">
+                <span id="hero-progress-meta" class="overall-meta">—</span>
+                <span class="overall-legend">
+                  <span class="legend-item"><i class="dot dot-done"></i><span data-ui="status.done">Сделано</span></span>
+                  <span class="legend-item"><i class="dot dot-wip"></i><span data-ui="status.in_progress">В работе</span></span>
+                </span>
+              </div>
+            </div>
+
+            <aside class="stage-card" aria-label="Текущий этап разработки">
+              <div>
+                <div class="stage-card-head">
+                  <span class="stage-card-label" data-ui="hero.stageLabel">ТЕКУЩИЙ ЭТАП</span>
+                  <span id="hero-sprint-badge" class="sprint-tag" data-ui="hero.activeSprint">Активный этап</span>
+                </div>
+                <time id="hero-stage-date" class="stage-date">—</time>
+                <p id="hero-stage-name" class="stage-name">—</p>
+              </div>
+              <div class="stage-card-actions">
+                <a class="stage-jump-link" href="#systems">
+                  <span data-ui="hero.viewSystems">К системам игры</span>
+                  <span class="stage-jump-arrow" aria-hidden="true">↓</span>
                 </a>
               </div>
             </aside>
-          </div>
-
-          <div class="overall-progress-card">
-            <div class="overall-progress-head">
-              <div>
-                <span class="overall-label" data-ui="hero.overallLabel">Готовность базовых систем</span>
-                <p id="hero-systems-breakdown" class="overall-sub">—</p>
-              </div>
-              <div class="overall-percent-wrap">
-                <strong id="hero-progress-pct" class="overall-percent">0%</strong>
-              </div>
-            </div>
-
-            <div
-              id="hero-progress-bar"
-              class="progress-track progress-track-lg"
-              role="progressbar"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="0"
-              aria-label="Готовность базовых систем Project Zarya"
-            >
-              <span id="hero-progress-fill" class="progress-fill" style="width: 0%"></span>
-            </div>
-
-            <div class="overall-progress-foot">
-              <span id="hero-progress-meta" class="overall-meta">—</span>
-              <span class="overall-legend">
-                <span class="legend-item"><i class="dot dot-done"></i><span data-ui="status.done">Сделано</span></span>
-                <span class="legend-item"><i class="dot dot-wip"></i><span data-ui="status.in_progress">В работе</span></span>
-              </span>
-            </div>
           </div>
 
           <div id="telemetry-grid" class="telemetry-grid" aria-label="Метрики проекта">
@@ -156,60 +201,6 @@
             <article class="stat-card is-skeleton"><span class="stat-label">—</span><strong class="stat-value">0</strong></article>
             <article class="stat-card is-skeleton"><span class="stat-label">—</span><strong class="stat-value">0</strong></article>
             <article class="stat-card is-skeleton"><span class="stat-label">—</span><strong class="stat-value">0</strong></article>
-          </div>
-        </div>
-      </section>
-
-      <section id="current" class="section section-surface-1" aria-labelledby="current-heading">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow" data-ui="current.eyebrow">АКТИВНЫЙ СПРИНТ</p>
-              <h2 id="current-heading" class="section-title" data-ui="current.title">Что делается сейчас</h2>
-              <p id="sprint-title-display" class="section-subtitle">—</p>
-            </div>
-          </div>
-
-          <div id="stream-focus-slot" class="stream-focus-slot" hidden></div>
-
-          <div id="sprint-grid" class="sprint-grid">
-            <article class="sprint-column sprint-column-wip">
-              <header class="sprint-col-head">
-                <div class="sprint-col-title-wrap">
-                  <span class="col-indicator col-indicator-wip" aria-hidden="true"></span>
-                  <h3 data-ui="current.inProgress">В работе сейчас</h3>
-                </div>
-                <span id="in-progress-count" class="count-pill count-pill-wip">0</span>
-              </header>
-              <ul id="in-progress-list" class="task-list"></ul>
-            </article>
-
-            <article id="up-next-column" class="sprint-column sprint-column-next">
-              <header class="sprint-col-head">
-                <div class="sprint-col-title-wrap">
-                  <span class="col-indicator col-indicator-next" aria-hidden="true"></span>
-                  <h3 data-ui="current.upNext">Ближайшие задачи</h3>
-                </div>
-                <span id="up-next-count" class="count-pill">0</span>
-              </header>
-              <ul id="up-next-list" class="task-list"></ul>
-            </article>
-
-            <article class="sprint-column sprint-column-done">
-              <header class="sprint-col-head">
-                <div class="sprint-col-title-wrap">
-                  <span class="col-indicator col-indicator-done" aria-hidden="true"></span>
-                  <h3 data-ui="current.recentlyDone">Недавно завершено</h3>
-                </div>
-                <span id="recently-done-count" class="count-pill count-pill-done">0</span>
-              </header>
-              <ul id="recently-done-list" class="task-list"></ul>
-            </article>
-          </div>
-
-          <div id="active-areas-wrap" class="active-areas-bar" hidden>
-            <span class="active-areas-label" data-ui="current.activeAreas">Области активной работы:</span>
-            <div id="active-areas-list" class="active-areas-chips"></div>
           </div>
         </div>
       </section>
