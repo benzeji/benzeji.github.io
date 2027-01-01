@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T03:03:30.640Z",
+  "generatedAt": "2027-01-01T23:01:57.032Z",
   "project": {
     "name": "Project Zarya",
     "studio": "Benzeji Games",
     "siteUrl": "https://benzejigames.xyz/",
     "statusUrl": "https://benzejigames.xyz/status/",
     "engine": "Unity",
-    "version": "0.0.70",
-    "nextVersion": "0.0.71",
+    "version": "0.0.71",
+    "nextVersion": "0.0.72",
     "phase": {
       "ru": "Вертикальный срез",
       "en": "Vertical Slice"
     },
-    "overallProgress": 93,
-    "lastCommitDate": "2026-12-22T00:29:08.000Z",
-    "lastActivityDate": "2026-12-30T03:02:46.908Z"
+    "overallProgress": 98,
+    "lastCommitDate": "2026-12-30T05:52:40.000Z",
+    "lastActivityDate": "2027-01-01T23:00:56.111Z"
   },
   "streamFocus": {
     "active": true,
@@ -27,21 +27,21 @@
       "en": "Live on Stream"
     },
     "title": {
-      "ru": "Система заправки транспорта",
-      "en": "Vehicle refueling system"
+      "ru": "Обзор среди деревьев",
+      "en": "Visibility around trees"
     },
     "note": {
-      "ru": "Тестирование заправки, гибкого шланга и анимаций в Play Mode",
-      "en": "Testing refueling, flexible hose, and animations in Play Mode"
+      "ru": "Проверяем плавный переход без точек и видимость травы",
+      "en": "Checking smooth fading and grass visibility"
     },
-    "progress": 75,
-    "updatedAt": "2026-12-30T02:50:38.746Z"
+    "progress": 60,
+    "updatedAt": "2027-01-01T22:58:39.036Z"
   },
   "metrics": {
     "vehicles": 12,
-    "items": 129,
-    "systemsDone": 7,
-    "systemsInProgress": 4,
+    "items": 153,
+    "systemsDone": 9,
+    "systemsInProgress": 2,
     "systemsTotal": 11
   },
   "currentWork": {
@@ -51,15 +51,15 @@
     },
     "inProgress": [
       {
-        "id": "codex-01a2c1e0-d4a",
+        "id": "codex-01a2d319-871",
         "title": {
-          "ru": "Игровой интерфейс и HUD",
-          "en": "Gameplay UI & HUD polish"
+          "ru": "Снег почему попадает в салон и когда машина едет из…",
+          "en": "Снег почему попадает в салон и когда машина едет из…"
         },
         "source": "codex",
         "tag": {
-          "ru": "Интерфейс",
-          "en": "UI"
+          "ru": "Транспорт",
+          "en": "Vehicles"
         },
         "priority": "high"
       }
@@ -67,40 +67,40 @@
     "upNext": [],
     "recentlyDone": [
       {
-        "id": "codex-done-01a2c2bd-077",
+        "id": "codex-done-01a2d2e9-076",
         "title": {
-          "ru": "Оформление и детализация игрового мира",
-          "en": "Game world art & detailing"
+          "ru": "Инвентарь, экипировка и лут",
+          "en": "Inventory, equipment & looting"
         },
         "source": "codex",
-        "completedAt": "2026-12-30"
+        "completedAt": "2027-01-02"
       },
       {
-        "id": "codex-done-01a2be33-437",
+        "id": "codex-done-01a2d2e9-852",
         "title": {
-          "ru": "Найди сессию в Antigravity я просил там траву сделать…",
-          "en": "Найди сессию в Antigravity я просил там траву сделать…"
+          "ru": "Когда игрок бежит или едет то вокруг него как будто…",
+          "en": "Когда игрок бежит или едет то вокруг него как будто…"
         },
         "source": "codex",
-        "completedAt": "2026-12-30"
+        "completedAt": "2027-01-01"
       },
       {
-        "id": "codex-done-01a2c396-178",
+        "id": "codex-done-01a2d24a-ac1",
         "title": {
-          "ru": "Боевая система, стрельба и ближний бой",
-          "en": "Gunplay & close combat polish"
+          "ru": "Исправь бочку, какой стороны не посмотришь она…",
+          "en": "Исправь бочку, какой стороны не посмотришь она…"
         },
         "source": "codex",
-        "completedAt": "2026-12-30"
+        "completedAt": "2027-01-01"
       },
       {
-        "id": "codex-done-01a2c379-478",
+        "id": "codex-done-01a2cfc1-be2",
         "title": {
-          "ru": "Исправь чтобы из машин ноги и голова не торчали со…",
-          "en": "Исправь чтобы из машин ноги и голова не торчали со…"
+          "ru": "Когда машина едет с нее снег баговано слетает, нужно…",
+          "en": "Когда машина едет с нее снег баговано слетает, нужно…"
         },
         "source": "codex",
-        "completedAt": "2026-12-29"
+        "completedAt": "2027-01-01"
       },
       {
         "id": "sprint-done-vehicle-impacts",
@@ -146,7 +146,7 @@
           "ru": "Боевая система",
           "en": "Combat"
         },
-        "updatedAt": "2026-12-30T02:53:08.586Z"
+        "updatedAt": "2027-01-01T23:00:56.111Z"
       },
       {
         "id": "world",
@@ -154,15 +154,15 @@
           "ru": "Игровой мир",
           "en": "Game World"
         },
-        "updatedAt": "2026-12-30T02:51:06.282Z"
+        "updatedAt": "2027-01-01T23:00:50.312Z"
       },
       {
-        "id": "ui",
+        "id": "controls",
         "label": {
-          "ru": "Интерфейс",
-          "en": "Interface"
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
         },
-        "updatedAt": "2026-12-30T02:51:04.986Z"
+        "updatedAt": "2027-01-01T22:39:33.091Z"
       },
       {
         "id": "vehicles",
@@ -170,15 +170,15 @@
           "ru": "Транспорт",
           "en": "Vehicles"
         },
-        "updatedAt": "2026-12-30T02:49:03.969Z"
+        "updatedAt": "2027-01-01T22:34:51.720Z"
       },
       {
-        "id": "inventory",
+        "id": "ai",
         "label": {
-          "ru": "Инвентарь и предметы",
-          "en": "Inventory & Items"
+          "ru": "ИИ врагов",
+          "en": "Enemy AI"
         },
-        "updatedAt": "2026-12-30T02:47:42.655Z"
+        "updatedAt": "2027-01-01T22:28:28.024Z"
       }
     ]
   },
@@ -211,7 +211,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2027-01-01"
     },
     {
       "id": "movement",
@@ -245,7 +245,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2027-01-02"
     },
     {
       "id": "survival",
@@ -275,7 +275,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2027-01-01"
     },
     {
       "id": "inventory",
@@ -305,7 +305,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2027-01-01"
     },
     {
       "id": "electricity",
@@ -335,7 +335,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "combat",
@@ -365,7 +365,7 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "audio-fx",
@@ -395,13 +395,13 @@
         }
       ],
       "wipItems": [],
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2027-01-02"
     },
     {
       "id": "vehicles",
       "category": "gameplay",
-      "status": "in_progress",
-      "progress": 95,
+      "status": "done",
+      "progress": 100,
       "title": {
         "ru": "Транспорт и вождение",
         "en": "Vehicles & Driving"
@@ -428,17 +428,8 @@
           "en": "Shattering glass, body deformation, flat tires, smoke & headlights"
         }
       ],
-      "wipItems": [
-        {
-          "ru": "Сглаживание тряски камеры при езде и перехода при посадке",
-          "en": "Smoothing driving camera jitter and vehicle entry transitions"
-        },
-        {
-          "ru": "Полировка обломков кузова и расширение автопарка",
-          "en": "Polishing wrecked chassis debris and expanding the fleet"
-        }
-      ],
-      "updatedAt": "2026-12-29"
+      "wipItems": [],
+      "updatedAt": "2027-01-02"
     },
     {
       "id": "zombies",
@@ -473,13 +464,13 @@
           "en": "Refining enemy perception and crowd combat balance"
         }
       ],
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "world",
       "category": "world",
       "status": "in_progress",
-      "progress": 65,
+      "progress": 92,
       "title": {
         "ru": "Игровой мир и окружение",
         "en": "Game World & Environment"
@@ -500,6 +491,10 @@
         {
           "ru": "Реалистичные покрытия, прибрежная вода и растительность",
           "en": "Detailed ground materials, coastal water & foliage"
+        },
+        {
+          "ru": "Заросшие дворы, пешеходные переходы и новые тени",
+          "en": "Overgrown courtyards, pedestrian crossings and new shadows"
         }
       ],
       "wipItems": [
@@ -508,13 +503,13 @@
           "en": "Expanding the playable map and adding new points of interest"
         }
       ],
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2027-01-02"
     },
     {
       "id": "ui-settings",
       "category": "core",
-      "status": "in_progress",
-      "progress": 88,
+      "status": "done",
+      "progress": 100,
       "title": {
         "ru": "Интерфейс и настройки",
         "en": "UI & Settings"
@@ -533,19 +528,14 @@
           "en": "Main menu, generator UI, death screen & animated alerts"
         }
       ],
-      "wipItems": [
-        {
-          "ru": "Меню настроек графики, управления и переназначения клавиш",
-          "en": "Graphics settings, controls & keybinding customization menus"
-        }
-      ],
-      "updatedAt": "2026-12-30"
+      "wipItems": [],
+      "updatedAt": "2026-12-31"
     }
   ],
   "releases": [
     {
       "version": "0.0.71",
-      "date": "2026-12-30",
+      "date": "2027-01-02",
       "status": "in_progress",
       "title": {
         "ru": "Наезд на врагов, следы крови на кузове и доводка камеры",
@@ -568,18 +558,60 @@
     },
     {
       "version": "",
-      "date": "2026-12-29",
+      "date": "2027-01-01",
       "status": "released",
       "auto": true,
       "title": {
-        "ru": "Интерфейс, HUD и настройки · Инвентарь, слоты и предметы",
-        "en": "UI, HUD & Settings · Inventory, Slots & Items"
+        "ru": "Инвентарь, слоты и предметы · Интерфейс, HUD и настройки",
+        "en": "Inventory, Slots & Items · UI, HUD & Settings"
       },
       "areas": [
         {
           "ru": "Транспорт",
           "en": "Vehicles"
         },
+        {
+          "ru": "Электричество",
+          "en": "Electricity"
+        },
+        {
+          "ru": "Инвентарь и лут",
+          "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Взаимодействие с миром",
+          "en": "World Interaction"
+        },
+        {
+          "ru": "Камера и управление",
+          "en": "Camera & Controls"
+        }
+      ],
+      "highlights": [
+        {
+          "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
+          "en": "Inventory slots, drag-and-drop, equipment & item catalog"
+        },
+        {
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
+        },
+        {
+          "ru": "Следы шагов и шин на мягком грунте, песке и накладные детали поверхностей",
+          "en": "Footprints, tire tracks on soft ground & layered surface decals"
+        }
+      ]
+    },
+    {
+      "version": "",
+      "date": "2026-12-31",
+      "status": "released",
+      "auto": true,
+      "title": {
+        "ru": "Инвентарь, слоты и предметы · Генераторы и электричество",
+        "en": "Inventory, Slots & Items · Generators & Electricity"
+      },
+      "areas": [
         {
           "ru": "Боевая система",
           "en": "Combat"
@@ -595,66 +627,24 @@
         {
           "ru": "Инвентарь и лут",
           "en": "Inventory & Loot"
+        },
+        {
+          "ru": "Персонаж и выживание",
+          "en": "Character & Survival"
         }
       ],
       "highlights": [
-        {
-          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
-          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
-        },
         {
           "ru": "Слоты инвентаря, перетаскивание, экипировка и база игровых предметов",
           "en": "Inventory slots, drag-and-drop, equipment & item catalog"
         },
         {
-          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
-          "en": "Save persistence, scene loading & core stability improvements"
-        }
-      ]
-    },
-    {
-      "version": "",
-      "date": "2026-12-28",
-      "status": "released",
-      "auto": true,
-      "title": {
-        "ru": "Сохранения и базовая архитектура · Игровая карта и окружение",
-        "en": "Saves & Core Systems · Playable Map & Environment"
-      },
-      "areas": [
-        {
-          "ru": "Транспорт",
-          "en": "Vehicles"
+          "ru": "Логика генераторов, электросети, потребителей и переключения питания",
+          "en": "Generator logic, power grid routing, consumers & power switches"
         },
         {
-          "ru": "ИИ врагов",
-          "en": "Enemy AI"
-        },
-        {
-          "ru": "Инвентарь и лут",
-          "en": "Inventory & Loot"
-        },
-        {
-          "ru": "Персонаж и выживание",
-          "en": "Character & Survival"
-        },
-        {
-          "ru": "Взаимодействие с миром",
-          "en": "World Interaction"
-        }
-      ],
-      "highlights": [
-        {
-          "ru": "Система сохранений, загрузка сцен и стабилизация ядра проекта",
-          "en": "Save persistence, scene loading & core stability improvements"
-        },
-        {
-          "ru": "Наполнение игровой сцены, проработка окружения и материалов поверхностей",
-          "en": "Playable scene layout, environment detailing & surface materials"
-        },
-        {
-          "ru": "Деформация кузова, отлетающие детали, дым и выхлоп двигателя",
-          "en": "Body deformation, detached parts, engine smoke & exhaust"
+          "ru": "Игровой интерфейс, окна меню, подсказки и экраны настроек",
+          "en": "Gameplay HUD, menu windows, tooltips & settings screens"
         }
       ]
     },
